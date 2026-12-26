@@ -1,0 +1,45 @@
+{
+  "slug": "inha-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Inha",
+  "name_ko": "인하대학교",
+  "name_en": "Inha University",
+  "region": "seoul_metro",
+  "city": "Incheon",
+  "campuses": [
+    {
+      "name": "Main Campus",
+      "address": "100 Inha-ro, Michuhol-gu, Incheon",
+      "majors_note": "Logistics, hàng không, kỹ thuật, kinh doanh"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.inha.ac.kr",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Trường tại Incheon mạnh về logistics, kỹ thuật và kinh doanh quốc tế.",
+  "fit_for": [
+    "Học viên quan tâm logistics, chuỗi cung ứng và kỹ thuật"
+  ],
+  "not_fit_for": [
+    "XYZABC"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Inha Univ. (Suin-Bundang Line)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.inha.ac.kr",
+  "verified_at": "2026-12-26"
+}

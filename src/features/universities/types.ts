@@ -1,0 +1,74 @@
+export interface Campus {
+  name: string;
+  address: string;
+  majors_note: string;
+}
+
+export interface Program {
+  track_code: string;
+  name_vi: string;
+  duration_months: number | null;
+  min_gpa: number | null;
+  max_gap_years: number | null;
+  min_topik: number | null;
+  tuition_per_term_krw: number | null;
+  tuition_per_year_krw: number | null;
+  application_fee_krw: number | null;
+  admission_fee_krw: number | null;
+  dorm_fee_6m_krw: number | null;
+  insurance_per_year_krw: number | null;
+  estimated_first_year_vnd: number | null;
+  teaching_language: string;
+  majors_list: string[];
+  intake_term: string;
+  source_url: string;
+  verified_at: string;
+}
+
+export interface University {
+  slug: string;
+  country_code: string;
+  name_vi: string;
+  name_ko: string;
+  name_en: string;
+  region: string;
+  city: string;
+  campuses: Campus[];
+  visa_tier: string;
+  is_direct_partner: boolean;
+  website_url: string;
+  admissions_url: string;
+  summary_vi: string;
+  fit_for: string[];
+  not_fit_for: string[];
+  campus_life: {
+    nearest_subway: string;
+    dormitory_available: boolean | null;
+    dormitory_mandatory_first_term: boolean | null;
+    avg_off_campus_rent_krw_per_month: number | null;
+    avg_living_cost_krw_per_month: number | null;
+    part_time_notes: string;
+  };
+  programs: Program[];
+  source_url: string;
+  verified_at: string;
+}
+
+export interface TrackInfo {
+  track_code: string;
+  name_vi: string;
+  target_audience: string;
+  duration_text: string;
+  post_study_path: string;
+  risks_and_notes: string;
+}
+
+export interface FaqItem {
+  slug: string;
+  stage: string;
+  question: string;
+  short_answer: string;
+  detail_answer: string;
+  source_url: string;
+  verified_at: string;
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "sejong-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Sejong",
+  "name_ko": "세종대학교",
+  "name_en": "Sejong University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Main Campus",
+      "address": "209 Neungdong-ro, Gwangjin-gu, Seoul",
+      "majors_note": "Khách sạn - du lịch, hoạt hình/AI, kinh doanh"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.sejong.ac.kr",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Trường tại Seoul được biết đến với quản trị khách sạn và các ngành sáng tạo số.",
+  "fit_for": [
+    "Học viên muốn học ngành khách sạn, ẩm thực hoặc công nghệ sáng tạo tại Seoul"
+  ],
+  "not_fit_for": [
+    "XYZABC"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Children's Grand Park (Line 7)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.sejong.ac.kr",
+  "verified_at": "2026-12-26"
+}

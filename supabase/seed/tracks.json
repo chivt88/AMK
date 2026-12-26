@@ -1,0 +1,47 @@
+[
+  {
+    "track_code": "D4-1",
+    "name_vi": "Hệ tiếng Hàn (Visa D4-1)",
+    "target_audience": "Học sinh tốt nghiệp THPT, chưa cần biết tiếng Hàn trước.",
+    "duration_text": "1 đến 2 năm",
+    "part_time_rules": {
+      "wait_months_after_entry": 6,
+      "max_hours_per_week": "10–25 giờ tùy cấp TOPIK và điểm chuyên cần",
+      "requires_school_and_immigration_permit": true,
+      "source_url": "https://www.hikorea.go.kr",
+      "verified_at": "2026-12-26"
+    },
+    "post_study_path": "Chuyển tiếp lên hệ Đại học/Cao đẳng (D-2) tại Hàn Quốc.",
+    "risks_and_notes": "Tỷ lệ chuyên cần thấp có thể ảnh hưởng gia hạn visa hoặc giấy phép làm thêm."
+  },
+  {
+    "track_code": "D-2",
+    "name_vi": "Hệ Đại học / Sau đại học (Visa D-2)",
+    "target_audience": "Học viên đủ điều kiện học vấn và ngoại ngữ theo từng trường.",
+    "duration_text": "2 đến 4 năm (tùy bậc)",
+    "part_time_rules": {
+      "wait_months_after_entry": null,
+      "max_hours_per_week": "XYZABC",
+      "requires_school_and_immigration_permit": true,
+      "source_url": "https://www.hikorea.go.kr",
+      "verified_at": "2026-12-26"
+    },
+    "post_study_path": "Liên thông cao hơn hoặc xin visa tìm việc/làm việc theo quy định hiện hành.",
+    "risks_and_notes": "Cần kiểm tra quy định TOPIK/GPA theo từng trường và từng kỳ tuyển sinh."
+  },
+  {
+    "track_code": "D4-6",
+    "name_vi": "Hệ đào tạo nghề (Visa D4-6)",
+    "target_audience": "Học viên theo học chương trình nghề được cấp phép.",
+    "duration_text": "XYZABC",
+    "part_time_rules": {
+      "wait_months_after_entry": null,
+      "max_hours_per_week": "XYZABC",
+      "requires_school_and_immigration_permit": true,
+      "source_url": "https://www.hikorea.go.kr",
+      "verified_at": "2026-12-26"
+    },
+    "post_study_path": "XYZABC",
+    "risks_and_notes": "Phụ thuộc danh sách cơ sở đào tạo và quy định xuất nhập cảnh hiện hành."
+  }
+]

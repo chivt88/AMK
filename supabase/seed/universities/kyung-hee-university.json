@@ -1,0 +1,71 @@
+{
+  "slug": "kyung-hee-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Kyung Hee",
+  "name_ko": "경희대학교",
+  "name_en": "Kyung Hee University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Seoul Campus",
+      "address": "26 Kyungheedae-ro, Dongdaemun-gu, Seoul",
+      "majors_note": "Nhân văn, y dược, du lịch - khách sạn, quốc tế học"
+    },
+    {
+      "name": "Global Campus",
+      "address": "1732 Deogyeong-daero, Giheung-gu, Yongin-si, Gyeonggi-do",
+      "majors_note": "Kỹ thuật, công nghệ thông tin, nghệ thuật ứng dụng"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.khu.ac.kr",
+  "admissions_url": "https://gsp.khu.ac.kr",
+  "summary_vi": "Trường đại học nổi tiếng về du lịch khách sạn, y học và thu hút đông sinh viên quốc tế.",
+  "fit_for": [
+    "Học viên quan tâm khối ngành du lịch, khách sạn, quản trị và ngôn ngữ"
+  ],
+  "not_fit_for": [
+    "Ngân sách hạn chế không đủ chi phí khu vực Seoul/Gyeonggi"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Hoegi (Line 1)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Sau đại học (Thạc sĩ / Tiến sĩ - tham chiếu học phí)",
+      "duration_months": 24,
+      "min_gpa": null,
+      "max_gap_years": null,
+      "min_topik": null,
+      "tuition_per_term_krw": 6924000,
+      "tuition_per_year_krw": null,
+      "application_fee_krw": null,
+      "admission_fee_krw": 1068000,
+      "dorm_fee_6m_krw": null,
+      "insurance_per_year_krw": null,
+      "estimated_first_year_vnd": null,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh",
+      "majors_list": [],
+      "intake_term": "2026-09",
+      "source_url": "https://gsp.khu.ac.kr/gsp/user/contents/view.do?menuNo=1500031",
+      "verified_at": "2026-12-26"
+    }
+  ],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.khu.ac.kr",
+  "verified_at": "2026-12-26"
+}

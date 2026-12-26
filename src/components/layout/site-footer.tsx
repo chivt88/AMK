@@ -1,0 +1,100 @@
+import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-gray-800 bg-gray-900 pb-24 pt-12 text-gray-300 lg:pb-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h3 className="text-base font-bold text-white">
+              AMK — Du học Hàn Quốc
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-gray-400">
+              Nền tảng tra cứu trường, học phí, học bổng và hồ sơ du học Hàn Quốc
+              minh bạch cho sinh viên lẻ, trường đối tác và trung tâm du học.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-200">
+              Liên hệ trực tiếp
+            </h4>
+            <ul className="mt-3 space-y-2.5 text-sm text-gray-400">
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
+                <span>Đại Độ, Thiên Lộc, Đông Anh, Hà Nội</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 shrink-0 text-brand-soft" />
+                <a href="tel:+84984473399" className="hover:text-white">
+                  +84 98 447 33 99
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0 text-brand-soft" />
+                <a href="mailto:amk@amkorea.vn" className="hover:text-white">
+                  amk@amkorea.vn
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-200">
+              Kênh chat & Mạng xã hội
+            </h4>
+            <ul className="mt-3 space-y-2 text-sm text-gray-400">
+              <li>
+                <a
+                  href="https://www.facebook.com/amkorea.vn/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  Facebook: AMK - Du học Hàn Quốc
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://m.youtube.com/@AMK-DuHochanquoc"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  YouTube: @AMK-DuHochanquoc
+                </a>
+              </li>
+              <li>TikTok: @duhocamk</li>
+              <li className="flex items-center gap-2 pt-1 text-white">
+                <MessageCircle className="h-4 w-4 text-brand-soft" />
+                <span>Zalo & KakaoTalk: 098 447 33 99</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-200">
+              Dành cho đối tác
+            </h4>
+            <ul className="mt-3 space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="#doi-tac" className="hover:text-white">
+                  Trường Đại học / Học viện Hàn Quốc (B2B)
+                </a>
+              </li>
+              <li>
+                <a href="#doi-tac" className="hover:text-white">
+                  Trung tâm du học đối tác (Trung gian)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+          © 2026 AMK Study Abroad. Số liệu học phí & visa được cập nhật định kỳ theo nguồn chính thức.
+        </div>
+      </div>
+    </footer>
+  );
+}

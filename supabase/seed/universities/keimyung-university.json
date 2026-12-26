@@ -1,0 +1,45 @@
+{
+  "slug": "keimyung-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Keimyung",
+  "name_ko": "계명대학교",
+  "name_en": "Keimyung University",
+  "region": "gyeongsang",
+  "city": "Daegu",
+  "campuses": [
+    {
+      "name": "Seongseo Campus",
+      "address": "1095 Dalgubeol-daero, Dalseo-gu, Daegu",
+      "majors_note": "Khuôn viên chính đào tạo đa ngành và hệ tiếng Hàn"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.kmu.ac.kr",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Trường tư thục lớn tại Daegu với cộng đồng sinh viên quốc tế và Việt Nam đông đảo.",
+  "fit_for": [
+    "Học viên muốn tối ưu chi phí sinh hoạt ngoài Seoul"
+  ],
+  "not_fit_for": [
+    "Học viên bắt buộc học tại trung tâm Seoul"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Keimyung Univ. (Daegu Metro Line 2)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.kmu.ac.kr",
+  "verified_at": "2026-12-26"
+}

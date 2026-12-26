@@ -1,0 +1,45 @@
+{
+  "slug": "yonsei-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Yonsei",
+  "name_ko": "연세대학교",
+  "name_en": "Yonsei University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Sinchon Campus",
+      "address": "50 Yonsei-ro, Seodaemun-gu, Seoul",
+      "majors_note": "Khuôn viên chính thuộc nhóm SKY"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.yonsei.ac.kr",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Một trong ba đại học hàng đầu Hàn Quốc (SKY), học thuật cạnh tranh cao.",
+  "fit_for": [
+    "Ứng viên có học lực và ngoại ngữ xuất sắc"
+  ],
+  "not_fit_for": [
+    "Học viên ưu tiên chi phí thấp hoặc quy trình xét duyệt nới lỏng"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Sinchon (Line 2)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.yonsei.ac.kr",
+  "verified_at": "2026-12-26"
+}

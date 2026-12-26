@@ -1,0 +1,70 @@
+{
+  "slug": "konkuk-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Konkuk",
+  "name_ko": "건국대학교",
+  "name_en": "Konkuk University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Seoul Campus",
+      "address": "120 Neungdong-ro, Gwangjin-gu, Seoul",
+      "majors_note": "Kinh doanh, truyền thông, khoa học sự sống, kỹ thuật"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.konkuk.ac.kr",
+  "admissions_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
+  "summary_vi": "Trường tư thục tại phía đông Seoul với hệ sinh thái sinh viên sôi động.",
+  "fit_for": [
+    "Học viên muốn học tại Seoul với các ngành kinh tế, công nghệ, truyền thông"
+  ],
+  "not_fit_for": [
+    "Học viên cần mức học phí thấp như trường công lập tỉnh lẻ"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Konkuk Univ. (Line 2 & Line 7)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (khối KHXH & Kinh doanh tham chiếu)",
+      "duration_months": 48,
+      "min_gpa": null,
+      "max_gap_years": null,
+      "min_topik": 4,
+      "tuition_per_term_krw": 4768000,
+      "tuition_per_year_krw": null,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": null,
+      "insurance_per_year_krw": null,
+      "estimated_first_year_vnd": null,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh",
+      "majors_list": [
+        "Kinh doanh",
+        "Truyền thông",
+        "Kỹ thuật"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
+      "verified_at": "2026-12-26"
+    }
+  ],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.konkuk.ac.kr",
+  "verified_at": "2026-12-26"
+}

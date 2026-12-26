@@ -1,0 +1,512 @@
+{
+  "metadata": {
+    "project": "AMK Study Abroad Korea",
+    "encoding": "UTF-8",
+    "verified_at": "2026-12-26",
+    "notes": "Các giá trị chưa đối chiếu trực tiếp từ nguồn chính thức được giữ null hoặc XYZABC theo đặc tả. Cần rà soát lại visa_tier, học phí từng kỳ và hạn nộp hồ sơ trên cổng .ac.kr trước khi import production."
+  },
+  "universities": [
+    {
+      "slug": "keimyung-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Keimyung",
+      "name_ko": "계명대학교",
+      "name_en": "Keimyung University",
+      "region": "gyeongsang",
+      "city": "Daegu",
+      "campuses": [
+        {
+          "name": "Seongseo Campus",
+          "address": "1095 Dalgubeol-daero, Dalseo-gu, Daegu",
+          "majors_note": "Khuôn viên chính đào tạo đa ngành và hệ tiếng Hàn"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.kmu.ac.kr",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Trường tư thục lớn tại Daegu với cộng đồng sinh viên quốc tế và Việt Nam đông đảo.",
+      "fit_for": [
+        "Học viên muốn tối ưu chi phí sinh hoạt ngoài Seoul"
+      ],
+      "not_fit_for": [
+        "Học viên bắt buộc học tại trung tâm Seoul"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Keimyung Univ. (Daegu Metro Line 2)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kmu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kyung-hee-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Kyung Hee",
+      "name_ko": "경희대학교",
+      "name_en": "Kyung Hee University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Seoul Campus",
+          "address": "26 Kyungheedae-ro, Dongdaemun-gu, Seoul",
+          "majors_note": "Nhân văn, y dược, du lịch - khách sạn, quốc tế học"
+        },
+        {
+          "name": "Global Campus",
+          "address": "1732 Deogyeong-daero, Giheung-gu, Yongin-si, Gyeonggi-do",
+          "majors_note": "Kỹ thuật, công nghệ thông tin, nghệ thuật ứng dụng"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.khu.ac.kr",
+      "admissions_url": "https://gsp.khu.ac.kr",
+      "summary_vi": "Trường đại học nổi tiếng về du lịch khách sạn, y học và thu hút đông sinh viên quốc tế.",
+      "fit_for": [
+        "Học viên quan tâm khối ngành du lịch, khách sạn, quản trị và ngôn ngữ"
+      ],
+      "not_fit_for": [
+        "Ngân sách hạn chế không đủ chi phí khu vực Seoul/Gyeonggi"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Hoegi (Line 1)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Sau đại học (Thạc sĩ / Tiến sĩ - tham chiếu học phí)",
+          "duration_months": 24,
+          "min_gpa": null,
+          "max_gap_years": null,
+          "min_topik": null,
+          "tuition_per_term_krw": 6924000,
+          "tuition_per_year_krw": null,
+          "application_fee_krw": null,
+          "admission_fee_krw": 1068000,
+          "dorm_fee_6m_krw": null,
+          "insurance_per_year_krw": null,
+          "estimated_first_year_vnd": null,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh",
+          "majors_list": [],
+          "intake_term": "2026-09",
+          "source_url": "https://gsp.khu.ac.kr/gsp/user/contents/view.do?menuNo=1500031",
+          "verified_at": "2026-12-26"
+        }
+      ],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.khu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "konkuk-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Konkuk",
+      "name_ko": "건국대학교",
+      "name_en": "Konkuk University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Seoul Campus",
+          "address": "120 Neungdong-ro, Gwangjin-gu, Seoul",
+          "majors_note": "Kinh doanh, truyền thông, khoa học sự sống, kỹ thuật"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.konkuk.ac.kr",
+      "admissions_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
+      "summary_vi": "Trường tư thục tại phía đông Seoul với hệ sinh thái sinh viên sôi động.",
+      "fit_for": [
+        "Học viên muốn học tại Seoul với các ngành kinh tế, công nghệ, truyền thông"
+      ],
+      "not_fit_for": [
+        "Học viên cần mức học phí thấp như trường công lập tỉnh lẻ"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Konkuk Univ. (Line 2 & Line 7)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối KHXH & Kinh doanh tham chiếu)",
+          "duration_months": 48,
+          "min_gpa": null,
+          "max_gap_years": null,
+          "min_topik": 4,
+          "tuition_per_term_krw": 4768000,
+          "tuition_per_year_krw": null,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": null,
+          "insurance_per_year_krw": null,
+          "estimated_first_year_vnd": null,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh",
+          "majors_list": ["Kinh doanh", "Truyền thông", "Kỹ thuật"],
+          "intake_term": "2027-03",
+          "source_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
+          "verified_at": "2026-12-26"
+        }
+      ],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.konkuk.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "hanyang-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Hanyang",
+      "name_ko": "한양대학교",
+      "name_en": "Hanyang University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Seoul Campus",
+          "address": "222 Wangsimni-ro, Seongdong-gu, Seoul",
+          "majors_note": "Kỹ thuật, kinh tế, nhân văn"
+        },
+        {
+          "name": "ERICA Campus",
+          "address": "55 Hanyangdaehak-ro, Sangnok-gu, Ansan-si, Gyeonggi-do",
+          "majors_note": "Nghiên cứu - công nghệ"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.hanyang.ac.kr",
+      "admissions_url": "https://oia.hanyang.ac.kr",
+      "summary_vi": "Trường đại học mạnh về kỹ thuật và kinh doanh tại Seoul.",
+      "fit_for": [
+        "Học viên khối kỹ thuật, công nghệ và kinh doanh"
+      ],
+      "not_fit_for": [
+        "Học viên muốn chi phí thấp nhất khu vực"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Hanyang Univ. (Line 2)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.hanyang.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "chung-ang-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Chung-Ang",
+      "name_ko": "중앙대학교",
+      "name_en": "Chung-Ang University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Seoul Campus",
+          "address": "84 Heukseok-ro, Dongjak-gu, Seoul",
+          "majors_note": "Nghệ thuật, truyền thông, kinh doanh, y dược"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.cau.ac.kr",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Trường nổi bật về nghệ thuật biểu diễn, truyền thông và kinh doanh tại Seoul.",
+      "fit_for": [
+        "Học viên theo đuổi truyền thông, điện ảnh, nghệ thuật hoặc kinh tế"
+      ],
+      "not_fit_for": [
+        "XYZABC"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Heukseok (Line 9)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.cau.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "yonsei-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Yonsei",
+      "name_ko": "연세대학교",
+      "name_en": "Yonsei University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Sinchon Campus",
+          "address": "50 Yonsei-ro, Seodaemun-gu, Seoul",
+          "majors_note": "Khuôn viên chính thuộc nhóm SKY"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.yonsei.ac.kr",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Một trong ba đại học hàng đầu Hàn Quốc (SKY), học thuật cạnh tranh cao.",
+      "fit_for": [
+        "Ứng viên có học lực và ngoại ngữ xuất sắc"
+      ],
+      "not_fit_for": [
+        "Học viên ưu tiên chi phí thấp hoặc quy trình xét duyệt nới lỏng"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Sinchon (Line 2)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.yonsei.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "korea-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Korea",
+      "name_ko": "고려대학교",
+      "name_en": "Korea University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Seoul Campus (Anam)",
+          "address": "145 Anam-ro, Seongbuk-gu, Seoul",
+          "majors_note": "Khuôn viên chính thuộc nhóm SKY"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.korea.edu",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Đại học thuộc nhóm SKY tại Seoul với mạng lưới cựu sinh viên lớn.",
+      "fit_for": [
+        "Ứng viên cạnh tranh cao khối kinh tế, luật, khoa học xã hội và kỹ thuật"
+      ],
+      "not_fit_for": [
+        "XYZABC"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Korea Univ. (Line 6)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.korea.edu",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "sejong-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Sejong",
+      "name_ko": "세종대학교",
+      "name_en": "Sejong University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [
+        {
+          "name": "Main Campus",
+          "address": "209 Neungdong-ro, Gwangjin-gu, Seoul",
+          "majors_note": "Khách sạn - du lịch, hoạt hình/AI, kinh doanh"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.sejong.ac.kr",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Trường tại Seoul được biết đến với quản trị khách sạn và các ngành sáng tạo số.",
+      "fit_for": [
+        "Học viên muốn học ngành khách sạn, ẩm thực hoặc công nghệ sáng tạo tại Seoul"
+      ],
+      "not_fit_for": [
+        "XYZABC"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Children's Grand Park (Line 7)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.sejong.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "woosong-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Woosong",
+      "name_ko": "우송대학교",
+      "name_en": "Woosong University",
+      "region": "chungcheong",
+      "city": "Daejeon",
+      "campuses": [
+        {
+          "name": "Dong-gu Campus",
+          "address": "171 Dongdaejeon-ro, Dong-gu, Daejeon",
+          "majors_note": "SolBridge International School of Business, ẩm thực, đường sắt"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.wsu.ac.kr",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Trường tại Daejeon có nhiều chương trình quốc tế và đào tạo tiếng Anh.",
+      "fit_for": [
+        "Học viên muốn học khối kinh doanh quốc tế hoặc ẩm thực tại khu vực miền Trung"
+      ],
+      "not_fit_for": [
+        "XYZABC"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Daejeon (Line 1)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.wsu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "inha-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Inha",
+      "name_ko": "인하대학교",
+      "name_en": "Inha University",
+      "region": "seoul_metro",
+      "city": "Incheon",
+      "campuses": [
+        {
+          "name": "Main Campus",
+          "address": "100 Inha-ro, Michuhol-gu, Incheon",
+          "majors_note": "Logistics, hàng không, kỹ thuật, kinh doanh"
+        }
+      ],
+      "visa_tier": "unverified",
+      "is_direct_partner": false,
+      "website_url": "https://www.inha.ac.kr",
+      "admissions_url": "XYZABC",
+      "summary_vi": "Trường tại Incheon mạnh về logistics, kỹ thuật và kinh doanh quốc tế.",
+      "fit_for": [
+        "Học viên quan tâm logistics, chuỗi cung ứng và kỹ thuật"
+      ],
+      "not_fit_for": [
+        "XYZABC"
+      ],
+      "campus_life": {
+        "nearest_subway": "Ga Inha Univ. (Suin-Bundang Line)",
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": "XYZABC"
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": null,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.inha.ac.kr",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}

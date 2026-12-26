@@ -1,0 +1,50 @@
+{
+  "slug": "hanyang-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Hanyang",
+  "name_ko": "한양대학교",
+  "name_en": "Hanyang University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Seoul Campus",
+      "address": "222 Wangsimni-ro, Seongdong-gu, Seoul",
+      "majors_note": "Kỹ thuật, kinh tế, nhân văn"
+    },
+    {
+      "name": "ERICA Campus",
+      "address": "55 Hanyangdaehak-ro, Sangnok-gu, Ansan-si, Gyeonggi-do",
+      "majors_note": "Nghiên cứu - công nghệ"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.hanyang.ac.kr",
+  "admissions_url": "https://oia.hanyang.ac.kr",
+  "summary_vi": "Trường đại học mạnh về kỹ thuật và kinh doanh tại Seoul.",
+  "fit_for": [
+    "Học viên khối kỹ thuật, công nghệ và kinh doanh"
+  ],
+  "not_fit_for": [
+    "Học viên muốn chi phí thấp nhất khu vực"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Hanyang Univ. (Line 2)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.hanyang.ac.kr",
+  "verified_at": "2026-12-26"
+}

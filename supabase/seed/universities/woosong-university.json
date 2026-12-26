@@ -1,0 +1,45 @@
+{
+  "slug": "woosong-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Woosong",
+  "name_ko": "우송대학교",
+  "name_en": "Woosong University",
+  "region": "chungcheong",
+  "city": "Daejeon",
+  "campuses": [
+    {
+      "name": "Dong-gu Campus",
+      "address": "171 Dongdaejeon-ro, Dong-gu, Daejeon",
+      "majors_note": "SolBridge International School of Business, ẩm thực, đường sắt"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.wsu.ac.kr",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Trường tại Daejeon có nhiều chương trình quốc tế và đào tạo tiếng Anh.",
+  "fit_for": [
+    "Học viên muốn học khối kinh doanh quốc tế hoặc ẩm thực tại khu vực miền Trung"
+  ],
+  "not_fit_for": [
+    "XYZABC"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Daejeon (Line 1)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.wsu.ac.kr",
+  "verified_at": "2026-12-26"
+}

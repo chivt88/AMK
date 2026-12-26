@@ -1,0 +1,45 @@
+{
+  "slug": "chung-ang-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Chung-Ang",
+  "name_ko": "중앙대학교",
+  "name_en": "Chung-Ang University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Seoul Campus",
+      "address": "84 Heukseok-ro, Dongjak-gu, Seoul",
+      "majors_note": "Nghệ thuật, truyền thông, kinh doanh, y dược"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.cau.ac.kr",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Trường nổi bật về nghệ thuật biểu diễn, truyền thông và kinh doanh tại Seoul.",
+  "fit_for": [
+    "Học viên theo đuổi truyền thông, điện ảnh, nghệ thuật hoặc kinh tế"
+  ],
+  "not_fit_for": [
+    "XYZABC"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Heukseok (Line 9)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.cau.ac.kr",
+  "verified_at": "2026-12-26"
+}

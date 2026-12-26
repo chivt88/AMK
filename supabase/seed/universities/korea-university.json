@@ -1,0 +1,45 @@
+{
+  "slug": "korea-university",
+  "country_code": "KR",
+  "name_vi": "Đại học Korea",
+  "name_ko": "고려대학교",
+  "name_en": "Korea University",
+  "region": "seoul_metro",
+  "city": "Seoul",
+  "campuses": [
+    {
+      "name": "Seoul Campus (Anam)",
+      "address": "145 Anam-ro, Seongbuk-gu, Seoul",
+      "majors_note": "Khuôn viên chính thuộc nhóm SKY"
+    }
+  ],
+  "visa_tier": "unverified",
+  "is_direct_partner": false,
+  "website_url": "https://www.korea.edu",
+  "admissions_url": "XYZABC",
+  "summary_vi": "Đại học thuộc nhóm SKY tại Seoul với mạng lưới cựu sinh viên lớn.",
+  "fit_for": [
+    "Ứng viên cạnh tranh cao khối kinh tế, luật, khoa học xã hội và kỹ thuật"
+  ],
+  "not_fit_for": [
+    "XYZABC"
+  ],
+  "campus_life": {
+    "nearest_subway": "Ga Korea Univ. (Line 6)",
+    "dormitory_available": true,
+    "dormitory_mandatory_first_term": null,
+    "avg_off_campus_rent_krw_per_month": null,
+    "avg_living_cost_krw_per_month": null,
+    "part_time_notes": "XYZABC"
+  },
+  "b2b_partner_notes": {
+    "accepts_agency_referrals": null,
+    "preferred_contact_channel": "XYZABC",
+    "document_screening_level": "XYZABC"
+  },
+  "programs": [],
+  "intakes": [],
+  "scholarships": [],
+  "source_url": "https://www.korea.edu",
+  "verified_at": "2026-12-26"
+}
