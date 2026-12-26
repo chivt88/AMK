@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Building2, Users, GraduationCap, ShieldCheck } from "lucide-react";
 import universitiesData from "../../../supabase/seed/universities.json";
 import tracksData from "../../../supabase/seed/tracks.json";
@@ -204,6 +205,46 @@ export default function HomePage() {
             </details>
           ))}
         </div>
+      </section>
+
+      {/* Khối tóm tắt dẫn sang các trang chuyên sâu (không nhồi nhét ở trang chủ) */}
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            href: "/chi-phi",
+            title: "Chi phí & Học bổng",
+            desc: "Tổng năm đầu bằng VND, tách phí bắt buộc vs ước tính, so sánh sinh hoạt các thành phố.",
+          },
+          {
+            href: "/ho-so-visa",
+            title: "Hồ sơ & Visa theo miền",
+            desc: "Bảng giấy tờ có cột Ai cấp, quy định nộp ĐSQ Hà Nội vs LSQ TP.HCM.",
+          },
+          {
+            href: "/song-o-han",
+            title: "Sống ở Hàn & Chuyên đề",
+            desc: "Thông tin nhanh Hàn Quốc, cẩm nang theo thành phố & nhóm ngành.",
+          },
+          {
+            href: "/phu-huynh",
+            title: "Góc riêng cho Phụ huynh",
+            desc: "Minh bạch tài chính, đón sân bay, KTX và pháp lý AMK.",
+          },
+        ].map((card) => (
+          <Link
+            key={card.href}
+            href={card.href}
+            className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-colors hover:border-brand"
+          >
+            <div>
+              <h3 className="text-base font-bold text-gray-900">{card.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{card.desc}</p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
+              Xem chi tiết <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+        ))}
       </section>
 
       {/* Khu vực Đối tác B2B (Trường Hàn & Trung tâm du học) */}

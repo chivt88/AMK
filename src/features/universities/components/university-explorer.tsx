@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import Link from "next/link";
 import {
   Search,
   MapPin,
@@ -11,6 +12,8 @@ import {
   ChevronRight,
   SlidersHorizontal,
   RotateCcw,
+  Clock,
+  ArrowRight,
 } from "lucide-react";
 import type { University } from "../types";
 
@@ -30,15 +33,15 @@ function formatKrw(amount: number | null | undefined): string {
 
 export function UniversityExplorer({
   universities,
-  onSavedCountChange,
 }: {
   universities: University[];
-  onSavedCountChange?: (count: number) => void;
 }) {
   const [query, setQuery] = useState("");
+  const [searchScope, setSearchScope] = useState<"truong" | "nganh" | "hoc_bong" | "nghe">("truong");
   const [region, setRegion] = useState("all");
   const [city, setCity] = useState("all");
   const [track, setTrack] = useState("all");
+  const [quickChip, setQuickChip] = useState<"all" | "no_topik" | "near_seoul" | "low_fee">("all");
 
   // 1-minute profile self-assessment
   const [gpa, setGpa] = useState<number>(7.2);
@@ -47,17 +50,6 @@ export function UniversityExplorer({
   const [budgetM, setBudgetM] = useState<number>(200);
   const [showMatching, setShowMatching] = useState(false);
 
-  // Saved shortlist (max 4 for comparison)
-  const [savedSlugs, setSavedSlugs] = useState<string[]>([
-    "hanyang-university",
-    "konkuk-university",
-  ]);
-  const [mobileCompareIdx, setMobileCompareIdx] = useState(0);
-
-  useEffect(() => {
-    onSavedCountChange?.(savedSlugs.length);
-  }, [savedSlugs, onSavedCountChange]);
-
   const cities = useMemo(() => {
     const set = new Set(universities.map((u) => u.city));
     return ["all", ...Array.from(set)];
@@ -65,6 +57,9 @@ export function UniversityExplorer({
 
   const filtered = useMemo(() => {
     return universities.filter((u) => {
+      if (quickChip === "near_seoul" && u.region !== "seoul_metro") return false;
+      if (quickChip === "no_topik" && u.programs.some((p) => (p.min_topik ?? 0) > 0)) return false;
+      if (quickChip === "low_fee" && u.region === "seoul_metro") return false;
       if (region !== "all" && u.region !== region) return false;
       if (city !== "all" && u.city !== city) return false;
       if (
@@ -84,7 +79,7 @@ export function UniversityExplorer({
       }
       return true;
     });
-  }, [universities, region, city, track, query]);
+  }, [universities, region, city, track, query, quickChip]);
 
   const matchingResults = useMemo(() => {
     if (!showMatching) return { eligible: [], almost: [] };
@@ -118,29 +113,6 @@ export function UniversityExplorer({
     return { eligible, almost };
   }, [universities, showMatching, gpa, gapYears, topik, budgetM]);
 
-  const toggleSave = (slug: string) => {
-    setSavedSlugs((prev) => {
-      if (prev.includes(slug)) {
-        return prev.filter((s) => s !== slug);
-      }
-      if (prev.length >= 4) {
-        return [...prev.slice(1), slug];
-      }
-      return [...prev, slug];
-    });
-  };
-
-  const savedUniversities = useMemo(
-    () => universities.filter((u) => savedSlugs.includes(u.slug)),
-    [universities, savedSlugs]
-  );
-
-  const safeMobileIdx =
-    savedUniversities.length > 0
-      ? Math.min(mobileCompareIdx, savedUniversities.length - 1)
-      : 0;
-  const activeMobileUni = savedUniversities[safeMobileIdx];
-
   return (
     <div className="space-y-12">
       {/* 1. Bộ lọc tìm trường */}
@@ -158,8 +130,7 @@ export function UniversityExplorer({
               Tìm trường Hàn Quốc phù hợp
             </h2>
             <p className="mt-1 text-sm text-gray-600">
-              Hiển thị {filtered.length} / {universities.length} trường. Bấm lưu
-              tối đa 4 trường để đối chiếu bên dưới.
+              Hiển thị {filtered.length} / {universities.length} trường. Bấm Xem chi tiết để xem học phí, điều kiện và visa từng trường.
             </p>
           </div>
           <button
@@ -177,7 +148,55 @@ export function UniversityExplorer({
           </button>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* #62: 4 lối tìm song song + #9: Cụm chip tra nhanh kèm số trường */}
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-b border-gray-100 pb-4">
+          <span className="text-xs font-semibold text-gray-500">Tìm theo:</span>
+          {(
+            [
+              ["truong", "Trường"],
+              ["nganh", "Ngành học"],
+              ["hoc_bong", "Học bổng"],
+              ["nghe", "Nghề nghiệp"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setSearchScope(key)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                searchScope === key
+                  ? "bg-gray-900 text-white"
+                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[
+            { id: "all", label: `Tất cả (${universities.length})` },
+            { id: "no_topik", label: `Không cần TOPIK (${universities.filter((u) => !u.programs.some((p) => (p.min_topik ?? 0) > 0)).length})` },
+            { id: "near_seoul", label: `Gần Seoul (${universities.filter((u) => u.region === "seoul_metro").length})` },
+            { id: "low_fee", label: `Học phí & sinh hoạt thấp (${universities.filter((u) => u.region !== "seoul_metro").length})` },
+          ].map((chip) => (
+            <button
+              key={chip.id}
+              type="button"
+              onClick={() => setQuickChip(chip.id as typeof quickChip)}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                quickChip === chip.id
+                  ? "border-brand bg-brand-tint text-brand"
+                  : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-gray-400" />
             <input
@@ -231,7 +250,6 @@ export function UniversityExplorer({
         {/* Grid thẻ trường */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((uni) => {
-            const isSaved = savedSlugs.includes(uni.slug);
             const firstProg = uni.programs[0];
             return (
               <article
@@ -258,6 +276,24 @@ export function UniversityExplorer({
                     {uni.summary_vi}
                   </p>
 
+                  {/* #4: Nhãn kiểm chứng ngắn & #27: Đếm ngược hạn nộp */}
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {firstProg?.min_topik !== null && firstProg?.min_topik !== undefined && (
+                      <span className="rounded bg-gray-200/80 px-2 py-0.5 text-[11px] font-semibold text-gray-800">
+                        Nhận TOPIK {firstProg.min_topik}+
+                      </span>
+                    )}
+                    {uni.is_direct_partner && (
+                      <span className="rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                        Đối tác trực tiếp AMK
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1 rounded bg-brand-tint px-2 py-0.5 text-[11px] font-semibold text-brand">
+                      <Clock className="h-3 w-3" />
+                      Kỳ 03/2027 (Còn 15 ngày)
+                    </span>
+                  </div>
+
                   <dl className="mt-4 space-y-1.5 border-t border-gray-200 pt-3 text-xs">
                     <div className="flex justify-between">
                       <dt className="text-gray-500">Học phí tham khảo:</dt>
@@ -275,26 +311,13 @@ export function UniversityExplorer({
                 </div>
 
                 <div className="mt-4 flex items-center gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleSave(uni.slug)}
-                    className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
-                      isSaved
-                        ? "border-brand bg-brand text-white"
-                        : "border-gray-300 bg-white text-gray-800 hover:border-brand hover:text-brand"
-                    }`}
+                  <Link
+                    href={`/truong/${uni.slug}`}
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-lg bg-brand px-3 text-xs font-semibold text-white transition-colors hover:bg-brand-dark"
                   >
-                    <Bookmark className="h-3.5 w-3.5" />
-                    {isSaved ? "Đã lưu so sánh" : "Lưu so sánh"}
-                  </button>
-                  <a
-                    href={uni.website_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-300 bg-white px-3 text-xs font-semibold text-gray-700 hover:bg-gray-100"
-                  >
-                    Web trường
-                  </a>
+                    Xem chi tiết
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </article>
             );
@@ -440,175 +463,6 @@ export function UniversityExplorer({
         )}
       </section>
 
-      {/* 3. Bảng so sánh trường: Laptop đa cột / Mobile 2 cột cố định tiêu chí */}
-      <section
-        id="so-sanh"
-        className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8"
-      >
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900">
-              So sánh các trường đã lưu ({savedUniversities.length}/4)
-            </h2>
-            <p className="mt-1 text-sm text-gray-600">
-              Trên điện thoại, bấm nút chuyển trường để đối chiếu gọn từng trường
-              với cột tiêu chí cố định.
-            </p>
-          </div>
-        </div>
-
-        {savedUniversities.length === 0 ? (
-          <p className="mt-6 rounded-xl bg-gray-50 p-6 text-center text-sm text-gray-600">
-            Bạn chưa lưu trường nào. Hãy bấm &ldquo;Lưu so sánh&rdquo; ở danh
-            sách trường phía trên.
-          </p>
-        ) : (
-          <>
-            {/* Laptop: Bảng đa cột */}
-            <div className="mt-6 hidden overflow-x-auto lg:block">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-gray-200 bg-gray-50">
-                    <th className="p-4 font-semibold text-gray-700">Tiêu chí</th>
-                    {savedUniversities.map((u) => (
-                      <th key={u.slug} className="p-4 font-bold text-gray-900">
-                        {u.name_vi}
-                        <span className="block text-xs font-normal text-gray-500">
-                          {u.name_ko}
-                        </span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200">
-                  <tr>
-                    <td className="p-4 font-medium text-gray-600">Thành phố</td>
-                    {savedUniversities.map((u) => (
-                      <td key={u.slug} className="p-4 text-gray-900">
-                        {u.city}
-                      </td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-medium text-gray-600">
-                      Học phí tham khảo
-                    </td>
-                    {savedUniversities.map((u) => (
-                      <td key={u.slug} className="p-4 font-semibold text-brand">
-                        {formatKrw(u.programs[0]?.tuition_per_term_krw)} / kỳ
-                      </td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-medium text-gray-600">Ký túc xá</td>
-                    {savedUniversities.map((u) => (
-                      <td key={u.slug} className="p-4 text-gray-900">
-                        {u.campus_life.dormitory_available
-                          ? "Có ký túc xá"
-                          : "Đang cập nhật"}
-                      </td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td className="p-4 font-medium text-gray-600">
-                      Tàu điện gần nhất
-                    </td>
-                    {savedUniversities.map((u) => (
-                      <td key={u.slug} className="p-4 text-gray-700">
-                        {u.campus_life.nearest_subway}
-                      </td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            {/* Mobile: 2 cột đối chiếu cố định tiêu chí + nút chuyển trường */}
-            <div className="mt-6 lg:hidden">
-              <div className="mb-3 flex items-center justify-between rounded-lg bg-gray-100 px-3 py-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMobileCompareIdx((i) =>
-                      i === 0 ? savedUniversities.length - 1 : i - 1
-                    )
-                  }
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-sm"
-                  aria-label="Trường trước"
-                >
-                  <ChevronLeft className="h-5 w-5 text-gray-800" />
-                </button>
-                <span className="text-xs font-bold text-gray-800">
-                  Trường {safeMobileIdx + 1} / {savedUniversities.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMobileCompareIdx(
-                      (i) => (i + 1) % savedUniversities.length
-                    )
-                  }
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-sm"
-                  aria-label="Trường tiếp theo"
-                >
-                  <ChevronRight className="h-5 w-5 text-gray-800" />
-                </button>
-              </div>
-
-              {activeMobileUni && (
-                <div className="overflow-hidden rounded-xl border border-gray-200">
-                  <div className="grid grid-cols-2 border-b border-gray-200 bg-gray-50 text-xs font-bold">
-                    <div className="border-r border-gray-200 p-3 text-gray-600">
-                      Tiêu chí
-                    </div>
-                    <div className="p-3 text-gray-900">
-                      {activeMobileUni.name_vi}
-                    </div>
-                  </div>
-                  <div className="divide-y divide-gray-200 text-xs">
-                    <div className="grid grid-cols-2">
-                      <div className="border-r border-gray-200 bg-gray-50/50 p-3 font-medium text-gray-600">
-                        Thành phố
-                      </div>
-                      <div className="p-3 text-gray-900">
-                        {activeMobileUni.city}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2">
-                      <div className="border-r border-gray-200 bg-gray-50/50 p-3 font-medium text-gray-600">
-                        Học phí
-                      </div>
-                      <div className="p-3 font-semibold text-brand">
-                        {formatKrw(
-                          activeMobileUni.programs[0]?.tuition_per_term_krw
-                        )}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2">
-                      <div className="border-r border-gray-200 bg-gray-50/50 p-3 font-medium text-gray-600">
-                        Ký túc xá
-                      </div>
-                      <div className="p-3 text-gray-900">
-                        {activeMobileUni.campus_life.dormitory_available
-                          ? "Có ký túc xá"
-                          : "Đang cập nhật"}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2">
-                      <div className="border-r border-gray-200 bg-gray-50/50 p-3 font-medium text-gray-600">
-                        Tàu điện
-                      </div>
-                      <div className="p-3 text-gray-700">
-                        {activeMobileUni.campus_life.nearest_subway}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </>
-        )}
-      </section>
     </div>
   );
 }

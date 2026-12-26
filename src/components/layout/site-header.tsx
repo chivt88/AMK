@@ -3,18 +3,16 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, Phone, Bookmark } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 
-const NAV_LINKS = [
-  { href: "#chuong-trinh", label: "Chương trình" },
-  { href: "#tim-truong", label: "Tìm trường" },
-  { href: "#tu-danh-gia", label: "Đánh giá hồ sơ" },
-  { href: "#lo-trinh", label: "Lộ trình 5 bước" },
-  { href: "#hoi-dap", label: "Hỏi đáp" },
-  { href: "#doi-tac", label: "Đối tác B2B" },
+const PREPARE_LINKS = [
+  { href: "/#tim-truong", label: "Tìm trường phù hợp" },
+  { href: "/#tu-danh-gia", label: "Đánh giá hồ sơ 1 phút" },
+  { href: "/chi-phi", label: "Chi phí & Học bổng" },
+  { href: "/ho-so-visa", label: "Hồ sơ & Visa theo miền" },
 ];
 
-export function SiteHeader({ savedCount }: { savedCount: number }) {
+export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -38,26 +36,36 @@ export function SiteHeader({ savedCount }: { savedCount: number }) {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Điều hướng chính">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-gray-700 transition-colors hover:text-brand"
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Điều hướng chính">
+          <div className="group relative">
+            <Link
+              href="/#tim-truong"
+              className="text-sm font-semibold text-gray-800 transition-colors hover:text-brand"
             >
-              {item.label}
-            </a>
-          ))}
+              Chuẩn bị sang Hàn ▾
+            </Link>
+            <div className="invisible absolute left-0 top-full z-50 mt-1 w-56 rounded-xl border border-gray-200 bg-white p-2 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
+              {PREPARE_LINKS.map((q) => (
+                <Link
+                  key={q.label}
+                  href={q.href}
+                  className="block rounded-lg px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 hover:text-brand"
+                >
+                  {q.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <Link
+            href="/song-o-han"
+            className="text-sm font-semibold text-gray-800 transition-colors hover:text-brand"
+          >
+            Nhịp sống tại Hàn
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="#so-sanh"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-sm font-semibold text-gray-800 transition-colors hover:border-brand hover:text-brand"
-          >
-            <Bookmark className="h-4 w-4 text-brand" />
-            Đã lưu ({savedCount})
-          </a>
           <a
             href="tel:+84984473399"
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark"
@@ -79,17 +87,27 @@ export function SiteHeader({ savedCount }: { savedCount: number }) {
 
       {mobileOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-2">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
+          <nav className="flex flex-col gap-1">
+            <span className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-400">
+              Chuẩn bị sang Hàn
+            </span>
+            {PREPARE_LINKS.map((item) => (
+              <Link
+                key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-100"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
+            <Link
+              href="/song-o-han"
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 rounded-lg px-3 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-100"
+            >
+              Nhịp sống tại Hàn (Gồm góc Phụ huynh)
+            </Link>
             <a
               href="tel:+84984473399"
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white"
