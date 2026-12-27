@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
@@ -8,25 +9,25 @@ import { HomeInteractiveShell } from "./home-client";
 const ROADMAP_STEPS = [
   {
     step: "01",
-    time: "Tuần 1",
+    time: "Tuần thứ 1–2",
     title: "Đánh giá & Chọn trường",
     desc: "Rà soát học bạ, tài chính, chọn 2–3 trường vừa sức & tối ưu học bổng.",
   },
   {
     step: "02",
-    time: "Tháng 1–2",
+    time: "Tháng thứ 1–2",
     title: "Học tiếng & Hoàn thiện hồ sơ",
     desc: "Luyện giao tiếp phỏng vấn, dịch thuật công chứng & xin dấu lãnh sự.",
   },
   {
     step: "03",
-    time: "Tháng 3",
+    time: "Tháng thứ 3",
     title: "Nộp trường & Phỏng vấn",
     desc: "Luyện phỏng vấn 1-1 cùng chuyên viên, nhận Invoice và đóng học phí.",
   },
   {
     step: "04",
-    time: "Tháng 4",
+    time: "Tháng thứ 4",
     title: "Xin mã code / Visa",
     desc: "Hoàn tất hồ sơ tài chính, nộp ĐSQ/LSQ và theo dõi sát kết quả visa.",
   },
@@ -52,7 +53,7 @@ export default async function HomePage() {
               AMK — Tuyển sinh du học Hàn Quốc tại Việt Nam & Hàn Quốc
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-              Tìm kiếm, chuẩn bị và bước chân vào ngôi trường Hàn Quốc phù hợp hồ sơ và ngân sách của bạn
+              Tìm kiếm, chuẩn bị và bước chân vào ngôi trường Hàn Quốc mơ ước của bạn
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-300">
               Trường, chương trình, chi phí năm đầu và checklist hồ sơ nằm ở
@@ -156,8 +157,8 @@ export default async function HomePage() {
         </div>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-2">
           {ROADMAP_STEPS.map((s, idx) => (
-            <div key={s.step} className="flex flex-1 items-stretch gap-2">
-              <div className="flex-1 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <Fragment key={s.step}>
+              <div className="min-w-0 rounded-xl border border-gray-200 bg-white p-5 shadow-sm lg:flex-1">
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-extrabold text-brand">
                     {s.step}
@@ -176,16 +177,16 @@ export default async function HomePage() {
               {idx < ROADMAP_STEPS.length - 1 && (
                 <div className="hidden shrink-0 items-center justify-center lg:flex">
                   <svg
-                    viewBox="0 0 36 24"
-                    className="h-7 w-9 text-[#9f3735]"
+                    viewBox="0 0 20 24"
+                    className="h-6 w-5 text-[#9f3735]"
                     fill="currentColor"
                     aria-hidden="true"
                   >
-                    <path d="M2 9.5h20V5l12 7-12 7v-4.5H2z" />
+                    <path d="M1 6.5h8V1l10 11L9 23v-5.5H1z" />
                   </svg>
                 </div>
               )}
-            </div>
+            </Fragment>
           ))}
         </div>
       </section>
