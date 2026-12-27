@@ -13,7 +13,7 @@
       "majors_note": "Kinh doanh, truyền thông, khoa học sự sống, kỹ thuật"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.konkuk.ac.kr",
   "admissions_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
@@ -28,9 +28,14 @@
     "nearest_subway": "Ga Konkuk Univ. (Line 2 & Line 7)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 625000,
+    "avg_living_cost_krw_per_month": 1200000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
@@ -39,19 +44,48 @@
   },
   "programs": [
     {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn (Khóa chính quy 200 giờ/kỳ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1800000,
+      "tuition_per_year_krw": 7200000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 3130000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 330000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp (Cấp 1–6)"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://kli.konkuk.ac.kr/kli/18967/subview.do",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (khối KHXH & Kinh doanh tham chiếu)",
       "duration_months": 48,
-      "min_gpa": null,
-      "max_gap_years": null,
+      "min_gpa": 7,
+      "max_gap_years": 3,
       "min_topik": 4,
       "tuition_per_term_krw": 4768000,
-      "tuition_per_year_krw": null,
+      "tuition_per_year_krw": 9536000,
       "application_fee_krw": 150000,
-      "admission_fee_krw": null,
-      "dorm_fee_6m_krw": null,
-      "insurance_per_year_krw": null,
-      "estimated_first_year_vnd": null,
+      "admission_fee_krw": 187000,
+      "dorm_fee_6m_krw": 2847000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 381000000,
       "teaching_language": "Tiếng Hàn / Tiếng Anh",
       "majors_list": [
         "Kinh doanh",
@@ -59,12 +93,98 @@
         "Kỹ thuật"
       ],
       "intake_term": "2027-03",
-      "source_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
-      "verified_at": "2026-12-26"
+      "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "insurance_per_year_krw"
+      ]
     }
   ],
-  "intakes": [],
-  "scholarships": [],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": null,
+      "deadline_date": "2027-01-12",
+      "enrollment_date": "2027-03-03",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": null,
+      "deadline_date": "2027-04-13",
+      "enrollment_date": "2027-06-02",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": null,
+      "deadline_date": "2027-07-13",
+      "enrollment_date": "2027-09-01",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": null,
+      "deadline_date": "2027-10-12",
+      "enrollment_date": "2027-12-01",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-10-19",
+      "deadline_date": "2026-11-13",
+      "enrollment_date": "2027-03-02",
+      "is_open": false
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng đầu vào theo TOPIK",
+      "track_code": "D-2",
+      "required_topik": 3,
+      "discount_text": "Giảm 30%–100% học phí kỳ đầu",
+      "conditions": "TOPIK 3: 30%; TOPIK 4: 50%; TOPIK 5: 70%; TOPIK 6: 100%. Dành cho hệ tiếng Hàn; chứng chỉ phải nộp trong thời hạn nộp hồ sơ.",
+      "deadline_date": "2026-11-20",
+      "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf"
+    },
+    {
+      "title_vi": "Học bổng hoàn thành khóa tiếng Hàn tại Konkuk",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "500.000 KRW",
+      "conditions": "Hoàn thành từ 2 kỳ khóa tiếng Hàn chính quy tại Konkuk (Seoul); được cộng dồn với học bổng TOPIK trong phạm vi học phí.",
+      "deadline_date": null,
+      "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf"
+    },
+    {
+      "title_vi": "Học bổng sinh viên quốc tế đang học",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "Giảm 10%–100% học phí",
+      "conditions": "Hoàn thành từ 12 tín chỉ kỳ trước, GPA từ 3.0 và thuộc nhóm thành tích cao của khối ngành.",
+      "deadline_date": null,
+      "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf"
+    }
+  ],
   "source_url": "https://www.konkuk.ac.kr",
   "verified_at": "2026-12-26"
 }

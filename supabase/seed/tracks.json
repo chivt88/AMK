@@ -8,7 +8,7 @@
       "wait_months_after_entry": 6,
       "max_hours_per_week": "10–25 giờ tùy cấp TOPIK và điểm chuyên cần",
       "requires_school_and_immigration_permit": true,
-      "source_url": "https://www.hikorea.go.kr",
+      "source_url": "https://sns.inu.ac.kr/bbs/ui/642/383698/download",
       "verified_at": "2026-12-26"
     },
     "post_study_path": "Chuyển tiếp lên hệ Đại học/Cao đẳng (D-2) tại Hàn Quốc.",
@@ -21,9 +21,9 @@
     "duration_text": "2 đến 4 năm (tùy bậc)",
     "part_time_rules": {
       "wait_months_after_entry": null,
-      "max_hours_per_week": "XYZABC",
+      "max_hours_per_week": "10–35 giờ trong tuần học, tùy bậc học, TOPIK và trường; đủ chuẩn TOPIK thì cuối tuần và kỳ nghỉ không giới hạn giờ",
       "requires_school_and_immigration_permit": true,
-      "source_url": "https://www.hikorea.go.kr",
+      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2853/3-6-1-6/parsed/content.view.html",
       "verified_at": "2026-12-26"
     },
     "post_study_path": "Liên thông cao hơn hoặc xin visa tìm việc/làm việc theo quy định hiện hành.",
@@ -33,15 +33,15 @@
     "track_code": "D4-6",
     "name_vi": "Hệ đào tạo nghề (Visa D4-6)",
     "target_audience": "Học viên theo học chương trình nghề được cấp phép.",
-    "duration_text": "XYZABC",
+    "duration_text": "Tùy khóa, visa tối đa 2 năm/lần",
     "part_time_rules": {
       "wait_months_after_entry": null,
-      "max_hours_per_week": "XYZABC",
+      "max_hours_per_week": "Đang cập nhật",
       "requires_school_and_immigration_permit": true,
-      "source_url": "https://www.hikorea.go.kr",
-      "verified_at": "2026-12-26"
+      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2853/3-6-1-6/parsed/content.view.html",
+      "verified_at": null
     },
-    "post_study_path": "XYZABC",
+    "post_study_path": "Đang cập nhật",
     "risks_and_notes": "Phụ thuộc danh sách cơ sở đào tạo và quy định xuất nhập cảnh hiện hành."
   }
 ]

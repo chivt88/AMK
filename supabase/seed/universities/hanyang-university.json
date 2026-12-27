@@ -18,7 +18,7 @@
       "majors_note": "Nghiên cứu - công nghệ"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.hanyang.ac.kr",
   "admissions_url": "https://oia.hanyang.ac.kr",
@@ -33,18 +33,199 @@
     "nearest_subway": "Ga Hanyang Univ. (Line 2)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 625000,
+    "avg_living_cost_krw_per_month": 1200000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn - Seoul Campus (Khóa chính quy 10 tuần/kỳ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1850000,
+      "tuition_per_year_krw": 7400000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 334000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp (Cấp 1–6)"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://iie.hanyang.ac.kr/front/regular/admission/tuition",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn - ERICA Campus, Ansan (Khóa chính quy 10 tuần/kỳ, học phí gồm bảo hiểm)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1500000,
+      "tuition_per_year_krw": 6000000,
+      "application_fee_krw": 100000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 268000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://ericaiie.hanyang.ac.kr/eng_korean-language-course/eng_registration/eng_kor-pay",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw",
+        "estimated_first_year_vnd"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy - Seoul Campus (khối Nhân văn, Xã hội & Kinh doanh, học phí tham chiếu kỳ 2 năm 2026)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 4,
+      "tuition_per_term_krw": 5279000,
+      "tuition_per_year_krw": 10558000,
+      "application_fee_krw": 142000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 2200000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 397000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+      "majors_list": [
+        "Kinh doanh",
+        "Kinh tế - Tài chính",
+        "Truyền thông",
+        "Du lịch",
+        "Khoa học máy tính",
+        "Cơ khí",
+        "Kiến trúc",
+        "Thiết kế nội thất"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw",
+        "tuition_per_year_krw",
+        "estimated_first_year_vnd"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": "2026-12-09",
+      "deadline_date": "2027-01-07",
+      "enrollment_date": "2027-03-03",
+      "is_open": true
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": "2027-03-10",
+      "deadline_date": "2027-04-08",
+      "enrollment_date": "2027-06-02",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": "2027-06-09",
+      "deadline_date": "2027-07-08",
+      "enrollment_date": "2027-09-01",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": "2027-09-08",
+      "deadline_date": "2027-10-07",
+      "enrollment_date": "2027-12-03",
+      "is_open": false
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-09-01",
+      "deadline_date": "2026-09-18",
+      "enrollment_date": "2027-03-02",
+      "is_open": false
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng TOPIK đầu vào",
+      "track_code": "D-2",
+      "required_topik": 5,
+      "discount_text": "TOPIK 6: miễn 100%; TOPIK 5: giảm 50% học phí kỳ đầu",
+      "conditions": "Chỉ xét chứng chỉ nộp trong thời hạn nộp hồ sơ; người tốt nghiệp THPT tại Hàn Quốc không được xét mức TOPIK 5.",
+      "deadline_date": "2026-09-30",
+      "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf"
+    },
+    {
+      "title_vi": "Học bổng Quốc tế Hanyang (HISP)",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "Giảm 50%, 70% hoặc 100% học phí trong 8 kỳ",
+      "conditions": "Xét theo điểm hồ sơ hoặc tác phẩm; duy trì GPA từ 2.5 mỗi kỳ.",
+      "deadline_date": "2026-09-30",
+      "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf"
+    },
+    {
+      "title_vi": "Học bổng học viên Viện Giáo dục Quốc tế Hanyang",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "Hoàn thành cấp 6: miễn 100%; cấp 5: giảm 50% học phí kỳ đầu",
+      "conditions": "Dành cho tân sinh viên đã hoàn thành khóa tiếng tại Viện Giáo dục Quốc tế Hanyang.",
+      "deadline_date": "2026-09-30",
+      "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf"
+    },
+    {
+      "title_vi": "Học bổng thành tích hệ tiếng (Seoul Campus)",
+      "track_code": "D4-1",
+      "required_topik": null,
+      "discount_text": "300.000–900.000 KRW",
+      "conditions": "Xét theo điểm số, chuyên cần và thái độ học tập ở từng cấp mỗi kỳ.",
+      "deadline_date": null,
+      "source_url": "https://iie.hanyang.ac.kr/front/regular/scholarship-activities/scholarship"
+    }
+  ],
   "source_url": "https://www.hanyang.ac.kr",
   "verified_at": "2026-12-26"
 }

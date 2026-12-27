@@ -21,10 +21,10 @@
           "majors_note": "Khuôn viên chính đào tạo đa ngành và hệ tiếng Hàn"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.kmu.ac.kr",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://www.kmu.ac.kr/uni/eng/page.jsp?mnu_uid=3458",
       "summary_vi": "Trường tư thục lớn tại Daegu với cộng đồng sinh viên quốc tế và Việt Nam đông đảo.",
       "fit_for": [
         "Học viên muốn tối ưu chi phí sinh hoạt ngoài Seoul"
@@ -36,18 +36,152 @@
         "nearest_subway": "Ga Keimyung Univ. (Daegu Metro Line 2)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 300000,
+        "avg_living_cost_krw_per_month": 750000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (Khóa chính quy 10 tuần/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1300000,
+          "tuition_per_year_krw": 5200000,
+          "application_fee_krw": 110000,
+          "admission_fee_krw": 100000,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 254000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100065",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "application_fee_krw",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw",
+            "intake_term"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội, học phí tham chiếu năm 2026)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 3460000,
+          "tuition_per_year_krw": 6780000,
+          "application_fee_krw": 75000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 286000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (Keimyung Adams College)",
+          "majors_list": [
+            "Ngôn ngữ và Văn hóa Hàn Quốc",
+            "Quản trị kinh doanh",
+            "Du lịch",
+            "Khoa học xã hội",
+            "Khoa học tự nhiên",
+            "Kỹ thuật",
+            "Âm nhạc - Biểu diễn",
+            "Mỹ thuật - Thiết kế"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": null,
+          "deadline_date": "2027-01-11",
+          "enrollment_date": "2027-03-02",
+          "is_open": null,
+          "test_fields": [
+            "enrollment_date",
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-11-30",
+          "deadline_date": "2027-01-04",
+          "enrollment_date": "2027-03-02",
+          "is_open": true,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng đầu vào TOPIK 5 trở lên",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "Miễn 100% học phí kỳ đầu",
+          "conditions": "Áp dụng một lần cho kỳ đầu tiên; nộp chứng chỉ TOPIK trong thời hạn nộp hồ sơ.",
+          "deadline_date": "2027-01-04",
+          "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào TOPIK 4",
+          "track_code": "D-2",
+          "required_topik": 4,
+          "discount_text": "Giảm 70% học phí kỳ đầu",
+          "conditions": "Áp dụng một lần cho kỳ đầu tiên; nộp chứng chỉ TOPIK trong thời hạn nộp hồ sơ.",
+          "deadline_date": "2027-01-04",
+          "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào TOPIK 3",
+          "track_code": "D-2",
+          "required_topik": 3,
+          "discount_text": "Giảm 50% học phí kỳ đầu",
+          "conditions": "Áp dụng một lần cho kỳ đầu tiên. Riêng Keimyung Adams College xét TOEFL iBT 80 hoặc IELTS 5.5 trở lên.",
+          "deadline_date": "2027-01-04",
+          "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+        },
+        {
+          "title_vi": "Học bổng sinh viên đang học (Jinri / Jeongeui / Sarang)",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Giảm 30%–100% học phí theo GPA",
+          "conditions": "GPA từ 4.2: 100%; từ 3.0: 50%; từ 2.0: 30%. Không có môn điểm F và đạt số tín chỉ tối thiểu theo quy định.",
+          "deadline_date": null,
+          "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+        }
+      ],
       "source_url": "https://www.kmu.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -71,7 +205,7 @@
           "majors_note": "Kỹ thuật, công nghệ thông tin, nghệ thuật ứng dụng"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.khu.ac.kr",
       "admissions_url": "https://gsp.khu.ac.kr",
@@ -86,9 +220,14 @@
         "nearest_subway": "Ga Hoegi (Line 1)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
@@ -97,28 +236,184 @@
       },
       "programs": [
         {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (Viện Giáo dục Quốc tế IIE - Khóa chính quy 10 tuần/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1850000,
+          "tuition_per_year_krw": 7400000,
+          "application_fee_krw": 120000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 334000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (Cấp 1–6)",
+            "Hàn Quốc học"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://iie.khu.ac.kr/en/bbs/content.php?co_id=OnCampus&sub_me_code=202010",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối Nhân văn, Kinh doanh & Du lịch - Khách sạn, học phí tham chiếu kỳ 2 năm 2026)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 4977400,
+          "tuition_per_year_krw": 9954800,
+          "application_fee_krw": 180000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 386000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+          "majors_list": [
+            "Quản trị khách sạn",
+            "Du lịch - Giải trí",
+            "Quản trị kinh doanh",
+            "Kinh tế",
+            "Nhân văn",
+            "Kỹ thuật",
+            "Phần mềm",
+            "Nghệ thuật - Thiết kế"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/Guidelines%20for%20Undergraduate%20International%20Admission_2027%20Spring.pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw",
+            "tuition_per_year_krw",
+            "estimated_first_year_vnd"
+          ]
+        },
+        {
           "track_code": "D-2",
           "name_vi": "Hệ Sau đại học (Thạc sĩ / Tiến sĩ - tham chiếu học phí)",
           "duration_months": 24,
-          "min_gpa": null,
-          "max_gap_years": null,
-          "min_topik": null,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 4,
           "tuition_per_term_krw": 6924000,
-          "tuition_per_year_krw": null,
-          "application_fee_krw": null,
+          "tuition_per_year_krw": 13848000,
+          "application_fee_krw": 150000,
           "admission_fee_krw": 1068000,
-          "dorm_fee_6m_krw": null,
-          "insurance_per_year_krw": null,
-          "estimated_first_year_vnd": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 485000000,
           "teaching_language": "Tiếng Hàn / Tiếng Anh",
           "majors_list": [],
           "intake_term": "2026-09",
           "source_url": "https://gsp.khu.ac.kr/gsp/user/contents/view.do?menuNo=1500031",
-          "verified_at": "2026-12-26"
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "application_fee_krw",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw",
+            "tuition_per_year_krw",
+            "estimated_first_year_vnd"
+          ]
         }
       ],
-      "intakes": [],
-      "scholarships": [],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": "2026-12-07",
+          "deadline_date": "2027-01-22",
+          "enrollment_date": "2027-03-29",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": "2027-03-08",
+          "deadline_date": "2027-04-23",
+          "enrollment_date": "2027-06-17",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": "2027-06-07",
+          "deadline_date": "2027-07-23",
+          "enrollment_date": "2027-09-29",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": "2027-09-06",
+          "deadline_date": "2027-10-22",
+          "enrollment_date": "2027-12-15",
+          "is_open": false
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-10-26",
+          "deadline_date": "2026-11-06",
+          "enrollment_date": "2027-03-02",
+          "is_open": false
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng đầu vào B (TOPIK 6)",
+          "track_code": "D-2",
+          "required_topik": 6,
+          "discount_text": "Miễn 100% học phí kỳ đầu",
+          "conditions": "Hệ tiếng Hàn: TOPIK 6. Hệ tiếng Anh: TOEFL iBT 105 (5.5 theo thang mới) hoặc IELTS 7.5 trở lên.",
+          "deadline_date": "2027-01-13",
+          "source_url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/Guidelines%20for%20Undergraduate%20International%20Admission_2027%20Spring.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào C (TOPIK 5)",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "Giảm 50% học phí kỳ đầu",
+          "conditions": "Không áp dụng cho hệ tiếng Anh.",
+          "deadline_date": "2027-01-13",
+          "source_url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/Guidelines%20for%20Undergraduate%20International%20Admission_2027%20Spring.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào D/E cho học viên hệ tiếng tại Kyung Hee",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Giảm 30% hoặc 100% học phí kỳ đầu",
+          "conditions": "Hoàn thành khóa tiếng tại KLC hoặc IIE của Kyung Hee và được Viện trưởng đề cử; mức 100% dành cho học viên có thành tích xuất sắc.",
+          "deadline_date": null,
+          "source_url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/Guidelines%20for%20Undergraduate%20International%20Admission_2027%20Spring.pdf"
+        },
+        {
+          "title_vi": "Học bổng khuyến khích TOPIK",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "500.000 KRW/kỳ, tối đa 3 kỳ",
+          "conditions": "GPA từ 2.0, hoàn thành từ 12 tín chỉ, có cấp TOPIK và chưa nhận học bổng đầu vào B hoặc C.",
+          "deadline_date": null,
+          "source_url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/Guidelines%20for%20Undergraduate%20International%20Admission_2027%20Spring.pdf"
+        }
+      ],
       "source_url": "https://www.khu.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -137,7 +432,7 @@
           "majors_note": "Kinh doanh, truyền thông, khoa học sự sống, kỹ thuật"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.konkuk.ac.kr",
       "admissions_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
@@ -152,9 +447,14 @@
         "nearest_subway": "Ga Konkuk Univ. (Line 2 & Line 7)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
@@ -163,28 +463,147 @@
       },
       "programs": [
         {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (Khóa chính quy 200 giờ/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1800000,
+          "tuition_per_year_krw": 7200000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 3130000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 330000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (Cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://kli.konkuk.ac.kr/kli/18967/subview.do",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
           "track_code": "D-2",
           "name_vi": "Hệ Đại học chính quy (khối KHXH & Kinh doanh tham chiếu)",
           "duration_months": 48,
-          "min_gpa": null,
-          "max_gap_years": null,
+          "min_gpa": 7,
+          "max_gap_years": 3,
           "min_topik": 4,
           "tuition_per_term_krw": 4768000,
-          "tuition_per_year_krw": null,
+          "tuition_per_year_krw": 9536000,
           "application_fee_krw": 150000,
-          "admission_fee_krw": null,
-          "dorm_fee_6m_krw": null,
-          "insurance_per_year_krw": null,
-          "estimated_first_year_vnd": null,
+          "admission_fee_krw": 187000,
+          "dorm_fee_6m_krw": 2847000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 381000000,
           "teaching_language": "Tiếng Hàn / Tiếng Anh",
-          "majors_list": ["Kinh doanh", "Truyền thông", "Kỹ thuật"],
+          "majors_list": [
+            "Kinh doanh",
+            "Truyền thông",
+            "Kỹ thuật"
+          ],
           "intake_term": "2027-03",
-          "source_url": "https://www.konkuk.ac.kr/oiaeng/23272/subview.do",
-          "verified_at": "2026-12-26"
+          "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "insurance_per_year_krw"
+          ]
         }
       ],
-      "intakes": [],
-      "scholarships": [],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": null,
+          "deadline_date": "2027-01-12",
+          "enrollment_date": "2027-03-03",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": null,
+          "deadline_date": "2027-04-13",
+          "enrollment_date": "2027-06-02",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": null,
+          "deadline_date": "2027-07-13",
+          "enrollment_date": "2027-09-01",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": null,
+          "deadline_date": "2027-10-12",
+          "enrollment_date": "2027-12-01",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-10-19",
+          "deadline_date": "2026-11-13",
+          "enrollment_date": "2027-03-02",
+          "is_open": false
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng đầu vào theo TOPIK",
+          "track_code": "D-2",
+          "required_topik": 3,
+          "discount_text": "Giảm 30%–100% học phí kỳ đầu",
+          "conditions": "TOPIK 3: 30%; TOPIK 4: 50%; TOPIK 5: 70%; TOPIK 6: 100%. Dành cho hệ tiếng Hàn; chứng chỉ phải nộp trong thời hạn nộp hồ sơ.",
+          "deadline_date": "2026-11-20",
+          "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf"
+        },
+        {
+          "title_vi": "Học bổng hoàn thành khóa tiếng Hàn tại Konkuk",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "500.000 KRW",
+          "conditions": "Hoàn thành từ 2 kỳ khóa tiếng Hàn chính quy tại Konkuk (Seoul); được cộng dồn với học bổng TOPIK trong phạm vi học phí.",
+          "deadline_date": null,
+          "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf"
+        },
+        {
+          "title_vi": "Học bổng sinh viên quốc tế đang học",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Giảm 10%–100% học phí",
+          "conditions": "Hoàn thành từ 12 tín chỉ kỳ trước, GPA từ 3.0 và thuộc nhóm thành tích cao của khối ngành.",
+          "deadline_date": null,
+          "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf"
+        }
+      ],
       "source_url": "https://www.konkuk.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -208,8 +627,8 @@
           "majors_note": "Nghiên cứu - công nghệ"
         }
       ],
-      "visa_tier": "unverified",
-      "is_direct_partner": false,
+      "visa_tier": "top_1",
+      "is_direct_partner": true,
       "website_url": "https://www.hanyang.ac.kr",
       "admissions_url": "https://oia.hanyang.ac.kr",
       "summary_vi": "Trường đại học mạnh về kỹ thuật và kinh doanh tại Seoul.",
@@ -223,18 +642,199 @@
         "nearest_subway": "Ga Hanyang Univ. (Line 2)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn - Seoul Campus (Khóa chính quy 10 tuần/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1850000,
+          "tuition_per_year_krw": 7400000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 334000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (Cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://iie.hanyang.ac.kr/front/regular/admission/tuition",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn - ERICA Campus, Ansan (Khóa chính quy 10 tuần/kỳ, học phí gồm bảo hiểm)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1500000,
+          "tuition_per_year_krw": 6000000,
+          "application_fee_krw": 100000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 268000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://ericaiie.hanyang.ac.kr/eng_korean-language-course/eng_registration/eng_kor-pay",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw",
+            "estimated_first_year_vnd"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy - Seoul Campus (khối Nhân văn, Xã hội & Kinh doanh, học phí tham chiếu kỳ 2 năm 2026)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 4,
+          "tuition_per_term_krw": 5279000,
+          "tuition_per_year_krw": 10558000,
+          "application_fee_krw": 142000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 397000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+          "majors_list": [
+            "Kinh doanh",
+            "Kinh tế - Tài chính",
+            "Truyền thông",
+            "Du lịch",
+            "Khoa học máy tính",
+            "Cơ khí",
+            "Kiến trúc",
+            "Thiết kế nội thất"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw",
+            "tuition_per_year_krw",
+            "estimated_first_year_vnd"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": "2026-12-09",
+          "deadline_date": "2027-01-07",
+          "enrollment_date": "2027-03-03",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": "2027-03-10",
+          "deadline_date": "2027-04-08",
+          "enrollment_date": "2027-06-02",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": "2027-06-09",
+          "deadline_date": "2027-07-08",
+          "enrollment_date": "2027-09-01",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": "2027-09-08",
+          "deadline_date": "2027-10-07",
+          "enrollment_date": "2027-12-03",
+          "is_open": false
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-09-01",
+          "deadline_date": "2026-09-18",
+          "enrollment_date": "2027-03-02",
+          "is_open": false
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng TOPIK đầu vào",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "TOPIK 6: miễn 100%; TOPIK 5: giảm 50% học phí kỳ đầu",
+          "conditions": "Chỉ xét chứng chỉ nộp trong thời hạn nộp hồ sơ; người tốt nghiệp THPT tại Hàn Quốc không được xét mức TOPIK 5.",
+          "deadline_date": "2026-09-30",
+          "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf"
+        },
+        {
+          "title_vi": "Học bổng Quốc tế Hanyang (HISP)",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Giảm 50%, 70% hoặc 100% học phí trong 8 kỳ",
+          "conditions": "Xét theo điểm hồ sơ hoặc tác phẩm; duy trì GPA từ 2.5 mỗi kỳ.",
+          "deadline_date": "2026-09-30",
+          "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf"
+        },
+        {
+          "title_vi": "Học bổng học viên Viện Giáo dục Quốc tế Hanyang",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Hoàn thành cấp 6: miễn 100%; cấp 5: giảm 50% học phí kỳ đầu",
+          "conditions": "Dành cho tân sinh viên đã hoàn thành khóa tiếng tại Viện Giáo dục Quốc tế Hanyang.",
+          "deadline_date": "2026-09-30",
+          "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf"
+        },
+        {
+          "title_vi": "Học bổng thành tích hệ tiếng (Seoul Campus)",
+          "track_code": "D4-1",
+          "required_topik": null,
+          "discount_text": "300.000–900.000 KRW",
+          "conditions": "Xét theo điểm số, chuyên cần và thái độ học tập ở từng cấp mỗi kỳ.",
+          "deadline_date": null,
+          "source_url": "https://iie.hanyang.ac.kr/front/regular/scholarship-activities/scholarship"
+        }
+      ],
       "source_url": "https://www.hanyang.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -253,10 +853,10 @@
           "majors_note": "Nghệ thuật, truyền thông, kinh doanh, y dược"
         }
       ],
-      "visa_tier": "unverified",
-      "is_direct_partner": false,
+      "visa_tier": "top_1",
+      "is_direct_partner": true,
       "website_url": "https://www.cau.ac.kr",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://oias.cau.ac.kr/cauoie/index.do",
       "summary_vi": "Trường nổi bật về nghệ thuật biểu diễn, truyền thông và kinh doanh tại Seoul.",
       "fit_for": [
         "Học viên theo đuổi truyền thông, điện ảnh, nghệ thuật hoặc kinh tế"
@@ -268,18 +868,160 @@
         "nearest_subway": "Ga Heukseok (Line 9)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn - Seoul Campus (Khóa chính quy 10 tuần/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1700000,
+          "tuition_per_year_krw": 6800000,
+          "application_fee_krw": 100000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 321000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (Cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_05",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối Nhân văn, Xã hội & Kinh doanh, học phí tham chiếu năm 2026)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 4,
+          "tuition_per_term_krw": 5320000,
+          "tuition_per_year_krw": 10444000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 395000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+          "majors_list": [
+            "Kinh doanh",
+            "Kinh tế",
+            "Truyền thông",
+            "Quảng cáo - Quan hệ công chúng",
+            "Điện ảnh",
+            "Thiết kế",
+            "Kỹ thuật",
+            "Phần mềm"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": "2026-11-30",
+          "deadline_date": "2027-01-08",
+          "enrollment_date": "2027-03-08",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": "2027-03-02",
+          "deadline_date": "2027-04-09",
+          "enrollment_date": "2027-06-07",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": "2027-05-31",
+          "deadline_date": "2027-07-09",
+          "enrollment_date": "2027-09-06",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": "2027-08-30",
+          "deadline_date": "2027-10-08",
+          "enrollment_date": "2027-12-06",
+          "is_open": false
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-11-16",
+          "deadline_date": "2026-11-27",
+          "enrollment_date": "2027-03-02",
+          "is_open": false,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng đầu vào theo TOPIK",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "TOPIK 6: miễn 100%; TOPIK 5: giảm 50% học phí",
+          "conditions": "Không áp dụng cho ngành Y; được cộng dồn trong phạm vi học phí.",
+          "deadline_date": "2026-12-24",
+          "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào theo khóa tiếng Hàn",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Giảm 30%–50% học phí",
+          "conditions": "Hoàn thành khóa tiếng tại Chung-Ang từ cấp 5: 50%, cấp 4: 30%; tại trường khác từ cấp 5: 30%. Không áp dụng cho ngành Y.",
+          "deadline_date": "2026-12-24",
+          "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf"
+        },
+        {
+          "title_vi": "Học bổng thành tích cho sinh viên đang học",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "Giảm 20%–100% học phí",
+          "conditions": "GPA kỳ trước từ 4.3: 100%; từ 4.0: 50%; từ 3.7: 30%; từ 3.2: 20%.",
+          "deadline_date": null,
+          "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf"
+        }
+      ],
       "source_url": "https://www.cau.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -298,10 +1040,10 @@
           "majors_note": "Khuôn viên chính thuộc nhóm SKY"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.yonsei.ac.kr",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://admission.yonsei.ac.kr",
       "summary_vi": "Một trong ba đại học hàng đầu Hàn Quốc (SKY), học thuật cạnh tranh cao.",
       "fit_for": [
         "Ứng viên có học lực và ngoại ngữ xuất sắc"
@@ -313,18 +1055,133 @@
         "nearest_subway": "Ga Sinchon (Line 2)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ, 200 giờ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1960000,
+          "tuition_per_year_krw": 7840000,
+          "application_fee_krw": 130000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 343000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://www.studyu.org/en/university-yonsei",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (năm đầu thuộc khối Giáo dục cơ sở toàn cầu; cần TOPIK 3 để vào chuyên ngành, TOPIK 4 để tốt nghiệp)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 7388000,
+          "tuition_per_year_krw": 14562000,
+          "application_fee_krw": 200000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 479000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Kinh doanh",
+            "Kinh tế",
+            "Khoa học xã hội",
+            "Kỹ thuật",
+            "Khoa học máy tính"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://www.studyu.org/en/university-yonsei",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": "2026-12-07",
+          "deadline_date": "2027-01-15",
+          "enrollment_date": "2027-03-05",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": "2027-03-08",
+          "deadline_date": "2027-04-16",
+          "enrollment_date": "2027-06-03",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": "2027-06-07",
+          "deadline_date": "2027-07-16",
+          "enrollment_date": "2027-09-01",
+          "is_open": false
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-09-01",
+          "deadline_date": "2026-09-17",
+          "enrollment_date": "2027-03-02",
+          "is_open": false,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Giảm học phí cho học viên xuất sắc hệ tiếng",
+          "track_code": "D4-1",
+          "required_topik": null,
+          "discount_text": "Giảm 30% hoặc 50% học phí",
+          "conditions": "Xét sau kỳ học đầu tiên, dành cho học viên có kết quả đứng đầu.",
+          "deadline_date": null,
+          "source_url": "https://www.studyu.org/en/university-yonsei"
+        }
+      ],
       "source_url": "https://www.yonsei.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -343,10 +1200,10 @@
           "majors_note": "Khuôn viên chính thuộc nhóm SKY"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.korea.edu",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://oia.korea.ac.kr",
       "summary_vi": "Đại học thuộc nhóm SKY tại Seoul với mạng lưới cựu sinh viên lớn.",
       "fit_for": [
         "Ứng viên cạnh tranh cao khối kinh tế, luật, khoa học xã hội và kỹ thuật"
@@ -358,18 +1215,159 @@
         "nearest_subway": "Ga Korea Univ. (Line 6)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ; học viên Việt Nam phải đăng ký 4 kỳ/1 năm)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1800000,
+          "tuition_per_year_krw": 7200000,
+          "application_fee_krw": 120000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 330000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://klceng.korea.ac.kr/klceng/course/regular_guide.do",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội tham chiếu, học phí xấp xỉ)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 5800000,
+          "tuition_per_year_krw": 11600000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 418000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (ngành Quốc tế học)",
+          "majors_list": [
+            "Nhân văn",
+            "Khoa học xã hội",
+            "Khoa học tự nhiên",
+            "Kỹ thuật",
+            "Nghệ thuật"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://oia.korea.ac.kr/oia2026/Tuition.do",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": "2026-12-07",
+          "deadline_date": "2027-01-22",
+          "enrollment_date": "2027-03-18",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": "2027-03-08",
+          "deadline_date": "2027-04-23",
+          "enrollment_date": "2027-06-16",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": "2027-06-07",
+          "deadline_date": "2027-07-23",
+          "enrollment_date": "2027-09-10",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": "2027-09-06",
+          "deadline_date": "2027-10-22",
+          "enrollment_date": "2027-12-14",
+          "is_open": false
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-08-03",
+          "deadline_date": "2026-08-31",
+          "enrollment_date": "2027-03-02",
+          "is_open": false,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng Global Leader A",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "100% học phí (2 kỳ)",
+          "conditions": "Dành cho sinh viên có kết quả xét tuyển cao nhất. Gia hạn cần tối thiểu 12 tín chỉ và GPA 3.5 mỗi kỳ.",
+          "deadline_date": "2026-08-31",
+          "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/hixZlTOCQFKYytqlJHEd.pdf"
+        },
+        {
+          "title_vi": "Học bổng Global Leader B",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "50% học phí (2 kỳ)",
+          "conditions": "Dành cho sinh viên có kết quả xét tuyển thuộc nhóm trên. Trường tự xét theo hồ sơ, không cần nộp đơn riêng.",
+          "deadline_date": "2026-08-31",
+          "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/hixZlTOCQFKYytqlJHEd.pdf"
+        },
+        {
+          "title_vi": "Học bổng Challenge C (học viên Trung tâm tiếng Hàn của trường)",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "300.000 KRW (cấp 5) hoặc 500.000 KRW (cấp 6)",
+          "conditions": "Hoàn thành khóa chính quy tại Trung tâm tiếng Hàn Đại học Korea trước khi nhập học và nộp chứng nhận cùng hồ sơ; cấp một lần ở kỳ đầu.",
+          "deadline_date": "2026-08-31",
+          "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/hixZlTOCQFKYytqlJHEd.pdf"
+        }
+      ],
       "source_url": "https://www.korea.edu",
       "verified_at": "2026-12-26"
     },
@@ -388,10 +1386,10 @@
           "majors_note": "Khách sạn - du lịch, hoạt hình/AI, kinh doanh"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.sejong.ac.kr",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://sos.sejong.ac.kr/eng/index.do",
       "summary_vi": "Trường tại Seoul được biết đến với quản trị khách sạn và các ngành sáng tạo số.",
       "fit_for": [
         "Học viên muốn học ngành khách sạn, ẩm thực hoặc công nghệ sáng tạo tại Seoul"
@@ -403,18 +1401,195 @@
         "nearest_subway": "Ga Children's Grand Park (Line 7)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 625000,
+        "avg_living_cost_krw_per_month": 1200000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1650000,
+          "tuition_per_year_krw": 6600000,
+          "application_fee_krw": 100000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 317000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp",
+            "Luyện thi TOPIK"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://sos.sejong.ac.kr/eng/admission/guide/koreanEdu.do",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối Xã hội & Khách sạn - Du lịch tham chiếu; ngành Quản trị kinh doanh và Truyền thông cần TOPIK 4)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 4669000,
+          "tuition_per_year_krw": 9338000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1600000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 373000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+          "majors_list": [
+            "Quản trị khách sạn - du lịch",
+            "Quản trị kinh doanh",
+            "Truyền thông",
+            "Trí tuệ nhân tạo",
+            "Hoạt hình"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "duration_months",
+            "insurance_per_year_krw"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": null,
+          "deadline_date": "2027-01-31",
+          "enrollment_date": "2027-03-02",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": null,
+          "deadline_date": "2027-04-12",
+          "enrollment_date": "2027-06-01",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": null,
+          "deadline_date": "2027-07-13",
+          "enrollment_date": "2027-09-01",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": null,
+          "deadline_date": "2027-10-12",
+          "enrollment_date": "2027-12-01",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-10-22",
+          "deadline_date": "2026-11-13",
+          "enrollment_date": "2027-03-02",
+          "is_open": false,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng thành tích hệ tiếng",
+          "track_code": "D4-1",
+          "required_topik": null,
+          "discount_text": "100.000 – 1.650.000 KRW mỗi kỳ",
+          "conditions": "Xét cuối kỳ theo kết quả học tập, chuyên cần và thái độ học; mỗi học viên nhận tối đa một học bổng/kỳ.",
+          "deadline_date": null,
+          "source_url": "http://sos.sejong.ac.kr/pdf/343171/%EC%84%B8%EC%A2%85%EC%96%B4%ED%95%99%EC%9B%90%20%EB%B8%8C%EB%A1%9C%EC%85%94%202026-2027%20(%EC%98%81%EC%96%B4)(%EC%99%84%EC%84%B1)%20251031.pdf"
+        },
+        {
+          "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 3)",
+          "track_code": "D-2",
+          "required_topik": 3,
+          "discount_text": "30% học phí kỳ đầu",
+          "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+          "deadline_date": "2026-11-13",
+          "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+        },
+        {
+          "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 4)",
+          "track_code": "D-2",
+          "required_topik": 4,
+          "discount_text": "50% học phí kỳ đầu",
+          "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+          "deadline_date": "2026-11-13",
+          "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+        },
+        {
+          "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 5)",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "70% học phí kỳ đầu",
+          "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+          "deadline_date": "2026-11-13",
+          "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+        },
+        {
+          "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 6)",
+          "track_code": "D-2",
+          "required_topik": 6,
+          "discount_text": "100% học phí kỳ đầu",
+          "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+          "deadline_date": "2026-11-13",
+          "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+        },
+        {
+          "title_vi": "Học bổng quốc tế Sejong B (học viên Trung tâm tiếng Sejong)",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "500.000 – 1.000.000 KRW kỳ đầu",
+          "conditions": "Hoàn thành 2 kỳ (500.000), 3 kỳ (750.000) hoặc từ 4 kỳ (1.000.000) tại Trung tâm tiếng của trường; có thể nhận cùng học bổng A.",
+          "deadline_date": "2026-11-13",
+          "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+        }
+      ],
       "source_url": "https://www.sejong.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -433,10 +1608,10 @@
           "majors_note": "SolBridge International School of Business, ẩm thực, đường sắt"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.wsu.ac.kr",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0301",
       "summary_vi": "Trường tại Daejeon có nhiều chương trình quốc tế và đào tạo tiếng Anh.",
       "fit_for": [
         "Học viên muốn học khối kinh doanh quốc tế hoặc ẩm thực tại khu vực miền Trung"
@@ -448,18 +1623,171 @@
         "nearest_subway": "Ga Daejeon (Line 1)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 300000,
+        "avg_living_cost_krw_per_month": 750000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
-      "programs": [],
-      "intakes": [],
-      "scholarships": [],
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ, 200 giờ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1300000,
+          "tuition_per_year_krw": 5200000,
+          "application_fee_krw": 60000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 254000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020101b",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (học phí công bố bằng USD: SolBridge 5.247 USD/kỳ theo mức năm 2026)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 5100000,
+          "tuition_per_year_krw": 10200000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 355000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh",
+          "majors_list": [
+            "Kinh doanh quốc tế (SolBridge)",
+            "Ẩm thực",
+            "Đường sắt",
+            "Khách sạn - du lịch",
+            "AI & Dữ liệu lớn"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "application_fee_krw",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw",
+            "tuition_per_term_krw",
+            "tuition_per_year_krw",
+            "estimated_first_year_vnd"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": "2026-12-01",
+          "deadline_date": "2026-12-31",
+          "enrollment_date": "2027-03-02",
+          "is_open": true
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": "2027-03-02",
+          "deadline_date": "2027-03-31",
+          "enrollment_date": "2027-06-01",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": "2027-06-01",
+          "deadline_date": "2027-06-30",
+          "enrollment_date": "2027-09-01",
+          "is_open": false
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": "2027-09-01",
+          "deadline_date": "2027-09-30",
+          "enrollment_date": "2027-12-01",
+          "is_open": false
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-09-01",
+          "deadline_date": "2027-01-15",
+          "enrollment_date": "2027-03-02",
+          "is_open": true,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng đầu vào hệ tiếng Hàn (TOPIK 3)",
+          "track_code": "D-2",
+          "required_topik": 3,
+          "discount_text": "30% – 50% học phí",
+          "conditions": "Mức có thể thay đổi theo điểm học bạ THPT hoặc GPA trước đó.",
+          "deadline_date": "2027-01-15",
+          "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào hệ tiếng Hàn (TOPIK 4)",
+          "track_code": "D-2",
+          "required_topik": 4,
+          "discount_text": "40% – 60% học phí",
+          "conditions": "Mức có thể thay đổi theo điểm học bạ THPT hoặc GPA trước đó.",
+          "deadline_date": "2027-01-15",
+          "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+        },
+        {
+          "title_vi": "Học bổng đầu vào hệ tiếng Hàn (TOPIK 5 trở lên)",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "100% học phí",
+          "conditions": "TOPIK 6 được miễn học phí 4 năm nếu duy trì GPA từ 3.75 mỗi kỳ.",
+          "deadline_date": "2027-01-15",
+          "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+        },
+        {
+          "title_vi": "Học bổng cho học viên Viện tiếng Hàn Woosong",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "50% – 60% học phí",
+          "conditions": "50% nếu hoàn thành 6 tháng, 60% nếu hoàn thành 1 năm tại Viện tiếng Hàn của trường.",
+          "deadline_date": "2027-01-15",
+          "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+        }
+      ],
       "source_url": "https://www.wsu.ac.kr",
       "verified_at": "2026-12-26"
     },
@@ -478,10 +1806,10 @@
           "majors_note": "Logistics, hàng không, kỹ thuật, kinh doanh"
         }
       ],
-      "visa_tier": "unverified",
+      "visa_tier": "top_1",
       "is_direct_partner": false,
       "website_url": "https://www.inha.ac.kr",
-      "admissions_url": "XYZABC",
+      "admissions_url": "https://apply.inha.ac.kr",
       "summary_vi": "Trường tại Incheon mạnh về logistics, kỹ thuật và kinh doanh quốc tế.",
       "fit_for": [
         "Học viên quan tâm logistics, chuỗi cung ứng và kỹ thuật"
@@ -493,19 +1821,1521 @@
         "nearest_subway": "Ga Inha Univ. (Suin-Bundang Line)",
         "dormitory_available": true,
         "dormitory_mandatory_first_term": null,
-        "avg_off_campus_rent_krw_per_month": null,
-        "avg_living_cost_krw_per_month": null,
-        "part_time_notes": "XYZABC"
+        "avg_off_campus_rent_krw_per_month": 300000,
+        "avg_living_cost_krw_per_month": 750000,
+        "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+        "test_fields": [
+          "avg_off_campus_rent_krw_per_month",
+          "avg_living_cost_krw_per_month",
+          "part_time_notes"
+        ]
       },
       "b2b_partner_notes": {
         "accepts_agency_referrals": null,
         "preferred_contact_channel": "XYZABC",
         "document_screening_level": "XYZABC"
       },
+      "programs": [
+        {
+          "track_code": "D4-1",
+          "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ)",
+          "duration_months": 12,
+          "min_gpa": 6.5,
+          "max_gap_years": 2,
+          "min_topik": 0,
+          "tuition_per_term_krw": 1400000,
+          "tuition_per_year_krw": 5600000,
+          "application_fee_krw": 100000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 1800000,
+          "insurance_per_year_krw": 480000,
+          "estimated_first_year_vnd": 260000000,
+          "teaching_language": "Tiếng Hàn",
+          "majors_list": [
+            "Tiếng Hàn tổng hợp (cấp 1–6)"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://ltc.inha.ac.kr/ltc/11120/subview.do",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "min_topik",
+            "duration_months",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội tham chiếu)",
+          "duration_months": 48,
+          "min_gpa": 7,
+          "max_gap_years": 3,
+          "min_topik": 3,
+          "tuition_per_term_krw": 4253000,
+          "tuition_per_year_krw": 8506000,
+          "application_fee_krw": 150000,
+          "admission_fee_krw": null,
+          "dorm_fee_6m_krw": 2200000,
+          "insurance_per_year_krw": 950000,
+          "estimated_first_year_vnd": 319000000,
+          "teaching_language": "Tiếng Hàn / Tiếng Anh (IBT, ISE)",
+          "majors_list": [
+            "Logistics",
+            "Quản trị kinh doanh",
+            "Thương mại quốc tế",
+            "Kỹ thuật cơ khí",
+            "Kỹ thuật hàng không"
+          ],
+          "intake_term": "2027-03",
+          "source_url": "https://www.studyu.org/en/university-inha",
+          "verified_at": "2026-12-26",
+          "test_fields": [
+            "min_gpa",
+            "max_gap_years",
+            "dorm_fee_6m_krw",
+            "insurance_per_year_krw"
+          ]
+        }
+      ],
+      "intakes": [
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-03",
+          "open_date": null,
+          "deadline_date": "2027-01-15",
+          "enrollment_date": "2027-03-15",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-06",
+          "open_date": null,
+          "deadline_date": "2027-04-25",
+          "enrollment_date": "2027-06-14",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-09",
+          "open_date": null,
+          "deadline_date": "2027-07-25",
+          "enrollment_date": "2027-09-13",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D4-1",
+          "intake_term": "2027-12",
+          "open_date": null,
+          "deadline_date": "2027-10-24",
+          "enrollment_date": "2027-12-13",
+          "is_open": null,
+          "test_fields": [
+            "deadline_date"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-03",
+          "open_date": "2026-09-30",
+          "deadline_date": "2026-11-05",
+          "enrollment_date": "2027-03-02",
+          "is_open": false,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        },
+        {
+          "track_code": "D-2",
+          "intake_term": "2027-09",
+          "open_date": "2027-04-14",
+          "deadline_date": "2027-05-11",
+          "enrollment_date": "2027-09-01",
+          "is_open": false,
+          "test_fields": [
+            "enrollment_date"
+          ]
+        }
+      ],
+      "scholarships": [
+        {
+          "title_vi": "Học bổng Global 1 (TOPIK 4)",
+          "track_code": "D-2",
+          "required_topik": 4,
+          "discount_text": "30% học phí 1 kỳ",
+          "conditions": "Dành cho tân sinh viên; chỉ nhận một học bổng, xét theo chứng chỉ nộp trước khi nhập học.",
+          "deadline_date": "2026-11-05",
+          "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+        },
+        {
+          "title_vi": "Học bổng Global 1 (TOPIK 5)",
+          "track_code": "D-2",
+          "required_topik": 5,
+          "discount_text": "50% học phí 1 kỳ",
+          "conditions": "Dành cho tân sinh viên; chỉ nhận một học bổng, xét theo chứng chỉ nộp trước khi nhập học.",
+          "deadline_date": "2026-11-05",
+          "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+        },
+        {
+          "title_vi": "Học bổng Global 1 (TOPIK 6)",
+          "track_code": "D-2",
+          "required_topik": 6,
+          "discount_text": "100% học phí 1 kỳ",
+          "conditions": "Dành cho tân sinh viên; chỉ nhận một học bổng, xét theo chứng chỉ nộp trước khi nhập học.",
+          "deadline_date": "2026-11-05",
+          "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+        },
+        {
+          "title_vi": "Học bổng cho học viên Trung tâm tiếng Hàn Inha",
+          "track_code": "D-2",
+          "required_topik": null,
+          "discount_text": "100% học phí 1 kỳ",
+          "conditions": "Tốt nghiệp cấp 6 tại Trung tâm tiếng Hàn của trường.",
+          "deadline_date": "2026-11-05",
+          "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+        }
+      ],
+      "source_url": "https://www.inha.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "asin-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Asin (Ashin)",
+      "name_ko": "아신대학교",
+      "name_en": "Asin University (Ashin University)",
+      "region": "seoul_metro",
+      "city": "Yangpyeong",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.acts.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Yangpyeong, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
       "programs": [],
       "intakes": [],
       "scholarships": [],
-      "source_url": "https://www.inha.ac.kr",
+      "source_url": "https://www.acts.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "daelim-university-college",
+      "country_code": "KR",
+      "name_vi": "Cao đẳng Đại học Daelim",
+      "name_ko": "대림대학교",
+      "name_en": "Daelim University College",
+      "region": "seoul_metro",
+      "city": "Anyang",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.daelim.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường cao đẳng nghề đối tác trực tiếp tại Anyang, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.daelim.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "jeonju-kijeon-college",
+      "country_code": "KR",
+      "name_vi": "Cao đẳng Jeonju Kijeon",
+      "name_ko": "전주기전대학",
+      "name_en": "Jeonju Kijeon College",
+      "region": "jeolla",
+      "city": "Jeonju",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.kijeon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường cao đẳng đối tác trực tiếp tại Jeonju, Jeollabuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kijeon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "nambu-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Nambu",
+      "name_ko": "남부대학교",
+      "name_en": "Nambu University",
+      "region": "jeolla",
+      "city": "Gwangju",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.nambu.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Gwangju.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.nambu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "daewon-university-college",
+      "country_code": "KR",
+      "name_vi": "Cao đẳng Đại học Daewon",
+      "name_ko": "대원대학교",
+      "name_en": "Daewon University College",
+      "region": "chungcheong",
+      "city": "Jecheon",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.daewon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường cao đẳng đối tác trực tiếp tại Jecheon, Chungcheongbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.daewon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "induk-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Induk",
+      "name_ko": "인덕대학교",
+      "name_en": "Induk University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.induk.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Nowon-gu, Seoul.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.induk.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "howon-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Howon",
+      "name_ko": "호원대학교",
+      "name_en": "Howon University",
+      "region": "jeolla",
+      "city": "Gunsan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.howon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Gunsan, Jeollabuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.howon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "chosun-college-of-science-and-technology",
+      "country_code": "KR",
+      "name_vi": "Cao đẳng Khoa học và Công nghệ Chosun",
+      "name_ko": "조선이공대학교",
+      "name_en": "Chosun College of Science and Technology",
+      "region": "jeolla",
+      "city": "Gwangju",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.cst.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường cao đẳng kỹ thuật đối tác trực tiếp tại Gwangju.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.cst.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kangwon-national-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Quốc gia Kangwon",
+      "name_ko": "강원대학교",
+      "name_en": "Kangwon National University",
+      "region": "gangwon",
+      "city": "Chuncheon",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.kangwon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Đại học quốc gia đối tác trực tiếp tại Chuncheon, Gangwon-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kangwon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "shinhan-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Shinhan",
+      "name_ko": "신한대학교",
+      "name_en": "Shinhan University",
+      "region": "seoul_metro",
+      "city": "Uijeongbu",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.shinhan.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Uijeongbu, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.shinhan.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "sahmyook-health-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Y tế Sahmyook",
+      "name_ko": "삼육보건대학교",
+      "name_en": "Sahmyook Health University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.shu.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường chuyên ngành y tế - điều dưỡng đối tác trực tiếp tại Seoul.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.shu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kunjang-university-college",
+      "country_code": "KR",
+      "name_vi": "Cao đẳng Đại học Kunjang",
+      "name_ko": "군장대학교",
+      "name_en": "Kunjang University College",
+      "region": "jeolla",
+      "city": "Gunsan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.kunjang.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường cao đẳng đối tác trực tiếp tại Gunsan, Jeollabuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kunjang.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kyungmin-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Kyungmin",
+      "name_ko": "경민대학교",
+      "name_en": "Kyungmin University",
+      "region": "seoul_metro",
+      "city": "Uijeongbu",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.kyungmin.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Uijeongbu, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kyungmin.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "korean-bible-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Korean Bible",
+      "name_ko": "한국성서대학교",
+      "name_en": "Korean Bible University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.bible.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Nowon-gu, Seoul.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.bible.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "chungbuk-health-and-science-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Khoa học và Y tế Chungbuk",
+      "name_ko": "충북보건과학대학교",
+      "name_en": "Chungbuk Health and Science University",
+      "region": "chungcheong",
+      "city": "Cheongju",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.chsu.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Cheongju, Chungcheongbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.chsu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "eulji-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Eulji",
+      "name_ko": "을지대학교",
+      "name_en": "Eulji University",
+      "region": "seoul_metro",
+      "city": "Seongnam",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.eulji.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học y tế đối tác trực tiếp tại Seongnam và Daejeon.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.eulji.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "sungkonghoe-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Sungkonghoe",
+      "name_ko": "성공회대학교",
+      "name_en": "Sungkonghoe University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.skhu.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Guro-gu, Seoul.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.skhu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "daejin-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Daejin",
+      "name_ko": "대진대학교",
+      "name_en": "Daejin University",
+      "region": "seoul_metro",
+      "city": "Pocheon",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.daejin.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Pocheon, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.daejin.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "daekyeung-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Daekyeung",
+      "name_ko": "대경대학교",
+      "name_en": "Daekyeung University",
+      "region": "gyeongsang",
+      "city": "Gyeongsan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.tk.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Gyeongsan, Gyeongsangbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.tk.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "gimcheon-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Gimcheon",
+      "name_ko": "김천대학교",
+      "name_en": "Gimcheon University",
+      "region": "gyeongsang",
+      "city": "Gimcheon",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.gimcheon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Gimcheon, Gyeongsangbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.gimcheon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "saekyung-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Saekyung",
+      "name_ko": "세경대학교",
+      "name_en": "Saekyung University",
+      "region": "gangwon",
+      "city": "Yeongwol",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.saekyung.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Yeongwol, Gangwon-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.saekyung.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "gachon-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Gachon",
+      "name_ko": "가천대학교",
+      "name_en": "Gachon University",
+      "region": "seoul_metro",
+      "city": "Seongnam",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.gachon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Seongnam, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.gachon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kyungsung-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Kyungsung",
+      "name_ko": "경성대학교",
+      "name_en": "Kyungsung University",
+      "region": "gyeongsang",
+      "city": "Busan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.ks.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Busan.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.ks.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kumoh-institute-of-technology",
+      "country_code": "KR",
+      "name_vi": "Học viện Công nghệ Kumoh (KIT)",
+      "name_ko": "금오공과대학교",
+      "name_en": "Kumoh Institute of Technology (KIT)",
+      "region": "gyeongsang",
+      "city": "Gumi",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.kumoh.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường công lập kỹ thuật đối tác trực tiếp tại Gumi, Gyeongsangbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kumoh.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "tongmyong-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Tongmyong",
+      "name_ko": "동명대학교",
+      "name_en": "Tongmyong University",
+      "region": "gyeongsang",
+      "city": "Busan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.tu.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Busan.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.tu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "silla-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Silla",
+      "name_ko": "신라대학교",
+      "name_en": "Silla University",
+      "region": "gyeongsang",
+      "city": "Busan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.silla.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Busan.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.silla.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "busan-university-of-foreign-studies",
+      "country_code": "KR",
+      "name_vi": "Đại học Ngoại ngữ Busan (BUFS)",
+      "name_ko": "부산외국어대학교",
+      "name_en": "Busan University of Foreign Studies (BUFS)",
+      "region": "gyeongsang",
+      "city": "Busan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.bufs.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học chuyên về ngoại ngữ và quốc tế học đối tác trực tiếp tại Busan.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.bufs.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "sunlin-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Sunlin",
+      "name_ko": "선린대학교",
+      "name_en": "Sunlin University",
+      "region": "gyeongsang",
+      "city": "Pohang",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.sunlin.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Pohang, Gyeongsangbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.sunlin.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "cheongju-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Cheongju",
+      "name_ko": "청주대학교",
+      "name_en": "Cheongju University",
+      "region": "chungcheong",
+      "city": "Cheongju",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.cju.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Cheongju, Chungcheongbuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.cju.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "baekseok-culture-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Văn hóa Baekseok",
+      "name_ko": "백석문화대학교",
+      "name_en": "Baekseok Culture University",
+      "region": "chungcheong",
+      "city": "Cheonan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.bscu.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Cheonan, Chungcheongnam-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.bscu.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "wonkwang-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Wonkwang",
+      "name_ko": "원광대학교",
+      "name_en": "Wonkwang University",
+      "region": "jeolla",
+      "city": "Iksan",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.wku.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Iksan, Jeollabuk-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.wku.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "chungwoon-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Chungwoon",
+      "name_ko": "청운대학교",
+      "name_en": "Chungwoon University",
+      "region": "chungcheong",
+      "city": "Hongseong",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.chungwoon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Hongseong và Incheon.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.chungwoon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "suwon-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Suwon",
+      "name_ko": "수원대학교",
+      "name_en": "Suwon University",
+      "region": "seoul_metro",
+      "city": "Hwaseong",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.suwon.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Hwaseong, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.suwon.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "jangan-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Jangan",
+      "name_ko": "장안대학교",
+      "name_en": "Jangan University",
+      "region": "seoul_metro",
+      "city": "Hwaseong",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.jangan.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Hwaseong, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.jangan.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "seoyeong-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Seoyeong",
+      "name_ko": "서영대학교",
+      "name_en": "Seoyeong University",
+      "region": "jeolla",
+      "city": "Gwangju",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.seoyeong.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Gwangju và Paju.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.seoyeong.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "calvin-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Calvin",
+      "name_ko": "칼빈대학교",
+      "name_en": "Calvin University",
+      "region": "seoul_metro",
+      "city": "Yongin",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.calvin.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Yongin, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.calvin.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "hansung-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Hansung",
+      "name_ko": "한성대학교",
+      "name_en": "Hansung University",
+      "region": "seoul_metro",
+      "city": "Seoul",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.hansung.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đại học đối tác trực tiếp tại Seongbuk-gu, Seoul.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.hansung.ac.kr",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "slug": "kimpo-university",
+      "country_code": "KR",
+      "name_vi": "Đại học Kimpo",
+      "name_ko": "김포대학교",
+      "name_en": "Kimpo University",
+      "region": "seoul_metro",
+      "city": "Gimpo",
+      "campuses": [],
+      "visa_tier": null,
+      "is_direct_partner": true,
+      "website_url": "https://www.kimpo.ac.kr",
+      "admissions_url": null,
+      "summary_vi": "Trường đối tác trực tiếp tại Gimpo, Gyeonggi-do.",
+      "fit_for": [],
+      "not_fit_for": [],
+      "campus_life": {
+        "nearest_subway": null,
+        "dormitory_available": true,
+        "dormitory_mandatory_first_term": null,
+        "avg_off_campus_rent_krw_per_month": null,
+        "avg_living_cost_krw_per_month": null,
+        "part_time_notes": null
+      },
+      "b2b_partner_notes": {
+        "accepts_agency_referrals": true,
+        "preferred_contact_channel": "XYZABC",
+        "document_screening_level": "XYZABC"
+      },
+      "programs": [],
+      "intakes": [],
+      "scholarships": [],
+      "source_url": "https://www.kimpo.ac.kr",
       "verified_at": "2026-12-26"
     }
   ]

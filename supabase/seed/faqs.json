@@ -7,5 +7,50 @@
     "detail_answer": "Với hệ tiếng Hàn (D4-1), nhiều trường cho phép đăng ký ban đầu không cần TOPIK, sau đó học tiếng để chuyển tiếp lên hệ chuyên ngành (D-2). Tuy nhiên, điều kiện visa và hồ sơ có thể thay đổi theo từng kỳ tuyển sinh và khu vực.",
     "source_url": "https://www.studyinkorea.go.kr",
     "verified_at": "2026-12-26"
+  },
+  {
+    "slug": "chi-phi-nam-dau-bao-nhieu",
+    "stage": "chi_phi",
+    "question": "Năm đầu du học hệ tiếng Hàn hết khoảng bao nhiêu tiền?",
+    "short_answer": "Khoảng 250–580 triệu VND, tùy thành phố và cách sinh hoạt.",
+    "detail_answer": "Mức này gồm học phí 4 kỳ, phí hồ sơ, 12 tháng sinh hoạt kể cả chỗ ở, vé máy bay và phí visa. Chưa gồm phí dịch vụ, sổ tiết kiệm và tiền cọc phòng trọ. Xem cách tính ở trang Chi phí & Học bổng.",
+    "source_url": "https://studyinkorea.go.kr/ko/life/livingExpense.do",
+    "verified_at": "2026-12-26"
+  },
+  {
+    "slug": "so-tiet-kiem-can-bao-nhieu",
+    "stage": "ho_so_visa",
+    "question": "Sổ tiết kiệm chứng minh tài chính cần bao nhiêu?",
+    "short_answer": "Hệ tiếng D4-1: từ 8–10 triệu KRW. Hệ đại học D-2: từ 16–20 triệu KRW.",
+    "detail_answer": "Mức cao áp dụng cho trường ở vùng thủ đô. Sổ hệ tiếng cần gửi từ 6 tháng, hệ đại học từ 3 tháng. Quy định có thể thay đổi nên hãy kiểm tra lại với nơi nộp visa trước khi mở sổ.",
+    "source_url": "https://visaforkorea-vt.com/customercenter/notice/view/611",
+    "verified_at": "2026-12-26"
+  },
+  {
+    "slug": "nop-visa-o-dau",
+    "stage": "ho_so_visa",
+    "question": "Tôi nộp hồ sơ visa du học ở đâu?",
+    "short_answer": "Tùy nơi cư trú: Hà Nội, Đà Nẵng hoặc TP.HCM.",
+    "detail_answer": "Huế, Đà Nẵng và Quảng Ngãi nộp tại Tổng Lãnh sự quán Hàn Quốc ở Đà Nẵng. Các tỉnh phía Bắc nộp KVAC Hà Nội, các tỉnh phía Nam nộp KVAC TP.HCM.",
+    "source_url": "https://www.mofa.go.kr/vn-danang-vi/brd/m_22986/view.do?seq=47",
+    "verified_at": "2026-12-26"
+  },
+  {
+    "slug": "bang-cap-can-apostille-khong",
+    "stage": "ho_so_visa",
+    "question": "Bằng cấp có cần chứng thực lãnh sự (hợp pháp hóa) không?",
+    "short_answer": "Có. Từ 11/09/2026, giấy tờ công của Việt Nam cần được chứng thực (Apostille / hợp pháp hóa lãnh sự) khi nộp cho Hàn Quốc.",
+    "detail_answer": "Riêng bằng và học bạ phổ thông có thể vẫn được chọn hợp pháp hóa lãnh sự trong một số trường hợp. Hãy hỏi trường muốn nhận loại nào trước khi làm.",
+    "source_url": "https://visaforkorea-vt.com/customercenter/notice/view/977",
+    "verified_at": "2026-12-26"
+  },
+  {
+    "slug": "du-hoc-he-tieng-co-duoc-lam-them-khong",
+    "stage": "song_o_han",
+    "question": "Học hệ tiếng có được đi làm thêm không?",
+    "short_answer": "Có, sau khoảng 6 tháng và phải xin phép trước.",
+    "detail_answer": "Thời gian làm thêm khoảng 10–25 giờ mỗi tuần, tùy cấp TOPIK và điểm chuyên cần. Bạn cần được trường và cơ quan xuất nhập cảnh đồng ý trước khi đi làm.",
+    "source_url": "https://sns.inu.ac.kr/bbs/ui/642/383698/download",
+    "verified_at": "2026-12-26"
   }
 ]

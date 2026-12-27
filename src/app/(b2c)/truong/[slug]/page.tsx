@@ -7,9 +7,53 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
 import { ShareBar } from "@/components/ui/share-bar";
-import type { University } from "@/features/universities/types";
+import type { Program, University } from "@/features/universities/types";
+import {
+  UPDATING,
+  cleanText,
+  displayText,
+  formatDate,
+  formatIntakeTerm,
+  formatProgramTopik,
+  formatTopik,
+  formatTuition,
+  isIsoDate,
+  nearestIntake,
+  testNote,
+  vietnamToday,
+} from "@/features/universities/utils";
+
+// Hạn nộp gần nhất phụ thuộc ngày hiện tại nên trang phải render theo từng request
+export const dynamic = "force-dynamic";
 
 const universities = universitiesData.universities as University[];
+
+const VISA_TIER_LABELS: Record<string, string> = {
+  top_1: "Ưu tiên / Chứng nhận",
+  top_2: "Thông thường",
+  top_3_restricted: "Hạn chế visa",
+  unverified: "Đang đối chiếu",
+};
+
+function isHttpUrl(value: string | null | undefined): value is string {
+  return /^https?:\/\//.test(cleanText(value) ?? "");
+}
+
+function joinTexts(values: string[]): string {
+  return values.map(cleanText).filter(Boolean).join("; ") || UPDATING;
+}
+
+function formatConditions(p: Program): string | null {
+  const known = [
+    p.min_gpa !== null && `GPA ${p.min_gpa.toLocaleString("vi-VN")}+${testNote(p, "min_gpa")}`,
+    p.max_gap_years !== null &&
+      (p.max_gap_years === 0
+        ? "Không nhận năm trống"
+        : `Tối đa ${p.max_gap_years} năm trống`) + testNote(p, "max_gap_years"),
+    formatProgramTopik(p),
+  ].filter(Boolean);
+  return known.length > 0 ? known.join(" · ") : null;
+}
 
 export async function generateMetadata({
   params,
@@ -21,7 +65,7 @@ export async function generateMetadata({
   if (!uni) return { title: "Không tìm thấy trường — AMK" };
   return {
     title: `${uni.name_vi} (${uni.name_ko}) — Học phí, Điều kiện & Visa | AMK`,
-    description: uni.summary_vi,
+    description: displayText(uni.summary_vi),
   };
 }
 
@@ -34,30 +78,75 @@ export default async function UniversityDetailPage({
   const uni = universities.find((u) => u.slug === slug);
   if (!uni) notFound();
 
-  const prog = uni.programs[0];
+  // Mỗi chương trình một dòng; có nhiều chương trình cùng hệ thì ghi rõ tên (bỏ phần trong ngoặc)
+  const programLabel = (p: Program) =>
+    uni.programs.filter((other) => other.track_code === p.track_code).length > 1
+      ? `${displayText(p.track_code)} – ${displayText(p.name_vi.split(" (")[0])}`
+      : displayText(p.track_code);
+  const perProgram = (format: (p: Program) => string | null): string[] =>
+    uni.programs.some((p) => format(p) !== null)
+      ? uni.programs.map((p) => `${programLabel(p)}: ${format(p) ?? UPDATING}`)
+      : [UPDATING];
+
+  const today = vietnamToday();
+  const deadlineIntake = nearestIntake(uni.intakes, today);
+  const enrollmentIntake =
+    deadlineIntake ?? nearestIntake(uni.intakes, today, "all", "enrollment_date");
+  const intakeName = [
+    formatIntakeTerm(enrollmentIntake?.intake_term),
+    cleanText(enrollmentIntake?.track_code),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const withIntake = (date: string) => (intakeName ? `${date} (${intakeName})` : date);
+  const enrollmentDate = formatDate(enrollmentIntake?.enrollment_date);
+
+  // Nguồn học phí lấy theo chương trình có số liệu, không có thì dùng nguồn chung của trường
+  const pricedPrograms = uni.programs.filter(
+    (p) => formatTuition(p) && cleanText(p.source_url),
+  );
+  const tuitionSources = pricedPrograms.length > 0 ? pricedPrograms : [uni];
+  const sourceText = [
+    ...new Set(
+      tuitionSources.map(
+        (s) => `${displayText(s.source_url)} · Cập nhật: ${displayText(s.verified_at)}`,
+      ),
+    ),
+  ].join("; ");
+
   const similar = universities
     .filter((u) => u.slug !== uni.slug)
     .slice(0, 3);
 
-  const keyMetrics = [
-    {
-      label: "Học phí tham khảo",
-      value: prog?.tuition_per_term_krw
-        ? `${prog.tuition_per_term_krw.toLocaleString("vi-VN")} KRW/kỳ`
-        : "XYZABC",
-    },
+  const keyMetrics: { label: string; values: string[] }[] = [
+    { label: "Học phí tham khảo", values: perProgram(formatTuition) },
     {
       label: "Thời gian học",
-      value: prog?.duration_months ? `${prog.duration_months} tháng` : "1–4 năm",
+      values: perProgram((p) =>
+        p.duration_months !== null ? `${p.duration_months} tháng${testNote(p, "duration_months")}` : null,
+      ),
     },
-    { label: "Hạn nộp gần nhất", value: "Kỳ 03/2027 (XYZABC)" },
-    { label: "Ngày nhập học", value: "Tháng 03 / 09" },
-    { label: "Địa điểm", value: uni.city },
+    {
+      label: "Hạn nộp gần nhất",
+      values: [
+        deadlineIntake
+          ? withIntake(formatDate(deadlineIntake.deadline_date) ?? UPDATING) +
+            testNote(deadlineIntake, "deadline_date")
+          : UPDATING,
+      ],
+    },
+    {
+      label: "Ngày nhập học",
+      values: [
+        enrollmentIntake && enrollmentDate
+          ? withIntake(enrollmentDate) + testNote(enrollmentIntake, "enrollment_date")
+          : intakeName || UPDATING,
+      ],
+    },
+    { label: "Địa điểm", values: [displayText(uni.city)] },
     {
       label: "Tiếng Hàn đầu vào",
-      value: prog?.min_topik !== null && prog?.min_topik !== undefined
-        ? `TOPIK ${prog.min_topik}+`
-        : "Tùy hệ (D4-1 / D-2)",
+      values: perProgram(formatProgramTopik),
     },
   ];
 
@@ -93,7 +182,7 @@ export default async function UniversityDetailPage({
               <h1 className="mt-1 text-2xl font-extrabold text-gray-900 sm:text-3xl">
                 {uni.name_vi}
               </h1>
-              <p className="mt-2 text-sm text-gray-600">{uni.summary_vi}</p>
+              <p className="mt-2 text-sm text-gray-600">{displayText(uni.summary_vi)}</p>
             </div>
             <ShareBar title={uni.name_vi} />
           </div>
@@ -103,7 +192,9 @@ export default async function UniversityDetailPage({
             {keyMetrics.map((m) => (
               <div key={m.label} className="rounded-xl border border-gray-200 bg-gray-50 p-3">
                 <span className="block text-[11px] font-medium text-gray-500">{m.label}</span>
-                <span className="mt-1 block text-xs font-bold text-gray-900">{m.value}</span>
+                {m.values.map((value, i) => (
+                  <span key={i} className="mt-1 block text-xs font-bold text-gray-900">{value}</span>
+                ))}
               </div>
             ))}
           </div>
@@ -125,49 +216,82 @@ export default async function UniversityDetailPage({
         {/* #81-#82 & #13: Khuôn mẫu cố định, mỗi mục mở đầu bằng con số cốt lõi */}
         <section id="dieu-kien" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900">1. Điều kiện đầu vào</h2>
-          <p className="mt-2 text-2xl font-extrabold text-brand">
-            GPA {prog?.min_gpa ?? "6.5+"} · TOPIK {prog?.min_topik ?? "0+"}
-          </p>
+          {perProgram(formatConditions).map((line, i) => (
+            <p key={i} className="mt-2 text-2xl font-extrabold text-brand">{line}</p>
+          ))}
           <p className="mt-1 text-sm text-gray-600">
-            Hợp với bạn: {uni.fit_for.join("; ")}.
+            Hợp với bạn: {joinTexts(uni.fit_for)}.
           </p>
         </section>
 
         <section id="hoc-phi" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900">2. Chi phí & Học phí</h2>
-          <p className="mt-2 text-2xl font-extrabold text-brand">
-            {prog?.tuition_per_term_krw
-              ? `${prog.tuition_per_term_krw.toLocaleString("vi-VN")} KRW / kỳ`
-              : "XYZABC KRW / kỳ"}
-          </p>
-          <p className="mt-1 text-xs text-gray-500">
-            Nguồn: {uni.source_url} · Cập nhật: {uni.verified_at} · Chi phí mang tính tham khảo.
+          {perProgram(formatTuition).map((line, i) => (
+            <p key={i} className="mt-2 text-2xl font-extrabold text-brand">{line}</p>
+          ))}
+          <p className="mt-1 text-xs text-gray-500 [overflow-wrap:anywhere]">
+            Nguồn: {sourceText} · Chi phí mang tính tham khảo.
           </p>
         </section>
 
         <section id="hoc-bong" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900">3. Học bổng</h2>
-          <p className="mt-2 text-2xl font-extrabold text-brand">30% – 100% (tùy TOPIK)</p>
-          <p className="mt-1 text-sm text-gray-600">
-            Áp dụng cho hệ chuyên ngành D-2 theo mức TOPIK và GPA đầu vào (`XYZABC`).
-          </p>
+          {uni.scholarships.length === 0 && (
+            <p className="mt-2 text-sm text-gray-600">{UPDATING}</p>
+          )}
+          {uni.scholarships.map((s, i) => (
+            <div key={i} className="mt-4 first-of-type:mt-2">
+              <p className="text-sm font-semibold text-gray-900">
+                {[cleanText(s.track_code), displayText(s.title_vi)].filter(Boolean).join(" · ")}
+              </p>
+              <p className="mt-1 text-2xl font-extrabold text-brand">{displayText(s.discount_text)}</p>
+              <p className="mt-1 text-sm text-gray-600">Điều kiện: {displayText(s.conditions)}</p>
+              <p className="mt-1 text-sm text-gray-600">
+                {[
+                  s.required_topik !== null && `Yêu cầu: ${formatTopik(s.required_topik)}`,
+                  isIsoDate(s.deadline_date) &&
+                    `Hạn nộp: ${formatDate(s.deadline_date)}${s.deadline_date < today ? " (đã hết hạn)" : ""}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              {isHttpUrl(s.source_url) ? (
+                <a
+                  href={s.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+                >
+                  Xem nguồn học bổng
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <p className="mt-1 text-xs text-gray-500">Nguồn: {UPDATING}</p>
+              )}
+            </div>
+          ))}
         </section>
 
         <section id="noi-o" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900">4. Nơi ở & Khu vực xung quanh</h2>
           <p className="mt-2 text-xl font-bold text-gray-900">
-            {uni.campus_life.nearest_subway}
+            {displayText(uni.campus_life.nearest_subway)}
           </p>
           <p className="mt-1 text-sm text-gray-600">
-            Ký túc xá: {uni.campus_life.dormitory_available ? "Có ký túc xá" : "XYZABC"}.{" "}
-            {uni.campus_life.part_time_notes}
+            Ký túc xá: {uni.campus_life.dormitory_available === null
+              ? UPDATING
+              : uni.campus_life.dormitory_available
+                ? "Có ký túc xá"
+                : "Không có ký túc xá"}
+            . Làm thêm: {displayText(uni.campus_life.part_time_notes)}
+            {testNote(uni.campus_life, "part_time_notes")}
           </p>
         </section>
 
         <section id="visa" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900">5. Diện Visa & Hồ sơ</h2>
           <p className="mt-2 text-xl font-bold text-gray-900">
-            Diện trường: {uni.visa_tier === "unverified" ? "Đang đối chiếu (XYZABC)" : uni.visa_tier}
+            Diện trường: {VISA_TIER_LABELS[uni.visa_tier ?? "unverified"] ?? VISA_TIER_LABELS.unverified}
           </p>
           <Link
             href="/ho-so-visa"
@@ -181,7 +305,7 @@ export default async function UniversityDetailPage({
         <section id="hoc-vien" className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900">6. Học viên AMK tại trường</h2>
           <p className="mt-2 text-sm text-gray-600">
-            Đang cập nhật câu chuyện & đánh giá thực tế từ học viên AMK (`XYZABC`).
+            Đang cập nhật câu chuyện & đánh giá thực tế từ học viên AMK.
           </p>
         </section>
 

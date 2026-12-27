@@ -13,10 +13,10 @@
       "majors_note": "Khuôn viên chính đào tạo đa ngành và hệ tiếng Hàn"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.kmu.ac.kr",
-  "admissions_url": "XYZABC",
+  "admissions_url": "https://www.kmu.ac.kr/uni/eng/page.jsp?mnu_uid=3458",
   "summary_vi": "Trường tư thục lớn tại Daegu với cộng đồng sinh viên quốc tế và Việt Nam đông đảo.",
   "fit_for": [
     "Học viên muốn tối ưu chi phí sinh hoạt ngoài Seoul"
@@ -28,18 +28,152 @@
     "nearest_subway": "Ga Keimyung Univ. (Daegu Metro Line 2)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 300000,
+    "avg_living_cost_krw_per_month": 750000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn (Khóa chính quy 10 tuần/kỳ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1300000,
+      "tuition_per_year_krw": 5200000,
+      "application_fee_krw": 110000,
+      "admission_fee_krw": 100000,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 254000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100065",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "application_fee_krw",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw",
+        "intake_term"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội, học phí tham chiếu năm 2026)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 3,
+      "tuition_per_term_krw": 3460000,
+      "tuition_per_year_krw": 6780000,
+      "application_fee_krw": 75000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 2200000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 286000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh (Keimyung Adams College)",
+      "majors_list": [
+        "Ngôn ngữ và Văn hóa Hàn Quốc",
+        "Quản trị kinh doanh",
+        "Du lịch",
+        "Khoa học xã hội",
+        "Khoa học tự nhiên",
+        "Kỹ thuật",
+        "Âm nhạc - Biểu diễn",
+        "Mỹ thuật - Thiết kế"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": null,
+      "deadline_date": "2027-01-11",
+      "enrollment_date": "2027-03-02",
+      "is_open": null,
+      "test_fields": [
+        "enrollment_date",
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-11-30",
+      "deadline_date": "2027-01-04",
+      "enrollment_date": "2027-03-02",
+      "is_open": true,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng đầu vào TOPIK 5 trở lên",
+      "track_code": "D-2",
+      "required_topik": 5,
+      "discount_text": "Miễn 100% học phí kỳ đầu",
+      "conditions": "Áp dụng một lần cho kỳ đầu tiên; nộp chứng chỉ TOPIK trong thời hạn nộp hồ sơ.",
+      "deadline_date": "2027-01-04",
+      "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+    },
+    {
+      "title_vi": "Học bổng đầu vào TOPIK 4",
+      "track_code": "D-2",
+      "required_topik": 4,
+      "discount_text": "Giảm 70% học phí kỳ đầu",
+      "conditions": "Áp dụng một lần cho kỳ đầu tiên; nộp chứng chỉ TOPIK trong thời hạn nộp hồ sơ.",
+      "deadline_date": "2027-01-04",
+      "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+    },
+    {
+      "title_vi": "Học bổng đầu vào TOPIK 3",
+      "track_code": "D-2",
+      "required_topik": 3,
+      "discount_text": "Giảm 50% học phí kỳ đầu",
+      "conditions": "Áp dụng một lần cho kỳ đầu tiên. Riêng Keimyung Adams College xét TOEFL iBT 80 hoặc IELTS 5.5 trở lên.",
+      "deadline_date": "2027-01-04",
+      "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+    },
+    {
+      "title_vi": "Học bổng sinh viên đang học (Jinri / Jeongeui / Sarang)",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "Giảm 30%–100% học phí theo GPA",
+      "conditions": "GPA từ 4.2: 100%; từ 3.0: 50%; từ 2.0: 30%. Không có môn điểm F và đạt số tín chỉ tối thiểu theo quy định.",
+      "deadline_date": null,
+      "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf"
+    }
+  ],
   "source_url": "https://www.kmu.ac.kr",
   "verified_at": "2026-12-26"
 }

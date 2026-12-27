@@ -5,20 +5,168 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
 import { ShareBar } from "@/components/ui/share-bar";
 
-const CITY_COSTS = [
-  { city: "Seoul", rent: "450.000 – 650.000", food: "350.000 – 500.000", transit: "60.000", utilities: "70.000" },
-  { city: "Incheon / Gyeonggi", rent: "350.000 – 450.000", food: "300.000 – 400.000", transit: "60.000", utilities: "60.000" },
-  { city: "Daegu / Daejeon / Gwangju", rent: "250.000 – 350.000", food: "250.000 – 350.000", transit: "50.000", utilities: "50.000" },
+export const metadata = {
+  title: "Chi phí du học Hàn Quốc & Học bổng | AMK",
+  description:
+    "Bảng tính chi phí du học Hàn Quốc năm đầu bằng VNĐ, tách rõ khoản bắt buộc và khoản ước tính theo từng thành phố.",
+};
+
+// Số liệu mở và đọc ngày 26/12/2026. Sửa số tại đây, mọi tổng trên trang tự tính lại.
+type Range = readonly [min: number, max: number];
+
+// webgia.com/ngoai-te/krw: trung bình 19,44; giá bán chuyển khoản thấp nhất 20,05. Làm tròn 20 vì gia đình phải MUA KRW.
+const VND_PER_KRW = 20;
+// webgia.com/ngoai-te/usd: trung bình 25.884
+const VND_PER_USD = 25_884;
+
+const MONTHS = 12;
+const TERMS_PER_YEAR = 4; // khóa tiếng Hàn 10 tuần, 4 kỳ/năm (inukli.inu.ac.kr/inukli/6853/subview.do)
+
+// Thẻ cư trú (ARC) 35.000 KRW từ 01/01/2025: moj.go.kr/bbs/immigration/47/590299/artclView.do
+const ARC_FEE_KRW = 35_000;
+// NHIS du học sinh 2026: sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do
+const NHIS_MONTHLY_KRW = 79_320;
+// Visa 1 lần trên 90 ngày: 50 USD (overseas.mofa.go.kr/vn-vi/wpge/m_2154/contents.do, danh sách hồ sơ LSQ Đà Nẵng)
+const VISA_FEE_USD = 50;
+// Phí nộp hộ KVAC: visaforkorea-vt.com/info/service
+const KVAC_FEE_VND = 390_000;
+// Giá "từ" khứ hồi phổ thông SGN/HAN/DAD - ICN, thấp nhất đến cao nhất trên trang: vietnamairlines.com/vi-vn/vé-máy-bay-đến-seoul
+const AIRFARE_VND: Range = [6_899_000, 8_487_000];
+
+// Đại học (D-2), bình quân cả năm công lập / tư thục: studyinkorea.go.kr/ko/plan/abroadExpenses.do
+const UNDERGRAD_TUITION_KRW: Range = [4_265_842, 7_625_336];
+
+// studyinkorea.go.kr/ko/life/livingExpense.do: đi lại 50-100 nghìn; liên lạc, bảo hiểm... 100-200 nghìn/tháng
+const TRANSIT_KRW: Range = [50_000, 100_000];
+const OTHER_KRW: Range = [100_000, 200_000]; // ĐÃ gồm NHIS, không cộng NHIS lần nữa
+
+type CityCost = {
+  city: string;
+  termTuition: Range;
+  applicationFee: Range;
+  rent: Range;
+  food: Range;
+  utilities: Range | null; // null = chưa có số liệu, không cộng vào tổng
+};
+
+// Tiền KTX theo học kỳ được chia cho 4 tháng (giả định của trang).
+const CITY_COSTS: CityCost[] = [
+  {
+    city: "Seoul",
+    // UOS 1,5 triệu (file.uos.ac.kr, brochure 2026); Ewha 1,85 triệu, phí hồ sơ 120.000 (elc.ewha.ac.kr, tuition 2026)
+    termTuition: [1_500_000, 1_850_000],
+    applicationFee: [50_000, 120_000],
+    // KTX đôi Ewha 1,5 triệu/kỳ (isa.ewha.ac.kr/oia/2264/subview.do); phòng trọ TB 625.000 (segye.com/newsView/20260811519635, thứ cấp)
+    rent: [375_000, 625_000],
+    // thấp: studyinkorea; cao: ăn ngoài 23.539/ngày x 30 (Ewha)
+    food: [200_000, 706_000],
+    utilities: [0, 101_000], // 0 nếu ở KTX; ngoài KTX: Ewha
+  },
+  {
+    city: "Incheon",
+    termTuition: [1_300_000, 1_300_000], // ĐHQG Incheon: inukli.inu.ac.kr/inukli/6853/subview.do
+    applicationFee: [70_000, 70_000],
+    rent: [220_000, 400_000], // goshiwon: gobang.kr/contents/8215 (thứ cấp)
+    food: [200_000, 328_000], // thấp: studyinkorea; cao: 3 bữa KTX ĐH Yeungnam 1.312.000/kỳ (yu.ac.kr/ic/exchange/estimated-costs.do)
+    utilities: null,
+  },
+  {
+    city: "Daegu / Daejeon / Gwangju",
+    termTuition: [1_300_000, 1_400_000], // Woosong (wkli.wsu.ac.kr, 2026); Kyungpook (en.knu.ac.kr/admission/korean01.htm)
+    applicationFee: [60_000, 70_000],
+    rent: [230_000, 292_000], // goshiwon Gwangju: gobang.kr/contents/7571 (thứ cấp); KTX ĐH Yeungnam 1.168.000/kỳ
+    food: [200_000, 328_000],
+    utilities: null,
+  },
 ];
 
+const add = (...ranges: Range[]): Range => [
+  ranges.reduce((sum, r) => sum + r[0], 0),
+  ranges.reduce((sum, r) => sum + r[1], 0),
+];
+const times = (r: Range, n: number): Range => [r[0] * n, r[1] * n];
+const span = (ranges: Range[]): Range => [
+  Math.min(...ranges.map((r) => r[0])),
+  Math.max(...ranges.map((r) => r[1])),
+];
+
+const VIETNAM_COSTS_VND = add(AIRFARE_VND, times([1, 1], VISA_FEE_USD * VND_PER_USD + KVAC_FEE_VND));
+
+const CITY_ROWS = CITY_COSTS.map((c) => {
+  const tuition = times(c.termTuition, TERMS_PER_YEAR);
+  const monthly = add(c.rent, c.food, TRANSIT_KRW, c.utilities ?? [0, 0], OTHER_KRW);
+  const koreaKrw = add(tuition, c.applicationFee, [ARC_FEE_KRW, ARC_FEE_KRW], times(monthly, MONTHS));
+  return { ...c, tuition, monthly, totalVnd: add(times(koreaKrw, VND_PER_KRW), VIETNAM_COSTS_VND) };
+});
+
+const TUITION = span(CITY_ROWS.map((c) => c.tuition));
+const APPLICATION_FEE = span(CITY_ROWS.map((c) => c.applicationFee));
+const RENT = span(CITY_ROWS.map((c) => c.rent));
+const MONTHLY = span(CITY_ROWS.map((c) => c.monthly));
+const TOTAL_VND = span(CITY_ROWS.map((c) => c.totalVnd));
+
+const num = (n: number) => Math.round(n).toLocaleString("vi-VN");
+const fmt = ([min, max]: Range) => (min === max ? num(min) : `${num(min)} – ${num(max)}`);
+const millions = (r: Range) => `${fmt([r[0] / 1e6, r[1] / 1e6])} triệu VND`;
+const krwToMillions = (r: Range) => millions(times(r, VND_PER_KRW));
+
 const BUDGET_7_STEPS = [
-  "1. Phí dịch vụ & xử lý hồ sơ tại Việt Nam (XYZABC VND)",
-  "2. Phí xét hồ sơ nộp trường Hàn Quốc (~70.000 – 150.000 KRW)",
-  "3. Học phí kỳ/năm đầu đóng theo Invoice của trường",
-  "4. Ký túc xá 6 tháng đầu (hoặc tiền cọc thuê phòng)",
-  "5. Sổ tiết kiệm chứng minh tài chính (10.000 – 20.000 USD / 20 triệu KRW)",
-  "6. Vé máy bay 1 chiều + Bảo hiểm + Khám lao",
-  "7. Sinh hoạt phí 2–3 tháng đầu mang theo khi mới sang",
+  {
+    title: "1. Phí dịch vụ & xử lý hồ sơ tại Việt Nam",
+    note: "Chưa nằm trong tổng dự trù",
+    amount: "Liên hệ AMK",
+    vnd: "Nhận báo giá theo hồ sơ",
+  },
+  {
+    title: "2. Phí xét hồ sơ nộp trường Hàn Quốc",
+    note: "Đóng khi nộp hồ sơ",
+    amount: `${fmt(APPLICATION_FEE)} KRW`,
+    vnd: `~${krwToMillions(APPLICATION_FEE)}`,
+  },
+  {
+    title: `3. Học phí năm đầu hệ tiếng (${TERMS_PER_YEAR} kỳ)`,
+    note: "Đóng theo Invoice của trường",
+    amount: `${fmt(TUITION)} KRW`,
+    vnd: `~${krwToMillions(TUITION)}`,
+  },
+  {
+    title: `4. Chỗ ở ${MONTHS} tháng`,
+    note: "Ký túc xá hoặc phòng trọ (tính 1 nơi/tháng)",
+    amount: `${fmt(times(RENT, MONTHS))} KRW`,
+    vnd: `~${krwToMillions(times(RENT, MONTHS))}`,
+  },
+  {
+    title: "5. Sổ tiết kiệm chứng minh tài chính",
+    note: "KHÔNG phải tiền chi tiêu nên không cộng vào tổng",
+    amount: "8 – 20 triệu KRW",
+    vnd: "D-4: 8–10tr KRW (6 tháng) · D-2: 16–20tr KRW (3 tháng)",
+  },
+  {
+    title: "6. Vé máy bay, visa và phí KVAC",
+    note: "Chưa gồm khám lao, dịch thuật & chứng thực lãnh sự",
+    amount: `${fmt(VIETNAM_COSTS_VND)} VND`,
+    vnd: `~${millions(VIETNAM_COSTS_VND)}`,
+  },
+  {
+    title: "7. Sinh hoạt phí mang theo 3 tháng đầu",
+    note: `Đã nằm trong ${MONTHS} tháng sinh hoạt, không cộng thêm`,
+    amount: `${fmt(times(MONTHLY, 3))} KRW`,
+    vnd: `~${krwToMillions(times(MONTHLY, 3))}`,
+  },
+];
+
+const SOURCES = [
+  { label: "Study in Korea: sinh hoạt phí", href: "https://studyinkorea.go.kr/ko/life/livingExpense.do" },
+  { label: "Study in Korea: học phí đại học", href: "https://studyinkorea.go.kr/ko/plan/abroadExpenses.do" },
+  { label: "ĐH Ewha", href: "https://isa.ewha.ac.kr/oia/2264/subview.do" },
+  { label: "ĐHQG Incheon", href: "https://inukli.inu.ac.kr/inukli/6853/subview.do" },
+  { label: "ĐHQG Kyungpook", href: "https://en.knu.ac.kr/admission/korean01.htm" },
+  { label: "ĐH Yeungnam", href: "https://www.yu.ac.kr/ic/exchange/estimated-costs.do" },
+  { label: "Bảo hiểm NHIS 2026 (ĐH Sungshin)", href: "https://sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do" },
+  { label: "Phí thẻ cư trú (Bộ Tư pháp Hàn Quốc)", href: "https://www.moj.go.kr/bbs/immigration/47/590299/artclView.do" },
+  { label: "Tiền trọ Seoul (báo Segye)", href: "https://www.segye.com/newsView/20260811519635" },
+  { label: "Giá goshiwon (Gobang)", href: "https://gobang.kr/contents/7571" },
+  { label: "Tỷ giá (WebGia)", href: "https://webgia.com/ngoai-te/krw/" },
 ];
 
 export default function ChiPhiPage() {
@@ -36,7 +184,7 @@ export default function ChiPhiPage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
               <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-                Chi phí chỉ mang tính tham khảo · Tỷ giá tạm tính: 1 KRW ≈ 18,5 VND (26/12/2026)
+                Chi phí chỉ mang tính tham khảo · Tỷ giá tạm tính: 1 KRW ≈ {VND_PER_KRW} VND (26/12/2026)
               </span>
               <h1 className="mt-3 text-2xl font-extrabold text-gray-900 sm:text-3xl">
                 Tổng chi phí năm đầu & Bảng so sánh theo thành phố
@@ -51,21 +199,74 @@ export default function ChiPhiPage() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
               <h2 className="text-sm font-bold text-gray-900">Khoản bắt buộc (Đóng theo Invoice & hợp đồng)</h2>
-              <ul className="mt-3 space-y-2 text-xs text-gray-700">
-                <li>• Học phí năm đầu: 6.000.000 – 14.000.000 KRW (~111 – 259 triệu VND)</li>
-                <li>• Ký túc xá 6 tháng: 900.000 – 2.100.000 KRW</li>
-                <li>• Phí hồ sơ & dịch vụ AMK: XYZABC VND</li>
+              <ul className="mt-3 divide-y divide-gray-200/80 text-xs text-gray-700">
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Học phí hệ tiếng ({TERMS_PER_YEAR} kỳ)</span>
+                  <div className="shrink-0 text-right">
+                    <div className="font-semibold text-gray-900">{fmt(TUITION)} KRW</div>
+                    <div className="text-[11px] text-gray-500">~{krwToMillions(TUITION)}</div>
+                  </div>
+                </li>
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Học phí ĐH (D-2) bình quân/năm (công lập – tư thục)</span>
+                  <div className="shrink-0 text-right">
+                    <div className="font-semibold text-gray-900">{fmt(UNDERGRAD_TUITION_KRW)} KRW</div>
+                    <div className="text-[11px] text-gray-500">~{krwToMillions(UNDERGRAD_TUITION_KRW)}</div>
+                  </div>
+                </li>
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Phí xét hồ sơ của trường</span>
+                  <div className="shrink-0 text-right">
+                    <div className="font-semibold text-gray-900">{fmt(APPLICATION_FEE)} KRW</div>
+                    <div className="text-[11px] text-gray-500">~{krwToMillions(APPLICATION_FEE)}</div>
+                  </div>
+                </li>
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Thẻ cư trú (ARC)</span>
+                  <div className="shrink-0 text-right">
+                    <div className="font-semibold text-gray-900">{num(ARC_FEE_KRW)} KRW</div>
+                    <div className="text-[11px] text-gray-500">~{num(ARC_FEE_KRW * VND_PER_KRW)} VND</div>
+                  </div>
+                </li>
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Phí dịch vụ AMK</span>
+                  <div className="shrink-0 text-right font-medium text-brand">
+                    Liên hệ báo giá
+                  </div>
+                </li>
               </ul>
             </div>
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
               <h2 className="text-sm font-bold text-gray-900">Khoản ước tính (Sinh hoạt tự túc tại Hàn)</h2>
-              <ul className="mt-3 space-y-2 text-xs text-gray-700">
-                <li>• Ăn uống & đi lại: 300.000 – 550.000 KRW/tháng</li>
-                <li>• Bảo hiểm y tế (NHIS) & thẻ cư trú (ARC): XYZABC KRW</li>
-                <li>• Tổng dự trù năm đầu: ~160 – 280 triệu VND (tùy vùng)</li>
+              <ul className="mt-3 divide-y divide-gray-200/80 text-xs text-gray-700">
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Sinh hoạt gồm chỗ ở / tháng (tùy thành phố)</span>
+                  <div className="shrink-0 text-right">
+                    <div className="font-semibold text-gray-900">{fmt(MONTHLY)} KRW</div>
+                    <div className="text-[11px] text-gray-500">~{krwToMillions(MONTHLY)}</div>
+                  </div>
+                </li>
+                <li className="flex items-start justify-between gap-4 py-2">
+                  <span>Bảo hiểm y tế (NHIS) / tháng (đã gồm ở trên)</span>
+                  <div className="shrink-0 text-right">
+                    <div className="font-semibold text-gray-900">{num(NHIS_MONTHLY_KRW)} KRW</div>
+                    <div className="text-[11px] text-gray-500">~{num(NHIS_MONTHLY_KRW * VND_PER_KRW)} VND</div>
+                  </div>
+                </li>
+                <li className="flex items-start justify-between gap-4 py-2 font-semibold text-gray-900">
+                  <span>Tổng dự trù năm đầu ({MONTHS} tháng, hệ tiếng)</span>
+                  <div className="shrink-0 text-right">
+                    <div className="text-sm font-extrabold text-brand">~{millions(TOTAL_VND)}</div>
+                    <div className="text-[11px] font-normal text-gray-500">Đã quy đổi VNĐ</div>
+                  </div>
+                </li>
               </ul>
             </div>
           </div>
+          <p className="mt-4 text-xs leading-relaxed text-gray-600">
+            <strong>Tổng gồm:</strong> học phí {TERMS_PER_YEAR} kỳ tiếng Hàn, phí xét hồ sơ, thẻ cư trú, {MONTHS} tháng sinh hoạt (kể cả chỗ ở), vé máy bay (giá khứ hồi), phí visa và KVAC.{" "}
+            <strong>Chưa gồm:</strong> phí dịch vụ AMK, sổ tiết kiệm, tiền cọc phòng trọ (phòng trọ Seoul thường khoảng 10 triệu KRW), khám lao, dịch thuật, Apostille và giáo trình.
+          </p>
         </section>
 
         {/* #85: Bảng so sánh 4 khoản sinh hoạt theo thành phố */}
@@ -80,32 +281,76 @@ export default function ChiPhiPage() {
                   <th className="p-3">Ăn uống</th>
                   <th className="p-3">Đi lại</th>
                   <th className="p-3">Điện nước</th>
+                  <th className="p-3">Bảo hiểm & khác</th>
+                  <th className="p-3">Cộng/tháng</th>
+                  <th className="p-3">Tổng năm đầu</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {CITY_COSTS.map((c) => (
+                {CITY_ROWS.map((c) => (
                   <tr key={c.city}>
                     <td className="p-3 font-bold text-gray-900">{c.city}</td>
-                    <td className="p-3 text-gray-700">{c.rent}</td>
-                    <td className="p-3 text-gray-700">{c.food}</td>
-                    <td className="p-3 text-gray-700">{c.transit}</td>
-                    <td className="p-3 text-gray-700">{c.utilities}</td>
+                    <td className="p-3 text-gray-700">{fmt(c.rent)}</td>
+                    <td className="p-3 text-gray-700">{fmt(c.food)}</td>
+                    <td className="p-3 text-gray-700">{fmt(TRANSIT_KRW)}</td>
+                    <td className="p-3 text-gray-700">{c.utilities ? fmt(c.utilities) : "Chưa có số liệu"}</td>
+                    <td className="p-3 text-gray-700">{fmt(OTHER_KRW)}</td>
+                    <td className="p-3 font-semibold text-gray-900">{fmt(c.monthly)}</td>
+                    <td className="p-3 font-semibold text-gray-900">~{millions(c.totalVnd)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="mt-3 text-xs leading-relaxed text-gray-600">
+            Mức thấp là ở ký túc xá hoặc goshiwon (phòng trọ nhỏ) và tự nấu ăn; mức cao ở Seoul là thuê phòng trọ và ăn ngoài cả ngày. Nơi ghi “Chưa có số liệu”, tiền điện nước chưa được cộng. Tiền ký túc xá theo học kỳ được chia cho 4 tháng. Đây là ước tính từ một số trường và trang cho thuê, không phải báo giá.
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-gray-500">
+            Nguồn (đọc ngày 26/12/2026):{" "}
+            {SOURCES.map((src, i) => (
+              <span key={src.href}>
+                {i > 0 && " · "}
+                <a href={src.href} target="_blank" rel="noreferrer" className="underline hover:text-brand">{src.label}</a>
+              </span>
+            ))}
+          </p>
         </section>
 
         {/* #25: Ngân sách 7 bước */}
         <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-bold text-gray-900">7 khoản ngân sách cần chuẩn bị theo thứ tự</h2>
-          <ul className="mt-4 space-y-2 text-sm text-gray-700">
+          <ul className="mt-4 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-gray-50 text-sm">
             {BUDGET_7_STEPS.map((step) => (
-              <li key={step} className="rounded-lg bg-gray-50 px-4 py-2.5 font-medium">
-                {step}
+              <li
+                key={step.title}
+                className="flex items-start justify-between gap-4 px-4 py-3"
+              >
+                <div>
+                  <div className="font-semibold text-gray-900">{step.title}</div>
+                  <div className="mt-0.5 text-xs text-gray-500">{step.note}</div>
+                </div>
+                <div className="shrink-0 text-right">
+                  <div className="font-bold text-gray-900">{step.amount}</div>
+                  <div className="mt-0.5 text-xs text-gray-500">{step.vnd}</div>
+                </div>
               </li>
             ))}
+            <li className="flex items-center justify-between gap-4 rounded-b-xl bg-brand/5 px-4 py-3.5">
+              <div>
+                <div className="font-extrabold text-gray-900">
+                  Tổng dự trù năm đầu ({MONTHS} tháng, hệ tiếng)
+                </div>
+                <div className="text-xs text-gray-600">
+                  Không gồm phí dịch vụ AMK và sổ tiết kiệm chứng minh tài chính
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <div className="text-base font-extrabold text-brand">
+                  ~{millions(TOTAL_VND)}
+                </div>
+                <div className="text-xs text-gray-500">Đã quy đổi VNĐ</div>
+              </div>
+            </li>
           </ul>
         </section>
       </main>

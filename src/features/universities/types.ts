@@ -23,6 +23,28 @@ export interface Program {
   intake_term: string;
   source_url: string;
   verified_at: string;
+  /** Tên các trường đang dùng số liệu test, giao diện ghi kèm "(dữ liệu test)". Có số thật thì xóa tên khỏi đây. */
+  test_fields?: string[];
+}
+
+export interface Intake {
+  track_code: string;
+  intake_term: string;
+  open_date: string | null;
+  deadline_date: string | null;
+  enrollment_date: string | null;
+  is_open: boolean | null;
+  test_fields?: string[];
+}
+
+export interface Scholarship {
+  title_vi: string;
+  track_code: string;
+  required_topik: number | null;
+  discount_text: string;
+  conditions: string;
+  deadline_date: string | null;
+  source_url: string;
 }
 
 export interface University {
@@ -34,22 +56,25 @@ export interface University {
   region: string;
   city: string;
   campuses: Campus[];
-  visa_tier: string;
+  visa_tier: string | null;
   is_direct_partner: boolean;
   website_url: string;
-  admissions_url: string;
+  admissions_url: string | null;
   summary_vi: string;
   fit_for: string[];
   not_fit_for: string[];
   campus_life: {
-    nearest_subway: string;
+    nearest_subway: string | null;
     dormitory_available: boolean | null;
     dormitory_mandatory_first_term: boolean | null;
     avg_off_campus_rent_krw_per_month: number | null;
     avg_living_cost_krw_per_month: number | null;
-    part_time_notes: string;
+    part_time_notes: string | null;
+    test_fields?: string[];
   };
   programs: Program[];
+  intakes: Intake[];
+  scholarships: Scholarship[];
   source_url: string;
   verified_at: string;
 }

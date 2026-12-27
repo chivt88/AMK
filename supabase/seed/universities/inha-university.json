@@ -13,10 +13,10 @@
       "majors_note": "Logistics, hàng không, kỹ thuật, kinh doanh"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.inha.ac.kr",
-  "admissions_url": "XYZABC",
+  "admissions_url": "https://apply.inha.ac.kr",
   "summary_vi": "Trường tại Incheon mạnh về logistics, kỹ thuật và kinh doanh quốc tế.",
   "fit_for": [
     "Học viên quan tâm logistics, chuỗi cung ứng và kỹ thuật"
@@ -28,18 +28,190 @@
     "nearest_subway": "Ga Inha Univ. (Suin-Bundang Line)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 300000,
+    "avg_living_cost_krw_per_month": 750000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1400000,
+      "tuition_per_year_krw": 5600000,
+      "application_fee_krw": 100000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 260000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp (cấp 1–6)"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://ltc.inha.ac.kr/ltc/11120/subview.do",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội tham chiếu)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 3,
+      "tuition_per_term_krw": 4253000,
+      "tuition_per_year_krw": 8506000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 2200000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 319000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh (IBT, ISE)",
+      "majors_list": [
+        "Logistics",
+        "Quản trị kinh doanh",
+        "Thương mại quốc tế",
+        "Kỹ thuật cơ khí",
+        "Kỹ thuật hàng không"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://www.studyu.org/en/university-inha",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": null,
+      "deadline_date": "2027-01-15",
+      "enrollment_date": "2027-03-15",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": null,
+      "deadline_date": "2027-04-25",
+      "enrollment_date": "2027-06-14",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": null,
+      "deadline_date": "2027-07-25",
+      "enrollment_date": "2027-09-13",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": null,
+      "deadline_date": "2027-10-24",
+      "enrollment_date": "2027-12-13",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-09-30",
+      "deadline_date": "2026-11-05",
+      "enrollment_date": "2027-03-02",
+      "is_open": false,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-09",
+      "open_date": "2027-04-14",
+      "deadline_date": "2027-05-11",
+      "enrollment_date": "2027-09-01",
+      "is_open": false,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng Global 1 (TOPIK 4)",
+      "track_code": "D-2",
+      "required_topik": 4,
+      "discount_text": "30% học phí 1 kỳ",
+      "conditions": "Dành cho tân sinh viên; chỉ nhận một học bổng, xét theo chứng chỉ nộp trước khi nhập học.",
+      "deadline_date": "2026-11-05",
+      "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+    },
+    {
+      "title_vi": "Học bổng Global 1 (TOPIK 5)",
+      "track_code": "D-2",
+      "required_topik": 5,
+      "discount_text": "50% học phí 1 kỳ",
+      "conditions": "Dành cho tân sinh viên; chỉ nhận một học bổng, xét theo chứng chỉ nộp trước khi nhập học.",
+      "deadline_date": "2026-11-05",
+      "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+    },
+    {
+      "title_vi": "Học bổng Global 1 (TOPIK 6)",
+      "track_code": "D-2",
+      "required_topik": 6,
+      "discount_text": "100% học phí 1 kỳ",
+      "conditions": "Dành cho tân sinh viên; chỉ nhận một học bổng, xét theo chứng chỉ nộp trước khi nhập học.",
+      "deadline_date": "2026-11-05",
+      "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+    },
+    {
+      "title_vi": "Học bổng cho học viên Trung tâm tiếng Hàn Inha",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "100% học phí 1 kỳ",
+      "conditions": "Tốt nghiệp cấp 6 tại Trung tâm tiếng Hàn của trường.",
+      "deadline_date": "2026-11-05",
+      "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185116/download.do"
+    }
+  ],
   "source_url": "https://www.inha.ac.kr",
   "verified_at": "2026-12-26"
 }

@@ -13,10 +13,10 @@
       "majors_note": "Khách sạn - du lịch, hoạt hình/AI, kinh doanh"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.sejong.ac.kr",
-  "admissions_url": "XYZABC",
+  "admissions_url": "https://sos.sejong.ac.kr/eng/index.do",
   "summary_vi": "Trường tại Seoul được biết đến với quản trị khách sạn và các ngành sáng tạo số.",
   "fit_for": [
     "Học viên muốn học ngành khách sạn, ẩm thực hoặc công nghệ sáng tạo tại Seoul"
@@ -28,18 +28,195 @@
     "nearest_subway": "Ga Children's Grand Park (Line 7)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 625000,
+    "avg_living_cost_krw_per_month": 1200000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1650000,
+      "tuition_per_year_krw": 6600000,
+      "application_fee_krw": 100000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 317000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp",
+        "Luyện thi TOPIK"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://sos.sejong.ac.kr/eng/admission/guide/koreanEdu.do",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (khối Xã hội & Khách sạn - Du lịch tham chiếu; ngành Quản trị kinh doanh và Truyền thông cần TOPIK 4)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 3,
+      "tuition_per_term_krw": 4669000,
+      "tuition_per_year_krw": 9338000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1600000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 373000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+      "majors_list": [
+        "Quản trị khách sạn - du lịch",
+        "Quản trị kinh doanh",
+        "Truyền thông",
+        "Trí tuệ nhân tạo",
+        "Hoạt hình"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "duration_months",
+        "insurance_per_year_krw"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": null,
+      "deadline_date": "2027-01-31",
+      "enrollment_date": "2027-03-02",
+      "is_open": true
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": null,
+      "deadline_date": "2027-04-12",
+      "enrollment_date": "2027-06-01",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": null,
+      "deadline_date": "2027-07-13",
+      "enrollment_date": "2027-09-01",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": null,
+      "deadline_date": "2027-10-12",
+      "enrollment_date": "2027-12-01",
+      "is_open": null,
+      "test_fields": [
+        "deadline_date"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-10-22",
+      "deadline_date": "2026-11-13",
+      "enrollment_date": "2027-03-02",
+      "is_open": false,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng thành tích hệ tiếng",
+      "track_code": "D4-1",
+      "required_topik": null,
+      "discount_text": "100.000 – 1.650.000 KRW mỗi kỳ",
+      "conditions": "Xét cuối kỳ theo kết quả học tập, chuyên cần và thái độ học; mỗi học viên nhận tối đa một học bổng/kỳ.",
+      "deadline_date": null,
+      "source_url": "http://sos.sejong.ac.kr/pdf/343171/%EC%84%B8%EC%A2%85%EC%96%B4%ED%95%99%EC%9B%90%20%EB%B8%8C%EB%A1%9C%EC%85%94%202026-2027%20(%EC%98%81%EC%96%B4)(%EC%99%84%EC%84%B1)%20251031.pdf"
+    },
+    {
+      "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 3)",
+      "track_code": "D-2",
+      "required_topik": 3,
+      "discount_text": "30% học phí kỳ đầu",
+      "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+      "deadline_date": "2026-11-13",
+      "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+    },
+    {
+      "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 4)",
+      "track_code": "D-2",
+      "required_topik": 4,
+      "discount_text": "50% học phí kỳ đầu",
+      "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+      "deadline_date": "2026-11-13",
+      "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+    },
+    {
+      "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 5)",
+      "track_code": "D-2",
+      "required_topik": 5,
+      "discount_text": "70% học phí kỳ đầu",
+      "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+      "deadline_date": "2026-11-13",
+      "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+    },
+    {
+      "title_vi": "Học bổng quốc tế Sejong A (hệ tiếng Hàn, TOPIK 6)",
+      "track_code": "D-2",
+      "required_topik": 6,
+      "discount_text": "100% học phí kỳ đầu",
+      "conditions": "Dành cho tân sinh viên; xét theo chứng chỉ nộp trong hạn hồ sơ.",
+      "deadline_date": "2026-11-13",
+      "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+    },
+    {
+      "title_vi": "Học bổng quốc tế Sejong B (học viên Trung tâm tiếng Sejong)",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "500.000 – 1.000.000 KRW kỳ đầu",
+      "conditions": "Hoàn thành 2 kỳ (500.000), 3 kỳ (750.000) hoặc từ 4 kỳ (1.000.000) tại Trung tâm tiếng của trường; có thể nhận cùng học bổng A.",
+      "deadline_date": "2026-11-13",
+      "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf"
+    }
+  ],
   "source_url": "https://www.sejong.ac.kr",
   "verified_at": "2026-12-26"
 }

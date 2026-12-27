@@ -13,10 +13,10 @@
       "majors_note": "Nghệ thuật, truyền thông, kinh doanh, y dược"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.cau.ac.kr",
-  "admissions_url": "XYZABC",
+  "admissions_url": "https://oias.cau.ac.kr/cauoie/index.do",
   "summary_vi": "Trường nổi bật về nghệ thuật biểu diễn, truyền thông và kinh doanh tại Seoul.",
   "fit_for": [
     "Học viên theo đuổi truyền thông, điện ảnh, nghệ thuật hoặc kinh tế"
@@ -28,18 +28,160 @@
     "nearest_subway": "Ga Heukseok (Line 9)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 625000,
+    "avg_living_cost_krw_per_month": 1200000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn - Seoul Campus (Khóa chính quy 10 tuần/kỳ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1700000,
+      "tuition_per_year_krw": 6800000,
+      "application_fee_krw": 100000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 321000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp (Cấp 1–6)"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_05",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (khối Nhân văn, Xã hội & Kinh doanh, học phí tham chiếu năm 2026)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 4,
+      "tuition_per_term_krw": 5320000,
+      "tuition_per_year_krw": 10444000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 2200000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 395000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
+      "majors_list": [
+        "Kinh doanh",
+        "Kinh tế",
+        "Truyền thông",
+        "Quảng cáo - Quan hệ công chúng",
+        "Điện ảnh",
+        "Thiết kế",
+        "Kỹ thuật",
+        "Phần mềm"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": "2026-11-30",
+      "deadline_date": "2027-01-08",
+      "enrollment_date": "2027-03-08",
+      "is_open": true
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": "2027-03-02",
+      "deadline_date": "2027-04-09",
+      "enrollment_date": "2027-06-07",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": "2027-05-31",
+      "deadline_date": "2027-07-09",
+      "enrollment_date": "2027-09-06",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": "2027-08-30",
+      "deadline_date": "2027-10-08",
+      "enrollment_date": "2027-12-06",
+      "is_open": false
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-11-16",
+      "deadline_date": "2026-11-27",
+      "enrollment_date": "2027-03-02",
+      "is_open": false,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng đầu vào theo TOPIK",
+      "track_code": "D-2",
+      "required_topik": 5,
+      "discount_text": "TOPIK 6: miễn 100%; TOPIK 5: giảm 50% học phí",
+      "conditions": "Không áp dụng cho ngành Y; được cộng dồn trong phạm vi học phí.",
+      "deadline_date": "2026-12-24",
+      "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf"
+    },
+    {
+      "title_vi": "Học bổng đầu vào theo khóa tiếng Hàn",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "Giảm 30%–50% học phí",
+      "conditions": "Hoàn thành khóa tiếng tại Chung-Ang từ cấp 5: 50%, cấp 4: 30%; tại trường khác từ cấp 5: 30%. Không áp dụng cho ngành Y.",
+      "deadline_date": "2026-12-24",
+      "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf"
+    },
+    {
+      "title_vi": "Học bổng thành tích cho sinh viên đang học",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "Giảm 20%–100% học phí",
+      "conditions": "GPA kỳ trước từ 4.3: 100%; từ 4.0: 50%; từ 3.7: 30%; từ 3.2: 20%.",
+      "deadline_date": null,
+      "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf"
+    }
+  ],
   "source_url": "https://www.cau.ac.kr",
   "verified_at": "2026-12-26"
 }

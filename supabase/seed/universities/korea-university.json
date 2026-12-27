@@ -13,10 +13,10 @@
       "majors_note": "Khuôn viên chính thuộc nhóm SKY"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.korea.edu",
-  "admissions_url": "XYZABC",
+  "admissions_url": "https://oia.korea.ac.kr",
   "summary_vi": "Đại học thuộc nhóm SKY tại Seoul với mạng lưới cựu sinh viên lớn.",
   "fit_for": [
     "Ứng viên cạnh tranh cao khối kinh tế, luật, khoa học xã hội và kỹ thuật"
@@ -28,18 +28,159 @@
     "nearest_subway": "Ga Korea Univ. (Line 6)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 625000,
+    "avg_living_cost_krw_per_month": 1200000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ; học viên Việt Nam phải đăng ký 4 kỳ/1 năm)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1800000,
+      "tuition_per_year_krw": 7200000,
+      "application_fee_krw": 120000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 330000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp (cấp 1–6)"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://klceng.korea.ac.kr/klceng/course/regular_guide.do",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội tham chiếu, học phí xấp xỉ)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 3,
+      "tuition_per_term_krw": 5800000,
+      "tuition_per_year_krw": 11600000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 2200000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 418000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh (ngành Quốc tế học)",
+      "majors_list": [
+        "Nhân văn",
+        "Khoa học xã hội",
+        "Khoa học tự nhiên",
+        "Kỹ thuật",
+        "Nghệ thuật"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://oia.korea.ac.kr/oia2026/Tuition.do",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": "2026-12-07",
+      "deadline_date": "2027-01-22",
+      "enrollment_date": "2027-03-18",
+      "is_open": true
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": "2027-03-08",
+      "deadline_date": "2027-04-23",
+      "enrollment_date": "2027-06-16",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": "2027-06-07",
+      "deadline_date": "2027-07-23",
+      "enrollment_date": "2027-09-10",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": "2027-09-06",
+      "deadline_date": "2027-10-22",
+      "enrollment_date": "2027-12-14",
+      "is_open": false
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-08-03",
+      "deadline_date": "2026-08-31",
+      "enrollment_date": "2027-03-02",
+      "is_open": false,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng Global Leader A",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "100% học phí (2 kỳ)",
+      "conditions": "Dành cho sinh viên có kết quả xét tuyển cao nhất. Gia hạn cần tối thiểu 12 tín chỉ và GPA 3.5 mỗi kỳ.",
+      "deadline_date": "2026-08-31",
+      "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/hixZlTOCQFKYytqlJHEd.pdf"
+    },
+    {
+      "title_vi": "Học bổng Global Leader B",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "50% học phí (2 kỳ)",
+      "conditions": "Dành cho sinh viên có kết quả xét tuyển thuộc nhóm trên. Trường tự xét theo hồ sơ, không cần nộp đơn riêng.",
+      "deadline_date": "2026-08-31",
+      "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/hixZlTOCQFKYytqlJHEd.pdf"
+    },
+    {
+      "title_vi": "Học bổng Challenge C (học viên Trung tâm tiếng Hàn của trường)",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "300.000 KRW (cấp 5) hoặc 500.000 KRW (cấp 6)",
+      "conditions": "Hoàn thành khóa chính quy tại Trung tâm tiếng Hàn Đại học Korea trước khi nhập học và nộp chứng nhận cùng hồ sơ; cấp một lần ở kỳ đầu.",
+      "deadline_date": "2026-08-31",
+      "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/hixZlTOCQFKYytqlJHEd.pdf"
+    }
+  ],
   "source_url": "https://www.korea.edu",
   "verified_at": "2026-12-26"
 }

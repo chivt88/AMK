@@ -13,10 +13,10 @@
       "majors_note": "SolBridge International School of Business, ẩm thực, đường sắt"
     }
   ],
-  "visa_tier": "unverified",
+  "visa_tier": "top_1",
   "is_direct_partner": false,
   "website_url": "https://www.wsu.ac.kr",
-  "admissions_url": "XYZABC",
+  "admissions_url": "https://english.wsu.ac.kr/page/index.jsp?code=eng0301",
   "summary_vi": "Trường tại Daejeon có nhiều chương trình quốc tế và đào tạo tiếng Anh.",
   "fit_for": [
     "Học viên muốn học khối kinh doanh quốc tế hoặc ẩm thực tại khu vực miền Trung"
@@ -28,18 +28,171 @@
     "nearest_subway": "Ga Daejeon (Line 1)",
     "dormitory_available": true,
     "dormitory_mandatory_first_term": null,
-    "avg_off_campus_rent_krw_per_month": null,
-    "avg_living_cost_krw_per_month": null,
-    "part_time_notes": "XYZABC"
+    "avg_off_campus_rent_krw_per_month": 300000,
+    "avg_living_cost_krw_per_month": 750000,
+    "part_time_notes": "Hệ tiếng được xin làm thêm sau khoảng 6 tháng, 10–25 giờ/tuần tùy TOPIK",
+    "test_fields": [
+      "avg_off_campus_rent_krw_per_month",
+      "avg_living_cost_krw_per_month",
+      "part_time_notes"
+    ]
   },
   "b2b_partner_notes": {
     "accepts_agency_referrals": null,
     "preferred_contact_channel": "XYZABC",
     "document_screening_level": "XYZABC"
   },
-  "programs": [],
-  "intakes": [],
-  "scholarships": [],
+  "programs": [
+    {
+      "track_code": "D4-1",
+      "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ, 200 giờ)",
+      "duration_months": 12,
+      "min_gpa": 6.5,
+      "max_gap_years": 2,
+      "min_topik": 0,
+      "tuition_per_term_krw": 1300000,
+      "tuition_per_year_krw": 5200000,
+      "application_fee_krw": 60000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 1800000,
+      "insurance_per_year_krw": 480000,
+      "estimated_first_year_vnd": 254000000,
+      "teaching_language": "Tiếng Hàn",
+      "majors_list": [
+        "Tiếng Hàn tổng hợp (cấp 1–6)"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020101b",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "min_topik",
+        "duration_months",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw"
+      ]
+    },
+    {
+      "track_code": "D-2",
+      "name_vi": "Hệ Đại học chính quy (học phí công bố bằng USD: SolBridge 5.247 USD/kỳ theo mức năm 2026)",
+      "duration_months": 48,
+      "min_gpa": 7,
+      "max_gap_years": 3,
+      "min_topik": 3,
+      "tuition_per_term_krw": 5100000,
+      "tuition_per_year_krw": 10200000,
+      "application_fee_krw": 150000,
+      "admission_fee_krw": null,
+      "dorm_fee_6m_krw": 2200000,
+      "insurance_per_year_krw": 950000,
+      "estimated_first_year_vnd": 355000000,
+      "teaching_language": "Tiếng Hàn / Tiếng Anh",
+      "majors_list": [
+        "Kinh doanh quốc tế (SolBridge)",
+        "Ẩm thực",
+        "Đường sắt",
+        "Khách sạn - du lịch",
+        "AI & Dữ liệu lớn"
+      ],
+      "intake_term": "2027-03",
+      "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf",
+      "verified_at": "2026-12-26",
+      "test_fields": [
+        "min_gpa",
+        "max_gap_years",
+        "application_fee_krw",
+        "dorm_fee_6m_krw",
+        "insurance_per_year_krw",
+        "tuition_per_term_krw",
+        "tuition_per_year_krw",
+        "estimated_first_year_vnd"
+      ]
+    }
+  ],
+  "intakes": [
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-03",
+      "open_date": "2026-12-01",
+      "deadline_date": "2026-12-31",
+      "enrollment_date": "2027-03-02",
+      "is_open": true
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-06",
+      "open_date": "2027-03-02",
+      "deadline_date": "2027-03-31",
+      "enrollment_date": "2027-06-01",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-09",
+      "open_date": "2027-06-01",
+      "deadline_date": "2027-06-30",
+      "enrollment_date": "2027-09-01",
+      "is_open": false
+    },
+    {
+      "track_code": "D4-1",
+      "intake_term": "2027-12",
+      "open_date": "2027-09-01",
+      "deadline_date": "2027-09-30",
+      "enrollment_date": "2027-12-01",
+      "is_open": false
+    },
+    {
+      "track_code": "D-2",
+      "intake_term": "2027-03",
+      "open_date": "2026-09-01",
+      "deadline_date": "2027-01-15",
+      "enrollment_date": "2027-03-02",
+      "is_open": true,
+      "test_fields": [
+        "enrollment_date"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "title_vi": "Học bổng đầu vào hệ tiếng Hàn (TOPIK 3)",
+      "track_code": "D-2",
+      "required_topik": 3,
+      "discount_text": "30% – 50% học phí",
+      "conditions": "Mức có thể thay đổi theo điểm học bạ THPT hoặc GPA trước đó.",
+      "deadline_date": "2027-01-15",
+      "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+    },
+    {
+      "title_vi": "Học bổng đầu vào hệ tiếng Hàn (TOPIK 4)",
+      "track_code": "D-2",
+      "required_topik": 4,
+      "discount_text": "40% – 60% học phí",
+      "conditions": "Mức có thể thay đổi theo điểm học bạ THPT hoặc GPA trước đó.",
+      "deadline_date": "2027-01-15",
+      "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+    },
+    {
+      "title_vi": "Học bổng đầu vào hệ tiếng Hàn (TOPIK 5 trở lên)",
+      "track_code": "D-2",
+      "required_topik": 5,
+      "discount_text": "100% học phí",
+      "conditions": "TOPIK 6 được miễn học phí 4 năm nếu duy trì GPA từ 3.75 mỗi kỳ.",
+      "deadline_date": "2027-01-15",
+      "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+    },
+    {
+      "title_vi": "Học bổng cho học viên Viện tiếng Hàn Woosong",
+      "track_code": "D-2",
+      "required_topik": null,
+      "discount_text": "50% – 60% học phí",
+      "conditions": "50% nếu hoàn thành 6 tháng, 60% nếu hoàn thành 1 năm tại Viện tiếng Hàn của trường.",
+      "deadline_date": "2027-01-15",
+      "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf"
+    }
+  ],
   "source_url": "https://www.wsu.ac.kr",
   "verified_at": "2026-12-26"
 }
