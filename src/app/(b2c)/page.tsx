@@ -52,7 +52,7 @@ export default async function HomePage() {
               AMK — Tuyển sinh du học Hàn Quốc tại Việt Nam & Hàn Quốc
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-              Tìm đúng trường Hàn Quốc phù hợp hồ sơ & ngân sách của bạn
+              Tìm kiếm, chuẩn bị và bước chân vào ngôi trường Hàn Quốc phù hợp hồ sơ và ngân sách của bạn
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-300">
               Trường, chương trình, chi phí năm đầu và checklist hồ sơ nằm ở
@@ -73,6 +73,7 @@ export default async function HomePage() {
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-gray-600 bg-gray-800 px-5 py-3 text-sm font-semibold text-gray-100 transition-colors hover:bg-gray-700"
               >
                 Tự đánh giá hồ sơ 1 phút
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>

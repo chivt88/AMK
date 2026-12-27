@@ -49,6 +49,8 @@ const INVOICE_RANGES: Record<string, readonly [min: number, max: number]> = {
   "7-14": [8, 14],
 };
 
+const DEFAULT_TOPIK = "3";
+
 type Preset = { topik?: string; intake?: string; invoice?: string; interview?: string; lang?: string };
 
 const PRESETS: { label: string; href: string; preset: Preset }[] = [
@@ -74,7 +76,7 @@ export function UniversityExplorer({
   universities,
   showQuickAssessment = true,
   defaultShowList = false,
-  initialTopik = "all",
+  initialTopik = DEFAULT_TOPIK,
   initialIntakeTerm = "all",
   initialInvoiceSpeed = "all",
   initialInterview = "all",
@@ -94,7 +96,7 @@ export function UniversityExplorer({
   const [track, setTrack] = useState("all");
   const [major, setMajor] = useState("all");
   const [topik, setTopik] = useState(initialTopik);
-  const [finance, setFinance] = useState("all");
+  const [topikChosen, setTopikChosen] = useState(false);
   const [gpa, setGpa] = useState("0");
   const [tuition, setTuition] = useState("all");
   const [intakeTerm, setIntakeTerm] = useState(initialIntakeTerm);
@@ -119,13 +121,13 @@ export function UniversityExplorer({
   const [quickGpa, setQuickGpa] = useState("7.2");
   const [quickGap, setQuickGap] = useState("1");
   const [quickTopik, setQuickTopik] = useState("0");
-  const [quickBudget, setQuickBudget] = useState("1000");
+  const [quickBudget, setQuickBudget] = useState("300");
 
   const hasQuickChanged =
     quickGpa !== "7.2" ||
     quickGap !== "1" ||
     quickTopik !== "0" ||
-    quickBudget !== "1000";
+    quickBudget !== "300";
 
   const quickFitUniversities = useMemo(() => {
     const g = Math.min(10, Math.max(0, Number(quickGpa) || 0));
@@ -186,8 +188,7 @@ export function UniversityExplorer({
     schoolQuery.trim() !== "" ||
     track !== "all" ||
     major !== "all" ||
-    topik !== "all" ||
-    finance !== "all" ||
+    topik !== DEFAULT_TOPIK ||
     gpa !== "0" ||
     tuition !== "all" ||
     intakeTerm !== "all" ||
@@ -200,24 +201,26 @@ export function UniversityExplorer({
   const filtered = useMemo(() => {
     const q = stripDiacritics(schoolQuery.trim());
     const reqTopik = Number(topik);
-    const maxFinanceVnd = finance === "all" ? null : Number(finance) * 1_000_000;
     const minGpaVal = Number(gpa);
-    const maxTuitionKrw = tuition === "all" ? null : Number(tuition);
 
     const matchesTopik = (minTopik: number | null) => {
       if (topik === "all") return true;
       if (reqTopik === 0) return minTopik === 0;
-      if (reqTopik === 4) return (minTopik ?? 0) >= 4;
-      return (minTopik ?? 0) <= reqTopik;
+      return (minTopik ?? 0) >= reqTopik;
+    };
+
+    const matchesTuition = (fee: number | null) => {
+      if (tuition === "all") return true;
+      if (tuition === "over-1700000") return (fee ?? 0) > 1_700_000;
+      return (fee ?? 0) <= Number(tuition);
     };
 
     // Một chương trình phải đạt TẤT CẢ tiêu chí, không ghép tiêu chí của hai chương trình khác nhau
     const matchesProgram = (u: University, p: Program) => {
       if (track !== "all" && p.track_code !== track) return false;
       if (!matchesTopik(p.min_topik)) return false;
-      if (maxFinanceVnd !== null && (p.estimated_first_year_vnd ?? 0) > maxFinanceVnd) return false;
       if (minGpaVal > 0 && (p.min_gpa ?? 0) > minGpaVal) return false;
-      if (maxTuitionKrw !== null && (p.tuition_per_term_krw ?? 0) > maxTuitionKrw) return false;
+      if (!matchesTuition(p.tuition_per_term_krw)) return false;
       if (interviewReq !== "all" && isInterviewRequired(u, p) !== (interviewReq === "yes")) return false;
 
       const lang = language === "ko" || language === "en" ? language : null;
@@ -284,14 +287,14 @@ export function UniversityExplorer({
           getMinTuition(a.programs) - getMinTuition(b.programs)
         );
       });
-  }, [universities, schoolQuery, track, major, topik, finance, gpa, tuition, intakeTerm, interviewReq, language, invoiceSpeed, region, dormitory, today, nearestOpenTerm, hasInvoiceData, fastestInvoice]);
+  }, [universities, schoolQuery, track, major, topik, gpa, tuition, intakeTerm, interviewReq, language, invoiceSpeed, region, dormitory, today, nearestOpenTerm, hasInvoiceData, fastestInvoice]);
 
   const resetFilters = () => {
     setSchoolQuery("");
     setTrack("all");
     setMajor("all");
-    setTopik("all");
-    setFinance("all");
+    setTopik(DEFAULT_TOPIK);
+    setTopikChosen(false);
     setGpa("0");
     setTuition("all");
     setIntakeTerm("all");
@@ -303,6 +306,21 @@ export function UniversityExplorer({
     setShowList(defaultShowList);
     setUserCollapsed(false);
   };
+
+  // Hệ tiếng và mức học phí thấp đều thuộc chương trình không cần TOPIK: nếu khách chưa tự chọn TOPIK
+  // thì bỏ mức mặc định, tránh ra 0 trường mà khách không hiểu vì sao
+  const relaxDefaultTopik = () => {
+    if (!topikChosen && topik === DEFAULT_TOPIK) setTopik("all");
+  };
+
+  // Hai nút lọc nhanh không có lựa chọn riêng trong ô chọn, nên ô hiện mục tương ứng
+  const intakeSelectValue = intakeTerm === "nearest" ? (nearestOpenTerm ?? "all") : intakeTerm;
+  const invoiceSelectValue =
+    invoiceSpeed === "fastest"
+      ? (Object.keys(INVOICE_RANGES).find(
+          (k) => fastestInvoice >= INVOICE_RANGES[k][0] && fastestInvoice <= INVOICE_RANGES[k][1],
+        ) ?? "all")
+      : invoiceSpeed;
 
   // Cần cả onClick lẫn href: bấm lại nút khi URL không đổi vẫn phải đặt lại bộ lọc
   const applyPreset = (preset: Preset) => {
@@ -356,7 +374,7 @@ export function UniversityExplorer({
 
       <div className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
 
-      {/* 8 Bộ lọc gọn gàng */}
+      {/* Bộ lọc */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label className="mb-1 block text-xs font-semibold text-gray-700">
@@ -386,7 +404,10 @@ export function UniversityExplorer({
           </label>
           <select
             value={track}
-            onChange={(e) => setTrack(e.target.value)}
+            onChange={(e) => {
+              setTrack(e.target.value);
+              if (e.target.value === "D4-1") relaxDefaultTopik();
+            }}
             className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
           >
             <option value="all">Tất cả (ALL)</option>
@@ -420,31 +441,16 @@ export function UniversityExplorer({
           </label>
           <select
             value={topik}
-            onChange={(e) => setTopik(e.target.value)}
+            onChange={(e) => {
+              setTopik(e.target.value);
+              setTopikChosen(true);
+            }}
             className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
           >
             <option value="all">Tất cả (ALL)</option>
-            <option value="0">Không cần TOPIK</option>
-            <option value="2">TOPIK 2 trở xuống</option>
-            <option value="3">TOPIK 3 trở xuống</option>
+            <option value="0">Không yêu cầu</option>
+            <option value="3">TOPIK 3 trở lên</option>
             <option value="4">TOPIK 4 trở lên</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-gray-700">
-            Tổng chi phí năm đầu (ước tính)
-          </label>
-          <select
-            value={finance}
-            onChange={(e) => setFinance(e.target.value)}
-            className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
-          >
-            <option value="all">Tất cả (ALL)</option>
-            <option value="260">Dưới 260 triệu VND</option>
-            <option value="300">Dưới 300 triệu VND</option>
-            <option value="350">Dưới 350 triệu VND</option>
-            <option value="400">Dưới 400 triệu VND</option>
           </select>
         </div>
 
@@ -471,13 +477,16 @@ export function UniversityExplorer({
           </label>
           <select
             value={tuition}
-            onChange={(e) => setTuition(e.target.value)}
+            onChange={(e) => {
+              setTuition(e.target.value);
+              if (e.target.value === "1400000" || e.target.value === "1700000") relaxDefaultTopik();
+            }}
             className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
           >
             <option value="all">Tất cả (ALL)</option>
             <option value="1400000">Dưới 1.400.000 KRW</option>
             <option value="1700000">Dưới 1.700.000 KRW</option>
-            <option value="2000000">Dưới 2.000.000 KRW</option>
+            <option value="over-1700000">Trên 1.700.000 KRW</option>
           </select>
         </div>
 
@@ -486,12 +495,11 @@ export function UniversityExplorer({
             Kỳ nhập học gần nhất
           </label>
           <select
-            value={intakeTerm}
+            value={intakeSelectValue}
             onChange={(e) => setIntakeTerm(e.target.value)}
             className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
           >
             <option value="all">Kỳ gần nhất (Tất cả)</option>
-            <option value="nearest">Còn nhận hồ sơ kỳ gần nhất</option>
             {nearestTerms.map((term) => (
               <option key={term} value={term}>
                 {formatIntakeTerm(term)}
@@ -535,12 +543,11 @@ export function UniversityExplorer({
             Tốc độ ra Invoice
           </label>
           <select
-            value={invoiceSpeed}
+            value={invoiceSelectValue}
             onChange={(e) => setInvoiceSpeed(e.target.value)}
             className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
           >
             <option value="all">Tất cả (ALL)</option>
-            <option value="fastest">Nhanh nhất hiện có</option>
             <option value="1-3">Nhanh (1–3 ngày)</option>
             <option value="5-7">Trung bình (5–7 ngày)</option>
             <option value="7-14">Tiêu chuẩn (7–14 ngày)</option>

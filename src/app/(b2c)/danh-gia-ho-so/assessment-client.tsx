@@ -10,7 +10,7 @@ export function DetailedAssessmentClient({ universities }: { universities: Unive
   const [gpa, setGpa] = useState("7.2");
   const [gapYears, setGapYears] = useState("1");
   const [topik, setTopik] = useState("0");
-  const [budget, setBudget] = useState("1000");
+  const [budget, setBudget] = useState("300");
   const [track, setTrack] = useState("all");
   const [region, setRegion] = useState("all");
 

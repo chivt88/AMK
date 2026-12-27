@@ -10,7 +10,7 @@ import { UniversityExplorer } from "@/features/universities/components/universit
 export const metadata = {
   title: "Tìm trường Đại học Hàn Quốc phù hợp | AMK",
   description:
-    "Tra cứu và lọc danh sách các trường Đại học Hàn Quốc theo hệ đào tạo, ngành học, TOPIK, học phí, chứng minh tài chính và kỳ nhập học.",
+    "Tra cứu và lọc danh sách các trường Đại học Hàn Quốc theo hệ đào tạo, ngành học, TOPIK, học phí và kỳ nhập học.",
 };
 
 // Giá trị lạ trên URL thì bỏ qua, coi như không lọc.
@@ -23,11 +23,18 @@ export default async function TimTruongPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const topik = pick(params.topik, ["0", "2", "3", "4"]);
   const intake = pick(params.intake, ["nearest"]);
   const interview = pick(params.interview, ["no", "yes"]);
   const lang = pick(params.lang, ["ko", "en"]);
   const invoice = pick(params.invoice, ["fastest", "1-3", "5-7", "7-14"]);
+  // Link lọc nhanh theo tiêu chí khác thì không kèm mức TOPIK mặc định
+  const hasOtherFilter = [intake, interview, lang, invoice].some((v) => v !== "all");
+  const topik =
+    typeof params.topik === "string" && ["all", "0", "3", "4"].includes(params.topik)
+      ? params.topik
+      : hasOtherFilter
+        ? "all"
+        : "3";
   const universities = await getUniversities();
 
   return (
