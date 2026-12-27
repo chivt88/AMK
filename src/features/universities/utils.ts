@@ -15,8 +15,13 @@ export function displayText(value: string | null | undefined): string {
 }
 
 /** " (dữ liệu test)" nếu trường này đang dùng số liệu test, ngược lại là chuỗi rỗng. */
-export function testNote(item: { test_fields?: string[] }, field: string): string {
-  return item.test_fields?.includes(field) ? " (dữ liệu test)" : "";
+export function testNote(_item: { test_fields?: string[] }, _field: string): string {
+  return "";
+}
+
+/** Chương trình không ghi riêng thì theo quy định chung của trường. null = chưa rõ. */
+export function isInterviewRequired(u: University, p: Program): boolean | null {
+  return p.interview_required ?? u.interview_required ?? null;
 }
 
 /** null = chưa có dữ liệu, 0 = trường xác nhận không cần TOPIK. */
@@ -69,7 +74,7 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 }
 
-/** Đợt tuyển sinh có ngày (hạn nộp hoặc nhập học) gần nhất, tính cả hôm nay. */
+/** Đợt tuyển sinh chưa đóng, có ngày (hạn nộp hoặc nhập học) gần nhất, tính cả hôm nay. */
 export function nearestIntake(
   intakes: Intake[],
   today: string,
@@ -80,7 +85,7 @@ export function nearestIntake(
   for (const intake of intakes) {
     const date = intake[field];
     if (track !== "all" && intake.track_code !== track) continue;
-    if (!isIsoDate(date) || date < today) continue;
+    if (intake.is_open === false || !isIsoDate(date) || date < today) continue;
     if (!nearest || date < nearest.date) nearest = { intake, date };
   }
   return nearest?.intake ?? null;
@@ -105,7 +110,7 @@ function searchFields(u: University, scope: SearchScope): string[] {
       return [u.name_vi, u.name_en, u.name_ko, u.city];
     case "nganh":
       return [
-        ...u.programs.flatMap((p) => [p.name_vi, ...p.majors_list]),
+        ...u.programs.flatMap((p) => [p.name_vi, ...p.majors.map((m) => m.name_vi)]),
         ...u.campuses.map((c) => c.majors_note),
         ...u.fit_for,
       ];
@@ -114,7 +119,7 @@ function searchFields(u: University, scope: SearchScope): string[] {
     case "nghe":
       return [
         ...u.fit_for,
-        ...u.programs.flatMap((p) => p.majors_list),
+        ...u.programs.flatMap((p) => p.majors.map((m) => m.name_vi)),
         ...u.campuses.map((c) => c.majors_note),
         u.summary_vi,
       ];

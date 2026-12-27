@@ -44,6 +44,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ, 200 giờ)",
       "duration_months": 12,
@@ -57,9 +58,16 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 254000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp (cấp 1–6)"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp (Cấp 1–6)",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020101b",
@@ -74,6 +82,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (học phí công bố bằng USD: SolBridge 5.247 USD/kỳ theo mức năm 2026)",
       "duration_months": 48,
@@ -87,13 +96,33 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 355000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh",
-      "majors_list": [
-        "Kinh doanh quốc tế (SolBridge)",
-        "Ẩm thực",
-        "Đường sắt",
-        "Khách sạn - du lịch",
-        "AI & Dữ liệu lớn"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Kinh doanh quốc tế (SolBridge)",
+          "languages": [
+            "en"
+          ]
+        },
+        {
+          "name_vi": "Ẩm thực",
+          "languages": null
+        },
+        {
+          "name_vi": "Đường sắt",
+          "languages": null
+        },
+        {
+          "name_vi": "Khách sạn - du lịch",
+          "languages": null
+        },
+        {
+          "name_vi": "AI & Dữ liệu lớn",
+          "languages": null
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_en_2027.pdf",
@@ -117,7 +146,10 @@
       "open_date": "2026-12-01",
       "deadline_date": "2026-12-31",
       "enrollment_date": "2027-03-02",
-      "is_open": true
+      "is_open": false,
+      "test_fields": [
+        "is_open"
+      ]
     },
     {
       "track_code": "D4-1",
@@ -125,7 +157,7 @@
       "open_date": "2027-03-02",
       "deadline_date": "2027-03-31",
       "enrollment_date": "2027-06-01",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D4-1",
@@ -133,7 +165,7 @@
       "open_date": "2027-06-01",
       "deadline_date": "2027-06-30",
       "enrollment_date": "2027-09-01",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D4-1",
@@ -141,7 +173,7 @@
       "open_date": "2027-09-01",
       "deadline_date": "2027-09-30",
       "enrollment_date": "2027-12-01",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D-2",
@@ -149,9 +181,10 @@
       "open_date": "2026-09-01",
       "deadline_date": "2027-01-15",
       "enrollment_date": "2027-03-02",
-      "is_open": true,
+      "is_open": false,
       "test_fields": [
-        "enrollment_date"
+        "enrollment_date",
+        "is_open"
       ]
     }
   ],
@@ -194,5 +227,11 @@
     }
   ],
   "source_url": "https://www.wsu.ac.kr",
-  "verified_at": "2026-12-26"
+  "verified_at": "2026-12-26",
+  "invoice_days": 10,
+  "interview_required": true,
+  "test_fields": [
+    "invoice_days",
+    "interview_required"
+  ]
 }

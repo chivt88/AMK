@@ -44,6 +44,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn - Seoul Campus (Khóa chính quy 10 tuần/kỳ)",
       "duration_months": 12,
@@ -57,9 +58,16 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 321000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp (Cấp 1–6)"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp (Cấp 1–6)",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_05",
@@ -73,6 +81,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (khối Nhân văn, Xã hội & Kinh doanh, học phí tham chiếu năm 2026)",
       "duration_months": 48,
@@ -86,16 +95,43 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 395000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
-      "majors_list": [
-        "Kinh doanh",
-        "Kinh tế",
-        "Truyền thông",
-        "Quảng cáo - Quan hệ công chúng",
-        "Điện ảnh",
-        "Thiết kế",
-        "Kỹ thuật",
-        "Phần mềm"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Kinh doanh",
+          "languages": null
+        },
+        {
+          "name_vi": "Kinh tế",
+          "languages": null
+        },
+        {
+          "name_vi": "Truyền thông",
+          "languages": null
+        },
+        {
+          "name_vi": "Quảng cáo - Quan hệ công chúng",
+          "languages": null
+        },
+        {
+          "name_vi": "Điện ảnh",
+          "languages": null
+        },
+        {
+          "name_vi": "Thiết kế",
+          "languages": null
+        },
+        {
+          "name_vi": "Kỹ thuật",
+          "languages": null
+        },
+        {
+          "name_vi": "Phần mềm",
+          "languages": null
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://oias.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",

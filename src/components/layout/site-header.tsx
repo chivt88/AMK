@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Menu, X, Phone } from "lucide-react";
 
 const PREPARE_LINKS = [
-  { href: "/tim-truong", label: "Tìm trường phù hợp" },
+  { href: "/tim-truong", label: "Tìm trường Hàn phù hợp" },
   { href: "/danh-gia-ho-so", label: "Đánh giá hồ sơ 1 phút" },
   { href: "/chi-phi", label: "Chi phí & Học bổng" },
   { href: "/ho-so-visa", label: "Hồ sơ & Visa" },
@@ -66,18 +66,28 @@ export function SiteHeader() {
               </div>
             </div>
 
-            <Link
-              href="/song-o-han"
-              className="text-sm font-semibold text-white transition-colors hover:text-white/80"
-            >
-              Nhịp sống tại Hàn
-            </Link>
-            <Link
-              href="/phu-huynh"
-              className="text-sm font-semibold text-white transition-colors hover:text-white/80"
-            >
-              Dành cho phụ huynh
-            </Link>
+            <div className="group relative">
+              <Link
+                href="/song-o-han"
+                className="text-sm font-semibold text-white transition-colors hover:text-white/80"
+              >
+                Nhịp sống tại Hàn ▾
+              </Link>
+              <div className="invisible absolute left-0 top-full z-50 mt-2 w-52 rounded-xl border border-gray-200 bg-white p-2 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <Link
+                  href="/song-o-han"
+                  className="block rounded-lg px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 hover:text-brand"
+                >
+                  Nhịp sống tại Hàn
+                </Link>
+                <Link
+                  href="/phu-huynh"
+                  className="block rounded-lg px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 hover:text-brand"
+                >
+                  Dành cho phụ huynh
+                </Link>
+              </div>
+            </div>
           </nav>
 
           <div className="flex items-center gap-2">

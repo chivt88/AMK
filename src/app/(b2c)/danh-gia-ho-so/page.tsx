@@ -4,8 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
 import { ShareBar } from "@/components/ui/share-bar";
-import universitiesData from "../../../../supabase/seed/universities.json";
-import type { University } from "@/features/universities/types";
+import { getUniversities } from "@/features/universities/queries";
 import { DetailedAssessmentClient } from "./assessment-client";
 
 export const metadata = {
@@ -14,10 +13,8 @@ export const metadata = {
     "Kiểm tra nhanh mức độ phù hợp của hồ sơ (GPA, năm trống, TOPIK, ngân sách, khu vực) với các trường Đại học Hàn Quốc.",
 };
 
-export default function DanhGiaHoSoPage() {
-  const universities: University[] = universitiesData.universities.map(
-    ({ b2b_partner_notes: _internal, ...publicData }) => publicData,
-  );
+export default async function DanhGiaHoSoPage() {
+  const universities = await getUniversities();
 
   return (
     <>

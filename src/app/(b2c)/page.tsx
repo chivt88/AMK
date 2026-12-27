@@ -1,12 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
-import universitiesData from "../../../supabase/seed/universities.json";
-import tracksData from "../../../supabase/seed/tracks.json";
-import faqsData from "../../../supabase/seed/faqs.json";
+import { getFaqs, getTracks, getUniversities } from "@/features/universities/queries";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HomeInteractiveShell } from "./home-client";
-import type { University, TrackInfo, FaqItem } from "@/features/universities/types";
 
 const ROADMAP_STEPS = [
   {
@@ -41,13 +38,8 @@ const ROADMAP_STEPS = [
   },
 ];
 
-export default function HomePage() {
-  // Bỏ ghi chú đối tác nội bộ: dữ liệu truyền xuống client component ai cũng xem được
-  const universities: University[] = universitiesData.universities.map(
-    ({ b2b_partner_notes: _internal, ...publicData }) => publicData,
-  );
-  const tracks = tracksData as TrackInfo[];
-  const faqs = faqsData as FaqItem[];
+export default async function HomePage() {
+  const [universities, tracks, faqs] = await Promise.all([getUniversities(), getTracks(), getFaqs()]);
 
   const topSection = (
     <>

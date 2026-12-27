@@ -206,8 +206,14 @@ export default function DoiTacPage() {
               Đại Độ, Thiên Lộc, Đông Anh, Hà Nội
             </div>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-xs text-amber-900">
-            <strong>Thông tin pháp lý &amp; năng lực AMK (Đang bổ sung):</strong> Giấy phép hoạt động tư vấn du học, Mã số doanh nghiệp, Hồ sơ đội ngũ chuyên viên và Danh sách văn phòng đại diện tại Việt Nam &amp; Hàn Quốc đang được cập nhật chi tiết tại mục này.
+          <div className="rounded-xl border border-gray-200 bg-white p-4 text-xs text-gray-700">
+            <p className="font-bold text-gray-900">Thông tin pháp lý &amp; năng lực AMK:</p>
+            <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+              <li>• Giấy phép hoạt động tư vấn du học: <strong>XXX</strong></li>
+              <li>• Mã số doanh nghiệp: <strong>XXX</strong></li>
+              <li>• Đội ngũ chuyên viên: <strong>XXX</strong></li>
+              <li>• Văn phòng đại diện (Việt Nam &amp; Hàn Quốc): <strong>XXX</strong></li>
+            </ul>
           </div>
         </section>
       </main>

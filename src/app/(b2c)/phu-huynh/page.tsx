@@ -16,7 +16,7 @@ const PARENT_PILLARS = [
   {
     icon: FileCheck2,
     title: "1. Minh bạch tài chính ngay từ đầu",
-    desc: "AMK bóc tách rõ ràng từng khoản: học phí đóng trực tiếp cho trường Hàn Quốc, phí dịch vụ hồ sơ tại Việt Nam, ký túc xá và bảo hiểm. Cam kết không phát sinh chi phí ẩn.",
+    desc: "AMK bóc tách rõ ràng thành 2 nhóm: chi phí cố định (học phí + phí tư vấn du học + vé máy bay + phí visa...) và chi phí linh hoạt (chỗ ở + ăn uống + vui chơi...). Xem bảng tính chi tiết tại trang Chi phí & Học bổng.",
   },
   {
     icon: PlaneLanding,
@@ -30,10 +30,11 @@ const PARENT_PILLARS = [
   },
 ];
 
+// Mức tổng lấy từ trang /chi-phi, sửa số ở đó thì sửa cả ở đây và faqs.json
 const PARENT_FAQS = [
   {
     q: "Gia đình cần chuẩn bị tài chính ban đầu khoảng bao nhiêu?",
-    a: "Tùy theo trường công lập hay tư thục và khu vực (Seoul hay tỉnh), tổng chi phí năm đầu (gồm học phí 1 năm, ký túc xá 6 tháng và hồ sơ) thường dao động từ 160 – 240 triệu VNĐ. AMK sẽ lập bảng dự toán chi tiết theo từng trường để gia đình chủ động.",
+    a: "Tùy theo trường công lập hay tư thục và khu vực (Seoul hay tỉnh), tổng chi phí năm đầu hệ tiếng khoảng 255 – 590 triệu VNĐ. Mức này gồm học phí 4 kỳ, phí hồ sơ, 12 tháng sinh hoạt kể cả chỗ ở, sách vở, vé máy bay và phí visa; chưa gồm phí dịch vụ AMK, sổ tiết kiệm và tiền cọc phòng trọ. Cách tính nằm ở trang Chi phí & Học bổng. AMK sẽ lập bảng dự toán chi tiết theo từng trường để gia đình chủ động.",
   },
   {
     q: "Nếu chẳng may trượt visa thì chi phí xử lý như thế nào?",

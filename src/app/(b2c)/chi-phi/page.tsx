@@ -39,6 +39,12 @@ const UNDERGRAD_TUITION_KRW: Range = [4_265_842, 7_625_336];
 // studyinkorea.go.kr/ko/life/livingExpense.do: đi lại 50-100 nghìn; liên lạc, bảo hiểm... 100-200 nghìn/tháng
 const TRANSIT_KRW: Range = [50_000, 100_000];
 const OTHER_KRW: Range = [100_000, 200_000]; // ĐÃ gồm NHIS, không cộng NHIS lần nữa
+// Phần còn lại sau khi tách NHIS thành dòng riêng
+const PERSONAL_KRW: Range = [OTHER_KRW[0] - NHIS_MONTHLY_KRW, OTHER_KRW[1] - NHIS_MONTHLY_KRW];
+
+// Cả năm. Thấp: giáo trình 50.000/cấp x 4 kỳ (gogohanguk.com/en/blog/cost-of-studying-in-korea);
+// cao: sách và đồ dùng 300.000/học kỳ x 2 (isa.ewha.ac.kr/oia/2264/subview.do)
+const BOOKS_YEAR_KRW: Range = [200_000, 600_000];
 
 type CityCost = {
   city: string;
@@ -90,18 +96,21 @@ const span = (ranges: Range[]): Range => [
   Math.max(...ranges.map((r) => r[1])),
 ];
 
-const VIETNAM_COSTS_VND = add(AIRFARE_VND, times([1, 1], VISA_FEE_USD * VND_PER_USD + KVAC_FEE_VND));
+const VISA_COST_VND = VISA_FEE_USD * VND_PER_USD + KVAC_FEE_VND;
+const VIETNAM_COSTS_VND = add(AIRFARE_VND, [VISA_COST_VND, VISA_COST_VND]);
 
 const CITY_ROWS = CITY_COSTS.map((c) => {
   const tuition = times(c.termTuition, TERMS_PER_YEAR);
   const monthly = add(c.rent, c.food, TRANSIT_KRW, c.utilities ?? [0, 0], OTHER_KRW);
-  const koreaKrw = add(tuition, c.applicationFee, [ARC_FEE_KRW, ARC_FEE_KRW], times(monthly, MONTHS));
+  const koreaKrw = add(tuition, c.applicationFee, [ARC_FEE_KRW, ARC_FEE_KRW], BOOKS_YEAR_KRW, times(monthly, MONTHS));
   return { ...c, tuition, monthly, totalVnd: add(times(koreaKrw, VND_PER_KRW), VIETNAM_COSTS_VND) };
 });
 
 const TUITION = span(CITY_ROWS.map((c) => c.tuition));
 const APPLICATION_FEE = span(CITY_ROWS.map((c) => c.applicationFee));
 const RENT = span(CITY_ROWS.map((c) => c.rent));
+const FOOD = span(CITY_ROWS.map((c) => c.food));
+const UTILITIES = span(CITY_ROWS.flatMap((c) => (c.utilities ? [c.utilities] : [])));
 const MONTHLY = span(CITY_ROWS.map((c) => c.monthly));
 const TOTAL_VND = span(CITY_ROWS.map((c) => c.totalVnd));
 
@@ -109,6 +118,66 @@ const num = (n: number) => Math.round(n).toLocaleString("vi-VN");
 const fmt = ([min, max]: Range) => (min === max ? num(min) : `${num(min)} – ${num(max)}`);
 const millions = (r: Range) => `${fmt([r[0] / 1e6, r[1] / 1e6])} triệu VND`;
 const krwToMillions = (r: Range) => millions(times(r, VND_PER_KRW));
+
+type CostItem = { label: string; amount: string; sub?: string };
+
+const krwItem = (label: string, range: Range): CostItem => ({
+  label,
+  amount: `${fmt(range)} KRW`,
+  sub: `~${range[1] * VND_PER_KRW < 1e7 ? `${fmt(times(range, VND_PER_KRW))} VND` : krwToMillions(range)}`,
+});
+
+const REQUIRED_ROWS: CostItem[] = [
+  krwItem(`Học phí hệ tiếng (${TERMS_PER_YEAR} kỳ)`, TUITION),
+  krwItem("Học phí ĐH (D-2) bình quân/năm, công lập – tư thục (để tham khảo, không cộng vào tổng hệ tiếng)", UNDERGRAD_TUITION_KRW),
+  krwItem("Phí xét hồ sơ của trường", APPLICATION_FEE),
+  krwItem("Thẻ cư trú (ARC)", [ARC_FEE_KRW, ARC_FEE_KRW]),
+  { label: "Phí visa và phí nộp hồ sơ KVAC", amount: `${num(VISA_COST_VND)} VND` },
+  { label: "Phí dịch vụ AMK (chưa cộng vào tổng)", amount: "Liên hệ báo giá" },
+];
+
+const LIVING_ROWS: CostItem[] = [
+  krwItem("Chỗ ở / tháng (tùy thành phố)", RENT),
+  krwItem("Ăn uống / tháng (tự nấu đến ăn ngoài)", FOOD),
+  krwItem("Giao thông cơ bản / tháng (tàu điện, xe buýt)", TRANSIT_KRW),
+  krwItem("Điện nước / tháng (ở ký túc xá thường đã gồm)", UTILITIES),
+  krwItem("Bảo hiểm y tế (NHIS) / tháng", [NHIS_MONTHLY_KRW, NHIS_MONTHLY_KRW]),
+  krwItem("Điện thoại, internet và chi phí khác / tháng", PERSONAL_KRW),
+  krwItem("Cộng sinh hoạt / tháng (6 khoản trên)", MONTHLY),
+  krwItem("Sách vở, đồ dùng học tập / năm", BOOKS_YEAR_KRW),
+  { label: "Vé máy bay khứ hồi Việt Nam – Hàn Quốc", amount: `${fmt(AIRFARE_VND)} VND` },
+];
+
+// Cọc phòng trọ: Ewha 10 triệu (isa.ewha.ac.kr/oia/2264/subview.do); mức phổ biến 5-10 triệu (en.uhomes.com, thứ cấp).
+// Cọc KTX: Ewha không thu, ĐH Sungshin 150.000 (sungshin.ac.kr/main_eng/15315/subview.do)
+const REFUNDABLE_ROWS: CostItem[] = [
+  krwItem("Chứng minh tài chính hệ tiếng (D-4): sổ tiết kiệm gửi từ 6 tháng, vẫn là tiền của gia đình", [8_000_000, 10_000_000]),
+  krwItem("Chứng minh tài chính hệ đại học (D-2): sổ tiết kiệm gửi từ 3 tháng", [16_000_000, 20_000_000]),
+  krwItem("Phí cọc phòng trọ: nhận lại khi trả phòng, trừ tiền thuê nợ hoặc hư hỏng (goshiwon thường cọc ít hoặc không cần)", [5_000_000, 10_000_000]),
+  krwItem("Phí cọc ký túc xá: tùy trường, có trường không thu", [0, 150_000]),
+  { label: "Học phí đã đóng nếu trượt visa", amount: "Theo Invoice", sub: "Hoàn theo quy định từng trường, có thể trừ phí" },
+  { label: "Tiền nạp thẻ giao thông T-money còn dư", amount: "Tùy số dư", sub: "Hoàn lại được, có thể trừ phí nhỏ" },
+];
+
+function CostBox({ title, intro, rows, tone = "gray" }: { title: string; intro?: string; rows: CostItem[]; tone?: "gray" | "green" }) {
+  return (
+    <div className={`rounded-xl border p-5 ${tone === "green" ? "border-emerald-200 bg-emerald-50/50" : "border-gray-200 bg-gray-50"}`}>
+      <h2 className="text-sm font-bold text-gray-900">{title}</h2>
+      {intro && <p className="mt-1 text-xs text-gray-600">{intro}</p>}
+      <ul className="mt-3 divide-y divide-gray-200/80 text-xs text-gray-700">
+        {rows.map((row) => (
+          <li key={row.label} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <span>{row.label}</span>
+            <div className="sm:shrink-0 sm:text-right">
+              <div className="font-semibold text-gray-900">{row.amount}</div>
+              {row.sub && <div className="text-[11px] text-gray-500">{row.sub}</div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 const BUDGET_7_STEPS = [
   {
@@ -125,7 +194,7 @@ const BUDGET_7_STEPS = [
   },
   {
     title: `3. Học phí năm đầu hệ tiếng (${TERMS_PER_YEAR} kỳ)`,
-    note: "Đóng theo Invoice của trường",
+    note: `Đóng theo Invoice của trường. Sách vở tính riêng ~${krwToMillions(BOOKS_YEAR_KRW)}/năm, đã có trong tổng`,
     amount: `${fmt(TUITION)} KRW`,
     vnd: `~${krwToMillions(TUITION)}`,
   },
@@ -166,6 +235,9 @@ const SOURCES = [
   { label: "Phí thẻ cư trú (Bộ Tư pháp Hàn Quốc)", href: "https://www.moj.go.kr/bbs/immigration/47/590299/artclView.do" },
   { label: "Tiền trọ Seoul (báo Segye)", href: "https://www.segye.com/newsView/20260811519635" },
   { label: "Giá goshiwon (Gobang)", href: "https://gobang.kr/contents/7571" },
+  { label: "Giá giáo trình (Go! Go! Hanguk)", href: "https://gogohanguk.com/en/blog/cost-of-studying-in-korea/" },
+  { label: "Cọc ký túc xá (ĐH Sungshin)", href: "https://www.sungshin.ac.kr/main_eng/15315/subview.do" },
+  { label: "Cọc phòng trọ (uhomes)", href: "https://en.uhomes.com/blog/south-korea-student-housing-guide-for-international-students" },
   { label: "Tỷ giá (WebGia)", href: "https://webgia.com/ngoai-te/krw/" },
 ];
 
@@ -196,76 +268,27 @@ export default function ChiPhiPage() {
             <ShareBar title="Chi phí du học Hàn Quốc" />
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-              <h2 className="text-sm font-bold text-gray-900">Khoản bắt buộc (Đóng theo Invoice & hợp đồng)</h2>
-              <ul className="mt-3 divide-y divide-gray-200/80 text-xs text-gray-700">
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Học phí hệ tiếng ({TERMS_PER_YEAR} kỳ)</span>
-                  <div className="shrink-0 text-right">
-                    <div className="font-semibold text-gray-900">{fmt(TUITION)} KRW</div>
-                    <div className="text-[11px] text-gray-500">~{krwToMillions(TUITION)}</div>
-                  </div>
-                </li>
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Học phí ĐH (D-2) bình quân/năm (công lập – tư thục)</span>
-                  <div className="shrink-0 text-right">
-                    <div className="font-semibold text-gray-900">{fmt(UNDERGRAD_TUITION_KRW)} KRW</div>
-                    <div className="text-[11px] text-gray-500">~{krwToMillions(UNDERGRAD_TUITION_KRW)}</div>
-                  </div>
-                </li>
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Phí xét hồ sơ của trường</span>
-                  <div className="shrink-0 text-right">
-                    <div className="font-semibold text-gray-900">{fmt(APPLICATION_FEE)} KRW</div>
-                    <div className="text-[11px] text-gray-500">~{krwToMillions(APPLICATION_FEE)}</div>
-                  </div>
-                </li>
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Thẻ cư trú (ARC)</span>
-                  <div className="shrink-0 text-right">
-                    <div className="font-semibold text-gray-900">{num(ARC_FEE_KRW)} KRW</div>
-                    <div className="text-[11px] text-gray-500">~{num(ARC_FEE_KRW * VND_PER_KRW)} VND</div>
-                  </div>
-                </li>
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Phí dịch vụ AMK</span>
-                  <div className="shrink-0 text-right font-medium text-brand">
-                    Liên hệ báo giá
-                  </div>
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
-              <h2 className="text-sm font-bold text-gray-900">Khoản ước tính (Sinh hoạt tự túc tại Hàn)</h2>
-              <ul className="mt-3 divide-y divide-gray-200/80 text-xs text-gray-700">
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Sinh hoạt gồm chỗ ở / tháng (tùy thành phố)</span>
-                  <div className="shrink-0 text-right">
-                    <div className="font-semibold text-gray-900">{fmt(MONTHLY)} KRW</div>
-                    <div className="text-[11px] text-gray-500">~{krwToMillions(MONTHLY)}</div>
-                  </div>
-                </li>
-                <li className="flex items-start justify-between gap-4 py-2">
-                  <span>Bảo hiểm y tế (NHIS) / tháng (đã gồm ở trên)</span>
-                  <div className="shrink-0 text-right">
-                    <div className="font-semibold text-gray-900">{num(NHIS_MONTHLY_KRW)} KRW</div>
-                    <div className="text-[11px] text-gray-500">~{num(NHIS_MONTHLY_KRW * VND_PER_KRW)} VND</div>
-                  </div>
-                </li>
-                <li className="flex items-start justify-between gap-4 py-2 font-semibold text-gray-900">
-                  <span>Tổng dự trù năm đầu ({MONTHS} tháng, hệ tiếng)</span>
-                  <div className="shrink-0 text-right">
-                    <div className="text-sm font-extrabold text-brand">~{millions(TOTAL_VND)}</div>
-                    <div className="text-[11px] font-normal text-gray-500">Đã quy đổi VNĐ</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <CostBox title="Khoản bắt buộc (Đóng theo Invoice & hợp đồng)" rows={REQUIRED_ROWS} />
+            <CostBox title="Khoản ước tính (Sinh hoạt tự túc tại Hàn & vé máy bay)" rows={LIVING_ROWS} />
+          </div>
+
+          <div className="mt-4 flex flex-col gap-1 rounded-xl border border-brand/20 bg-brand/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span className="text-sm font-bold text-gray-900">Tổng dự trù năm đầu ({MONTHS} tháng, hệ tiếng)</span>
+            <span className="text-lg font-extrabold text-brand">~{millions(TOTAL_VND)}</span>
+          </div>
+
+          <div className="mt-4">
+            <CostBox
+              tone="green"
+              title="Các khoản chi không mất đi"
+              intro="Cần có sẵn tiền nhưng được giữ lại hoặc nhận lại sau, nên không cộng vào tổng dự trù."
+              rows={REFUNDABLE_ROWS}
+            />
           </div>
           <p className="mt-4 text-xs leading-relaxed text-gray-600">
-            <strong>Tổng gồm:</strong> học phí {TERMS_PER_YEAR} kỳ tiếng Hàn, phí xét hồ sơ, thẻ cư trú, {MONTHS} tháng sinh hoạt (kể cả chỗ ở), vé máy bay (giá khứ hồi), phí visa và KVAC.{" "}
-            <strong>Chưa gồm:</strong> phí dịch vụ AMK, sổ tiết kiệm, tiền cọc phòng trọ (phòng trọ Seoul thường khoảng 10 triệu KRW), khám lao, dịch thuật, Apostille và giáo trình.
+            <strong>Tổng gồm:</strong> học phí {TERMS_PER_YEAR} kỳ tiếng Hàn, phí xét hồ sơ, thẻ cư trú, {MONTHS} tháng sinh hoạt (kể cả chỗ ở), sách vở, vé máy bay (giá khứ hồi), phí visa và KVAC.{" "}
+            <strong>Chưa gồm:</strong> phí dịch vụ AMK, sổ tiết kiệm, tiền cọc phòng trọ (phòng trọ Seoul thường khoảng 10 triệu KRW), khám lao, dịch thuật và Apostille.
           </p>
         </section>
 
@@ -323,19 +346,19 @@ export default function ChiPhiPage() {
             {BUDGET_7_STEPS.map((step) => (
               <li
                 key={step.title}
-                className="flex items-start justify-between gap-4 px-4 py-3"
+                className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
               >
                 <div>
                   <div className="font-semibold text-gray-900">{step.title}</div>
                   <div className="mt-0.5 text-xs text-gray-500">{step.note}</div>
                 </div>
-                <div className="shrink-0 text-right">
+                <div className="sm:shrink-0 sm:text-right">
                   <div className="font-bold text-gray-900">{step.amount}</div>
                   <div className="mt-0.5 text-xs text-gray-500">{step.vnd}</div>
                 </div>
               </li>
             ))}
-            <li className="flex items-center justify-between gap-4 rounded-b-xl bg-brand/5 px-4 py-3.5">
+            <li className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4 rounded-b-xl bg-brand/5 px-4 py-3.5">
               <div>
                 <div className="font-extrabold text-gray-900">
                   Tổng dự trù năm đầu ({MONTHS} tháng, hệ tiếng)
@@ -344,7 +367,7 @@ export default function ChiPhiPage() {
                   Không gồm phí dịch vụ AMK và sổ tiết kiệm chứng minh tài chính
                 </div>
               </div>
-              <div className="shrink-0 text-right">
+              <div className="sm:shrink-0 sm:text-right">
                 <div className="text-base font-extrabold text-brand">
                   ~{millions(TOTAL_VND)}
                 </div>

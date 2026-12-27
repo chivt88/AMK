@@ -10,6 +10,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Header dính trên cùng: chừa chỗ để nhảy tới #anchor vẫn thấy tiêu đề mục */
+  scroll-padding-top: 7rem;
 }
 
 body {

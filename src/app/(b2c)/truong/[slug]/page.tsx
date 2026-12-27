@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ArrowRight } from "lucide-react";
-import universitiesData from "../../../../../supabase/seed/universities.json";
+import { getUniversities } from "@/features/universities/queries";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
 import { ShareBar } from "@/components/ui/share-bar";
-import type { Program, University } from "@/features/universities/types";
+import type { Program } from "@/features/universities/types";
 import {
   UPDATING,
   cleanText,
@@ -17,6 +17,7 @@ import {
   formatProgramTopik,
   formatTopik,
   formatTuition,
+  isInterviewRequired,
   isIsoDate,
   nearestIntake,
   testNote,
@@ -26,7 +27,6 @@ import {
 // Hạn nộp gần nhất phụ thuộc ngày hiện tại nên trang phải render theo từng request
 export const dynamic = "force-dynamic";
 
-const universities = universitiesData.universities as University[];
 
 const VISA_TIER_LABELS: Record<string, string> = {
   top_1: "Ưu tiên / Chứng nhận",
@@ -61,6 +61,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const universities = await getUniversities();
   const uni = universities.find((u) => u.slug === slug);
   if (!uni) return { title: "Không tìm thấy trường — AMK" };
   return {
@@ -75,6 +76,7 @@ export default async function UniversityDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const universities = await getUniversities();
   const uni = universities.find((u) => u.slug === slug);
   if (!uni) notFound();
 
@@ -219,6 +221,41 @@ export default async function UniversityDetailPage({
           {perProgram(formatConditions).map((line, i) => (
             <p key={i} className="mt-2 text-2xl font-extrabold text-brand">{line}</p>
           ))}
+          <h3 className="mt-5 text-sm font-bold text-gray-900">Ngành học, ngôn ngữ giảng dạy &amp; phỏng vấn</h3>
+          <ul className="mt-2 divide-y divide-gray-100">
+            {uni.programs.map((p) => {
+              const interview = isInterviewRequired(uni, p);
+              const hasEnglish = p.teaching_languages.includes("en");
+              return (
+                <li key={p.code} className="py-3 text-sm text-gray-600">
+                  <p className="font-semibold text-gray-900">{p.track_code}: {displayText(p.name_vi)}</p>
+                  <p className="mt-1">
+                    Dạy bằng: {hasEnglish ? "tiếng Hàn và tiếng Anh" : "tiếng Hàn"} · Thi/phỏng vấn:{" "}
+                    {interview === null ? "đang cập nhật" : interview ? "bắt buộc" : "không bắt buộc"}
+                  </p>
+                  {p.majors.length > 0 && (
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {p.majors.map((m) => (
+                        <li key={m.name_vi} className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs text-gray-700">
+                          {m.name_vi}
+                          {m.languages?.includes("en") && (
+                            <span className="ml-1.5 font-bold text-brand">
+                              {m.languages.includes("ko") ? "Hàn + Anh" : "Tiếng Anh"}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {hasEnglish && p.majors.some((m) => m.languages === null) && (
+                    <p className="mt-2 text-xs text-gray-500">
+                      Ngành không ghi ngôn ngữ là ngành AMK đang xác nhận có lớp tiếng Anh hay không.
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
           <p className="mt-1 text-sm text-gray-600">
             Hợp với bạn: {joinTexts(uni.fit_for)}.
           </p>

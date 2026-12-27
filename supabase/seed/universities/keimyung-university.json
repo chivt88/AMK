@@ -44,6 +44,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn (Khóa chính quy 10 tuần/kỳ)",
       "duration_months": 12,
@@ -57,9 +58,16 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 254000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?tab=univ-basic-info&univCd=100065",
@@ -76,6 +84,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội, học phí tham chiếu năm 2026)",
       "duration_months": 48,
@@ -89,16 +98,49 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 286000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh (Keimyung Adams College)",
-      "majors_list": [
-        "Ngôn ngữ và Văn hóa Hàn Quốc",
-        "Quản trị kinh doanh",
-        "Du lịch",
-        "Khoa học xã hội",
-        "Khoa học tự nhiên",
-        "Kỹ thuật",
-        "Âm nhạc - Biểu diễn",
-        "Mỹ thuật - Thiết kế"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Ngôn ngữ và Văn hóa Hàn Quốc",
+          "languages": null
+        },
+        {
+          "name_vi": "Quản trị kinh doanh",
+          "languages": null
+        },
+        {
+          "name_vi": "Du lịch",
+          "languages": null
+        },
+        {
+          "name_vi": "Khoa học xã hội",
+          "languages": null
+        },
+        {
+          "name_vi": "Khoa học tự nhiên",
+          "languages": null
+        },
+        {
+          "name_vi": "Kỹ thuật",
+          "languages": null
+        },
+        {
+          "name_vi": "Âm nhạc - Biểu diễn",
+          "languages": null
+        },
+        {
+          "name_vi": "Mỹ thuật - Thiết kế",
+          "languages": null
+        },
+        {
+          "name_vi": "Kinh doanh quốc tế (Keimyung Adams College)",
+          "languages": [
+            "en"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://www.kmu.ac.kr/uni/eng/file/2027AdmissionGuidelines.pdf",
@@ -118,10 +160,11 @@
       "open_date": null,
       "deadline_date": "2027-01-11",
       "enrollment_date": "2027-03-02",
-      "is_open": null,
+      "is_open": false,
       "test_fields": [
         "enrollment_date",
-        "deadline_date"
+        "deadline_date",
+        "is_open"
       ]
     },
     {
@@ -130,9 +173,10 @@
       "open_date": "2026-11-30",
       "deadline_date": "2027-01-04",
       "enrollment_date": "2027-03-02",
-      "is_open": true,
+      "is_open": false,
       "test_fields": [
-        "enrollment_date"
+        "enrollment_date",
+        "is_open"
       ]
     }
   ],
@@ -175,5 +219,11 @@
     }
   ],
   "source_url": "https://www.kmu.ac.kr",
-  "verified_at": "2026-12-26"
+  "verified_at": "2026-12-26",
+  "invoice_days": 10,
+  "interview_required": true,
+  "test_fields": [
+    "invoice_days",
+    "interview_required"
+  ]
 }

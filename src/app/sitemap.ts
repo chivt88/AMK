@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import universitiesData from "../../supabase/seed/universities.json";
+import { getUniversities } from "@/features/universities/queries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://amkorea.vn";
   const staticRoutes = [
     "",
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/doi-tac",
   ];
 
-  const schoolRoutes = universitiesData.universities.map((u) => `/truong/${u.slug}`);
+  const schoolRoutes = (await getUniversities()).map((u) => `/truong/${u.slug}`);
 
   return [...staticRoutes, ...schoolRoutes].map((route) => ({
     url: `${baseUrl}${route}`,

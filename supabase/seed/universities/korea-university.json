@@ -44,6 +44,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ; học viên Việt Nam phải đăng ký 4 kỳ/1 năm)",
       "duration_months": 12,
@@ -57,9 +58,16 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 330000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp (cấp 1–6)"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp (Cấp 1–6)",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://klceng.korea.ac.kr/klceng/course/regular_guide.do",
@@ -73,6 +81,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (khối Nhân văn & Khoa học xã hội tham chiếu, học phí xấp xỉ)",
       "duration_months": 48,
@@ -86,13 +95,37 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 418000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh (ngành Quốc tế học)",
-      "majors_list": [
-        "Nhân văn",
-        "Khoa học xã hội",
-        "Khoa học tự nhiên",
-        "Kỹ thuật",
-        "Nghệ thuật"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Nhân văn",
+          "languages": null
+        },
+        {
+          "name_vi": "Khoa học xã hội",
+          "languages": null
+        },
+        {
+          "name_vi": "Khoa học tự nhiên",
+          "languages": null
+        },
+        {
+          "name_vi": "Kỹ thuật",
+          "languages": null
+        },
+        {
+          "name_vi": "Nghệ thuật",
+          "languages": null
+        },
+        {
+          "name_vi": "Quốc tế học",
+          "languages": [
+            "en"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://oia.korea.ac.kr/oia2026/Tuition.do",
@@ -114,7 +147,10 @@
       "open_date": "2026-12-07",
       "deadline_date": "2027-01-22",
       "enrollment_date": "2027-03-18",
-      "is_open": true
+      "is_open": false,
+      "test_fields": [
+        "is_open"
+      ]
     },
     {
       "track_code": "D4-1",
@@ -122,7 +158,7 @@
       "open_date": "2027-03-08",
       "deadline_date": "2027-04-23",
       "enrollment_date": "2027-06-16",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D4-1",
@@ -130,7 +166,7 @@
       "open_date": "2027-06-07",
       "deadline_date": "2027-07-23",
       "enrollment_date": "2027-09-10",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D4-1",
@@ -138,7 +174,7 @@
       "open_date": "2027-09-06",
       "deadline_date": "2027-10-22",
       "enrollment_date": "2027-12-14",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D-2",
@@ -182,5 +218,11 @@
     }
   ],
   "source_url": "https://www.korea.edu",
-  "verified_at": "2026-12-26"
+  "verified_at": "2026-12-26",
+  "invoice_days": 10,
+  "interview_required": true,
+  "test_fields": [
+    "invoice_days",
+    "interview_required"
+  ]
 }

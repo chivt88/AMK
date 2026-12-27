@@ -49,6 +49,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn (Viện Giáo dục Quốc tế IIE - Khóa chính quy 10 tuần/kỳ)",
       "duration_months": 12,
@@ -62,10 +63,22 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 334000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp (Cấp 1–6)",
-        "Hàn Quốc học"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp (Cấp 1–6)",
+          "languages": [
+            "ko"
+          ]
+        },
+        {
+          "name_vi": "Hàn Quốc học",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://iie.khu.ac.kr/en/bbs/content.php?co_id=OnCampus&sub_me_code=202010",
@@ -80,6 +93,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (khối Nhân văn, Kinh doanh & Du lịch - Khách sạn, học phí tham chiếu kỳ 2 năm 2026)",
       "duration_months": 48,
@@ -93,16 +107,43 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 386000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
-      "majors_list": [
-        "Quản trị khách sạn",
-        "Du lịch - Giải trí",
-        "Quản trị kinh doanh",
-        "Kinh tế",
-        "Nhân văn",
-        "Kỹ thuật",
-        "Phần mềm",
-        "Nghệ thuật - Thiết kế"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Quản trị khách sạn",
+          "languages": null
+        },
+        {
+          "name_vi": "Du lịch - Giải trí",
+          "languages": null
+        },
+        {
+          "name_vi": "Quản trị kinh doanh",
+          "languages": null
+        },
+        {
+          "name_vi": "Kinh tế",
+          "languages": null
+        },
+        {
+          "name_vi": "Nhân văn",
+          "languages": null
+        },
+        {
+          "name_vi": "Kỹ thuật",
+          "languages": null
+        },
+        {
+          "name_vi": "Phần mềm",
+          "languages": null
+        },
+        {
+          "name_vi": "Nghệ thuật - Thiết kế",
+          "languages": null
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://www.timeshighereducation.com/cms-academic/sites/default/files/institution_downloads/2026-10/Guidelines%20for%20Undergraduate%20International%20Admission_2027%20Spring.pdf",
@@ -117,12 +158,13 @@
       ]
     },
     {
+      "code": "d-2-2",
       "track_code": "D-2",
       "name_vi": "Hệ Sau đại học (Thạc sĩ / Tiến sĩ - tham chiếu học phí)",
       "duration_months": 24,
       "min_gpa": 7,
       "max_gap_years": 3,
-      "min_topik": 4,
+      "min_topik": 3,
       "tuition_per_term_krw": 6924000,
       "tuition_per_year_krw": 13848000,
       "application_fee_krw": 150000,
@@ -130,8 +172,11 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 485000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh",
-      "majors_list": [],
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [],
       "intake_term": "2026-09",
       "source_url": "https://gsp.khu.ac.kr/gsp/user/contents/view.do?menuNo=1500031",
       "verified_at": "2026-12-26",
@@ -154,7 +199,10 @@
       "open_date": "2026-12-07",
       "deadline_date": "2027-01-22",
       "enrollment_date": "2027-03-29",
-      "is_open": true
+      "is_open": false,
+      "test_fields": [
+        "is_open"
+      ]
     },
     {
       "track_code": "D4-1",
@@ -162,7 +210,7 @@
       "open_date": "2027-03-08",
       "deadline_date": "2027-04-23",
       "enrollment_date": "2027-06-17",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D4-1",
@@ -170,7 +218,7 @@
       "open_date": "2027-06-07",
       "deadline_date": "2027-07-23",
       "enrollment_date": "2027-09-29",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D4-1",
@@ -178,7 +226,7 @@
       "open_date": "2027-09-06",
       "deadline_date": "2027-10-22",
       "enrollment_date": "2027-12-15",
-      "is_open": false
+      "is_open": null
     },
     {
       "track_code": "D-2",
@@ -228,5 +276,11 @@
     }
   ],
   "source_url": "https://www.khu.ac.kr",
-  "verified_at": "2026-12-26"
+  "verified_at": "2026-12-26",
+  "invoice_days": 10,
+  "interview_required": true,
+  "test_fields": [
+    "invoice_days",
+    "interview_required"
+  ]
 }

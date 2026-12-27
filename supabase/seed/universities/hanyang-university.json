@@ -49,6 +49,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn - Seoul Campus (Khóa chính quy 10 tuần/kỳ)",
       "duration_months": 12,
@@ -62,9 +63,16 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 334000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp (Cấp 1–6)"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp (Cấp 1–6)",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://iie.hanyang.ac.kr/front/regular/admission/tuition",
@@ -79,6 +87,7 @@
       ]
     },
     {
+      "code": "d4-1-2",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn - ERICA Campus, Ansan (Khóa chính quy 10 tuần/kỳ, học phí gồm bảo hiểm)",
       "duration_months": 12,
@@ -92,9 +101,16 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 268000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://ericaiie.hanyang.ac.kr/eng_korean-language-course/eng_registration/eng_kor-pay",
@@ -109,6 +125,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy - Seoul Campus (khối Nhân văn, Xã hội & Kinh doanh, học phí tham chiếu kỳ 2 năm 2026)",
       "duration_months": 48,
@@ -122,16 +139,43 @@
       "dorm_fee_6m_krw": 2200000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 397000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
-      "majors_list": [
-        "Kinh doanh",
-        "Kinh tế - Tài chính",
-        "Truyền thông",
-        "Du lịch",
-        "Khoa học máy tính",
-        "Cơ khí",
-        "Kiến trúc",
-        "Thiết kế nội thất"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Kinh doanh",
+          "languages": null
+        },
+        {
+          "name_vi": "Kinh tế - Tài chính",
+          "languages": null
+        },
+        {
+          "name_vi": "Truyền thông",
+          "languages": null
+        },
+        {
+          "name_vi": "Du lịch",
+          "languages": null
+        },
+        {
+          "name_vi": "Khoa học máy tính",
+          "languages": null
+        },
+        {
+          "name_vi": "Cơ khí",
+          "languages": null
+        },
+        {
+          "name_vi": "Kiến trúc",
+          "languages": null
+        },
+        {
+          "name_vi": "Thiết kế nội thất",
+          "languages": null
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/b95395d7bfde7ab0ed0392027f7c1ff7.pdf",

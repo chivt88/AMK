@@ -44,6 +44,7 @@
   },
   "programs": [
     {
+      "code": "d4-1",
       "track_code": "D4-1",
       "name_vi": "Hệ tiếng Hàn (khóa chính quy 10 tuần/kỳ)",
       "duration_months": 12,
@@ -57,10 +58,22 @@
       "dorm_fee_6m_krw": 1800000,
       "insurance_per_year_krw": 480000,
       "estimated_first_year_vnd": 317000000,
-      "teaching_language": "Tiếng Hàn",
-      "majors_list": [
-        "Tiếng Hàn tổng hợp",
-        "Luyện thi TOPIK"
+      "teaching_languages": [
+        "ko"
+      ],
+      "majors": [
+        {
+          "name_vi": "Tiếng Hàn tổng hợp",
+          "languages": [
+            "ko"
+          ]
+        },
+        {
+          "name_vi": "Luyện thi TOPIK",
+          "languages": [
+            "ko"
+          ]
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://sos.sejong.ac.kr/eng/admission/guide/koreanEdu.do",
@@ -75,6 +88,7 @@
       ]
     },
     {
+      "code": "d-2",
       "track_code": "D-2",
       "name_vi": "Hệ Đại học chính quy (khối Xã hội & Khách sạn - Du lịch tham chiếu; ngành Quản trị kinh doanh và Truyền thông cần TOPIK 4)",
       "duration_months": 48,
@@ -88,13 +102,31 @@
       "dorm_fee_6m_krw": 1600000,
       "insurance_per_year_krw": 950000,
       "estimated_first_year_vnd": 373000000,
-      "teaching_language": "Tiếng Hàn / Tiếng Anh (một số ngành)",
-      "majors_list": [
-        "Quản trị khách sạn - du lịch",
-        "Quản trị kinh doanh",
-        "Truyền thông",
-        "Trí tuệ nhân tạo",
-        "Hoạt hình"
+      "teaching_languages": [
+        "ko",
+        "en"
+      ],
+      "majors": [
+        {
+          "name_vi": "Quản trị khách sạn - du lịch",
+          "languages": null
+        },
+        {
+          "name_vi": "Quản trị kinh doanh",
+          "languages": null
+        },
+        {
+          "name_vi": "Truyền thông",
+          "languages": null
+        },
+        {
+          "name_vi": "Trí tuệ nhân tạo",
+          "languages": null
+        },
+        {
+          "name_vi": "Hoạt hình",
+          "languages": null
+        }
       ],
       "intake_term": "2027-03",
       "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8).pdf",
@@ -114,7 +146,10 @@
       "open_date": null,
       "deadline_date": "2027-01-31",
       "enrollment_date": "2027-03-02",
-      "is_open": true
+      "is_open": false,
+      "test_fields": [
+        "is_open"
+      ]
     },
     {
       "track_code": "D4-1",
@@ -218,5 +253,11 @@
     }
   ],
   "source_url": "https://www.sejong.ac.kr",
-  "verified_at": "2026-12-26"
+  "verified_at": "2026-12-26",
+  "invoice_days": 10,
+  "interview_required": true,
+  "test_fields": [
+    "invoice_days",
+    "interview_required"
+  ]
 }

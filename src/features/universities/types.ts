@@ -4,7 +4,16 @@ export interface Campus {
   majors_note: string;
 }
 
+export interface ProgramMajor {
+  name_vi: string;
+  /** "ko" = tiếng Hàn, "en" = tiếng Anh; null = chưa xác nhận ngành này dạy bằng tiếng gì */
+  languages: string[] | null;
+  min_ielts?: number | null;
+}
+
 export interface Program {
+  /** Mã duy nhất trong một trường, vd. "d-2", "d-2-2" */
+  code: string;
   track_code: string;
   name_vi: string;
   duration_months: number | null;
@@ -18,8 +27,11 @@ export interface Program {
   dorm_fee_6m_krw: number | null;
   insurance_per_year_krw: number | null;
   estimated_first_year_vnd: number | null;
-  teaching_language: string;
-  majors_list: string[];
+  /** "ko" = tiếng Hàn, "en" = tiếng Anh */
+  teaching_languages: string[];
+  majors: ProgramMajor[];
+  /** Bỏ trống = theo interview_required của trường */
+  interview_required?: boolean | null;
   intake_term: string;
   source_url: string;
   verified_at: string;
@@ -33,6 +45,7 @@ export interface Intake {
   open_date: string | null;
   deadline_date: string | null;
   enrollment_date: string | null;
+  /** true = đang nhận, false = đã đóng, null = chưa mở hoặc chưa rõ */
   is_open: boolean | null;
   test_fields?: string[];
 }
@@ -75,6 +88,11 @@ export interface University {
   programs: Program[];
   intakes: Intake[];
   scholarships: Scholarship[];
+  /** Số ngày trung bình trường ra Invoice. Chưa có số liệu thì bỏ trống. */
+  invoice_days?: number | null;
+  /** Bắt buộc thi hoặc phỏng vấn đầu vào, áp dụng cho chương trình không ghi riêng. null = chưa rõ. */
+  interview_required?: boolean | null;
+  test_fields?: string[];
   source_url: string;
   verified_at: string;
 }

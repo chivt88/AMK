@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ChevronRight, ArrowRight, Info } from "lucide-react";
-import checklistData from "../../../../supabase/seed/checklist-items.json";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
@@ -180,7 +179,7 @@ export default function HoSoVisaPage() {
 
           <div className="mt-6">
             <Link
-              href="/#tim-truong"
+              href="/tim-truong?intake=nearest"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
             >
               Xem danh sách trường đang mở nhận hồ sơ
