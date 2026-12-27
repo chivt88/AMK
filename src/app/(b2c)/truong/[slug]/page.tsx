@@ -17,7 +17,6 @@ import {
   formatProgramTopik,
   formatTopik,
   formatTuition,
-  isInterviewRequired,
   isIsoDate,
   nearestIntake,
   testNote,
@@ -221,17 +220,15 @@ export default async function UniversityDetailPage({
           {perProgram(formatConditions).map((line, i) => (
             <p key={i} className="mt-2 text-2xl font-extrabold text-brand">{line}</p>
           ))}
-          <h3 className="mt-5 text-sm font-bold text-gray-900">Ngành học, ngôn ngữ giảng dạy &amp; phỏng vấn</h3>
+          <h3 className="mt-5 text-sm font-bold text-gray-900">Ngành học &amp; ngôn ngữ giảng dạy</h3>
           <ul className="mt-2 divide-y divide-gray-100">
             {uni.programs.map((p) => {
-              const interview = isInterviewRequired(uni, p);
               const hasEnglish = p.teaching_languages.includes("en");
               return (
                 <li key={p.code} className="py-3 text-sm text-gray-600">
                   <p className="font-semibold text-gray-900">{p.track_code}: {displayText(p.name_vi)}</p>
                   <p className="mt-1">
-                    Dạy bằng: {hasEnglish ? "tiếng Hàn và tiếng Anh" : "tiếng Hàn"} · Thi/phỏng vấn:{" "}
-                    {interview === null ? "đang cập nhật" : interview ? "bắt buộc" : "không bắt buộc"}
+                    Dạy bằng: {hasEnglish ? "tiếng Hàn và tiếng Anh" : "tiếng Hàn"}
                   </p>
                   {p.majors.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-2">

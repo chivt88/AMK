@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
 import { getUniversities } from "@/features/universities/queries";
 import type { University } from "@/features/universities/types";
-import { isInterviewRequired } from "@/features/universities/utils";
 
 export const metadata = {
   title: "So sánh các trường Đại học Hàn Quốc | AMK",
@@ -74,14 +73,6 @@ export default async function SoSanhPage({
       render: (u) => {
         const gpas = u.programs.map((p) => p.min_gpa).filter((v): v is number => typeof v === "number");
         return gpas.length > 0 ? `${Math.min(...gpas)} / 10` : "Đang cập nhật";
-      },
-    },
-    {
-      label: "Thi / phỏng vấn",
-      render: (u) => {
-        const values = new Set(u.programs.map((p) => isInterviewRequired(u, p)));
-        if (values.size === 0 || values.has(null)) return "Đang cập nhật";
-        return values.size > 1 ? "Tùy chương trình" : values.has(true) ? "Bắt buộc" : "Không bắt buộc";
       },
     },
     {

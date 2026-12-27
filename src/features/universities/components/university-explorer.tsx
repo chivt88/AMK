@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Search, RotateCcw, ArrowRight } from "lucide-react";
 import type { Intake, Program, University } from "../types";
-import { formatIntakeTerm, isInterviewRequired, isIsoDate, nearestIntake, vietnamToday } from "../utils";
+import { firstYearTuitionVnd, formatIntakeTerm, isIsoDate, nearestIntake, vietnamToday } from "../utils";
 
 function stripDiacritics(str: string): string {
   return str
@@ -43,21 +43,13 @@ function getNearestTermLabel(intakes: Intake[], today: string): string {
   return intakes.some((i) => isIsoDate(i.deadline_date)) ? "Đã hết hạn nộp" : "Đang cập nhật";
 }
 
-const INVOICE_RANGES: Record<string, readonly [min: number, max: number]> = {
-  "1-3": [0, 3],
-  "5-7": [4, 7],
-  "7-14": [8, 14],
-};
-
 const DEFAULT_TOPIK = "3";
 
-type Preset = { topik?: string; intake?: string; invoice?: string; interview?: string; lang?: string };
+type Preset = { topik?: string; intake?: string; lang?: string };
 
 const PRESETS: { label: string; href: string; preset: Preset }[] = [
   { label: "Không TOPIK", href: "/tim-truong?topik=0", preset: { topik: "0" } },
   { label: "Còn nhận hồ sơ kỳ gần nhất", href: "/tim-truong?intake=nearest", preset: { intake: "nearest" } },
-  { label: "Invoice nhanh nhất", href: "/tim-truong?invoice=fastest", preset: { invoice: "fastest" } },
-  { label: "Không thi/phỏng vấn", href: "/tim-truong?interview=no", preset: { interview: "no" } },
   { label: "Học bằng tiếng Anh", href: "/tim-truong?lang=en", preset: { lang: "en" } },
 ];
 
@@ -78,8 +70,6 @@ export function UniversityExplorer({
   defaultShowList = false,
   initialTopik = DEFAULT_TOPIK,
   initialIntakeTerm = "all",
-  initialInvoiceSpeed = "all",
-  initialInterview = "all",
   initialLanguage = "all",
 }: {
   universities: University[];
@@ -87,8 +77,6 @@ export function UniversityExplorer({
   defaultShowList?: boolean;
   initialTopik?: string;
   initialIntakeTerm?: string;
-  initialInvoiceSpeed?: string;
-  initialInterview?: string;
   initialLanguage?: string;
 }) {
   const [today] = useState(() => vietnamToday());
@@ -100,9 +88,7 @@ export function UniversityExplorer({
   const [gpa, setGpa] = useState("0");
   const [tuition, setTuition] = useState("all");
   const [intakeTerm, setIntakeTerm] = useState(initialIntakeTerm);
-  const [interviewReq, setInterviewReq] = useState(initialInterview);
   const [language, setLanguage] = useState(initialLanguage);
-  const [invoiceSpeed, setInvoiceSpeed] = useState(initialInvoiceSpeed);
   const [region, setRegion] = useState("all");
   const [dormitory, setDormitory] = useState("all");
   const [showList, setShowList] = useState(defaultShowList);
@@ -136,11 +122,12 @@ export function UniversityExplorer({
     const b = (Number(quickBudget) || 0) * 1_000_000;
     return universities.filter((u) =>
       u.programs.some((p) => {
-        if (p.estimated_first_year_vnd === null) return false;
+        const tuition = firstYearTuitionVnd(p);
+        if (tuition === null) return false;
         const minGpa = p.min_gpa ?? 0;
         const maxGap = p.max_gap_years ?? 99;
         const minTopik = p.min_topik ?? 0;
-        return g >= minGpa && gap <= maxGap && tp >= minTopik && b >= p.estimated_first_year_vnd;
+        return g >= minGpa && gap <= maxGap && tp >= minTopik && b >= tuition;
       }),
     );
   }, [universities, quickGpa, quickGap, quickTopik, quickBudget]);
@@ -177,12 +164,9 @@ export function UniversityExplorer({
     [universities, today],
   );
 
-  const lowestBudgetM = Math.round(
-    Math.min(...universities.flatMap((u) => u.programs.map((p) => p.estimated_first_year_vnd ?? Infinity))) / 1_000_000,
+  const lowestTuitionM = Math.ceil(
+    Math.min(...universities.flatMap((u) => u.programs.map((p) => firstYearTuitionVnd(p) ?? Infinity))) / 1_000_000,
   );
-
-  const hasInvoiceData = universities.some((u) => u.invoice_days != null);
-  const fastestInvoice = Math.min(...universities.map((u) => u.invoice_days ?? Infinity));
 
   const hasAnyFilter =
     schoolQuery.trim() !== "" ||
@@ -192,9 +176,7 @@ export function UniversityExplorer({
     gpa !== "0" ||
     tuition !== "all" ||
     intakeTerm !== "all" ||
-    interviewReq !== "all" ||
     language !== "all" ||
-    invoiceSpeed !== "all" ||
     region !== "all" ||
     dormitory !== "all";
 
@@ -221,7 +203,6 @@ export function UniversityExplorer({
       if (!matchesTopik(p.min_topik)) return false;
       if (minGpaVal > 0 && (p.min_gpa ?? 0) > minGpaVal) return false;
       if (!matchesTuition(p.tuition_per_term_krw)) return false;
-      if (interviewReq !== "all" && isInterviewRequired(u, p) !== (interviewReq === "yes")) return false;
 
       const lang = language === "ko" || language === "en" ? language : null;
       if (lang && !p.teaching_languages.includes(lang)) return false;
@@ -249,11 +230,6 @@ export function UniversityExplorer({
         const hay = stripDiacritics(`${u.name_vi} ${u.name_ko} ${u.name_en} ${u.city} ${u.slug}`);
         if (!hay.includes(q)) return false;
       }
-      // Chưa trường nào có số liệu Invoice thì không lọc, giao diện sẽ báo rõ
-      if (invoiceSpeed !== "all" && hasInvoiceData) {
-        const range = invoiceSpeed === "fastest" ? [fastestInvoice, fastestInvoice] : INVOICE_RANGES[invoiceSpeed];
-        if (u.invoice_days == null || u.invoice_days < range[0] || u.invoice_days > range[1]) return false;
-      }
       if (region !== "all" && u.region !== region) return false;
       if (dormitory === "available" && u.campus_life.dormitory_available === false) return false;
       if (dormitory === "mandatory" && u.campus_life.dormitory_mandatory_first_term !== true) return false;
@@ -277,17 +253,13 @@ export function UniversityExplorer({
       })
       .filter(({ programs }) => programs.length > 0)
       .sort((a, b) => {
-        if (invoiceSpeed !== "all") {
-          const byInvoice = (a.u.invoice_days ?? 999) - (b.u.invoice_days ?? 999);
-          if (byInvoice !== 0) return byInvoice;
-        }
         return (
           getNearestDeadline(a.intakes, today).localeCompare(getNearestDeadline(b.intakes, today)) ||
           (getMinTopik(a.programs) ?? 9) - (getMinTopik(b.programs) ?? 9) ||
           getMinTuition(a.programs) - getMinTuition(b.programs)
         );
       });
-  }, [universities, schoolQuery, track, major, topik, gpa, tuition, intakeTerm, interviewReq, language, invoiceSpeed, region, dormitory, today, nearestOpenTerm, hasInvoiceData, fastestInvoice]);
+  }, [universities, schoolQuery, track, major, topik, gpa, tuition, intakeTerm, language, region, dormitory, today, nearestOpenTerm]);
 
   const resetFilters = () => {
     setSchoolQuery("");
@@ -298,9 +270,7 @@ export function UniversityExplorer({
     setGpa("0");
     setTuition("all");
     setIntakeTerm("all");
-    setInterviewReq("all");
     setLanguage("all");
-    setInvoiceSpeed("all");
     setRegion("all");
     setDormitory("all");
     setShowList(defaultShowList);
@@ -313,22 +283,14 @@ export function UniversityExplorer({
     if (!topikChosen && topik === DEFAULT_TOPIK) setTopik("all");
   };
 
-  // Hai nút lọc nhanh không có lựa chọn riêng trong ô chọn, nên ô hiện mục tương ứng
+  // Nút lọc nhanh "kỳ gần nhất" không có lựa chọn riêng trong ô chọn, nên ô hiện kỳ tương ứng
   const intakeSelectValue = intakeTerm === "nearest" ? (nearestOpenTerm ?? "all") : intakeTerm;
-  const invoiceSelectValue =
-    invoiceSpeed === "fastest"
-      ? (Object.keys(INVOICE_RANGES).find(
-          (k) => fastestInvoice >= INVOICE_RANGES[k][0] && fastestInvoice <= INVOICE_RANGES[k][1],
-        ) ?? "all")
-      : invoiceSpeed;
 
   // Cần cả onClick lẫn href: bấm lại nút khi URL không đổi vẫn phải đặt lại bộ lọc
   const applyPreset = (preset: Preset) => {
     resetFilters();
     setTopik(preset.topik ?? "all");
     setIntakeTerm(preset.intake ?? "all");
-    setInvoiceSpeed(preset.invoice ?? "all");
-    setInterviewReq(preset.interview ?? "all");
     setLanguage(preset.lang ?? "all");
   };
 
@@ -510,21 +472,6 @@ export function UniversityExplorer({
 
         <div>
           <label className="mb-1 block text-xs font-semibold text-gray-700">
-            Bắt buộc thi / phỏng vấn
-          </label>
-          <select
-            value={interviewReq}
-            onChange={(e) => setInterviewReq(e.target.value)}
-            className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
-          >
-            <option value="all">Tất cả (ALL)</option>
-            <option value="no">Không bắt buộc</option>
-            <option value="yes">Có bắt buộc</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-gray-700">
             Ngôn ngữ giảng dạy
           </label>
           <select
@@ -535,22 +482,6 @@ export function UniversityExplorer({
             <option value="all">Tất cả (ALL)</option>
             <option value="ko">Có chương trình tiếng Hàn</option>
             <option value="en">Có ngành dạy bằng tiếng Anh</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-gray-700">
-            Tốc độ ra Invoice
-          </label>
-          <select
-            value={invoiceSelectValue}
-            onChange={(e) => setInvoiceSpeed(e.target.value)}
-            className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-brand focus:outline-none"
-          >
-            <option value="all">Tất cả (ALL)</option>
-            <option value="1-3">Nhanh (1–3 ngày)</option>
-            <option value="5-7">Trung bình (5–7 ngày)</option>
-            <option value="7-14">Tiêu chuẩn (7–14 ngày)</option>
           </select>
         </div>
 
@@ -634,12 +565,6 @@ export function UniversityExplorer({
         </div>
       </div>
 
-      {invoiceSpeed !== "all" && !hasInvoiceData && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          AMK đang cập nhật tốc độ ra Invoice của từng trường nên danh sách dưới đây chưa xếp theo tiêu chí này. Hãy nhắn AMK để được báo trường ra Invoice nhanh nhất hiện tại.
-        </p>
-      )}
-
       {/* Danh sách rút gọn (mỗi trường 1 dòng) - chỉ hiện khi đã chọn lọc hoặc bấm nút */}
       {shouldDisplayRows && (
         <div className="divide-y divide-gray-100 rounded-xl border border-gray-200">
@@ -689,9 +614,6 @@ export function UniversityExplorer({
                         <span className="inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand">
                           Đối tác AMK
                         </span>
-                      )}
-                      {invoiceSpeed !== "all" && u.invoice_days != null && (
-                        <span className="text-xs text-gray-500">Invoice khoảng {u.invoice_days} ngày</span>
                       )}
                       {language === "en" && (
                         <span className="w-full text-xs text-gray-500">
@@ -796,7 +718,7 @@ export function UniversityExplorer({
           </div>
           <div>
             <label className="mb-1 block text-xs font-semibold text-gray-300">
-              Ngân sách năm đầu (Triệu VND)
+              Học phí năm đầu (Triệu VND)
             </label>
             <input
               type="number"
@@ -816,7 +738,7 @@ export function UniversityExplorer({
             </p>
             {quickFitUniversities.length === 0 && (
               <p className="mt-0.5 text-xs text-amber-300">
-                Hãy kiểm tra lại GPA, số năm trống và ngân sách. Mức chi phí thấp nhất hiện khoảng {lowestBudgetM} triệu VND.
+                Hãy kiểm tra lại GPA, số năm trống và học phí. Mức học phí thấp nhất hiện khoảng {lowestTuitionM} triệu VND.
               </p>
             )}
           </div>

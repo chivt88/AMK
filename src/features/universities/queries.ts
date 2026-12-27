@@ -10,10 +10,10 @@ const UNIVERSITY_SELECT = `
   slug, country_code, name_vi, name_ko, name_en, region, city, visa_tier, is_direct_partner,
   website_url, admissions_url, summary_vi, fit_for, not_fit_for, nearest_subway, dormitory_available,
   dormitory_mandatory_first_term, avg_off_campus_rent_krw_per_month, avg_living_cost_krw_per_month,
-  part_time_notes, invoice_days, interview_required, test_fields, source_url, verified_at,
+  part_time_notes, test_fields, source_url, verified_at,
   campuses (name, address, majors_note),
   programs (
-    code, track_code, name_vi, teaching_languages, interview_required, duration_months, min_gpa,
+    code, track_code, name_vi, teaching_languages, duration_months, min_gpa,
     max_gap_years, min_topik, tuition_per_term_krw, tuition_per_year_krw, application_fee_krw,
     admission_fee_krw, dorm_fee_6m_krw, insurance_per_year_krw, estimated_first_year_vnd, intake_term,
     test_fields, source_url, verified_at,

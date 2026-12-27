@@ -30,8 +30,6 @@ export interface Program {
   /** "ko" = tiếng Hàn, "en" = tiếng Anh */
   teaching_languages: string[];
   majors: ProgramMajor[];
-  /** Bỏ trống = theo interview_required của trường */
-  interview_required?: boolean | null;
   intake_term: string;
   source_url: string;
   verified_at: string;
@@ -88,10 +86,6 @@ export interface University {
   programs: Program[];
   intakes: Intake[];
   scholarships: Scholarship[];
-  /** Số ngày trung bình trường ra Invoice. Chưa có số liệu thì bỏ trống. */
-  invoice_days?: number | null;
-  /** Bắt buộc thi hoặc phỏng vấn đầu vào, áp dụng cho chương trình không ghi riêng. null = chưa rõ. */
-  interview_required?: boolean | null;
   test_fields?: string[];
   source_url: string;
   verified_at: string;

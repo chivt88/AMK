@@ -19,9 +19,13 @@ export function testNote(_item: { test_fields?: string[] }, _field: string): str
   return "";
 }
 
-/** Chương trình không ghi riêng thì theo quy định chung của trường. null = chưa rõ. */
-export function isInterviewRequired(u: University, p: Program): boolean | null {
-  return p.interview_required ?? u.interview_required ?? null;
+// webgia.com/ngoai-te/krw (26/12/2026): trung bình 19,44; giá bán chuyển khoản thấp nhất 20,05.
+// Làm tròn 20 vì gia đình phải MUA KRW.
+export const VND_PER_KRW = 20;
+
+/** Riêng học phí năm đầu quy ra VND, chưa gồm sinh hoạt phí và các khoản khác. null = chưa có số liệu. */
+export function firstYearTuitionVnd(p: Program): number | null {
+  return p.tuition_per_year_krw == null ? null : p.tuition_per_year_krw * VND_PER_KRW;
 }
 
 /** null = chưa có dữ liệu, 0 = trường xác nhận không cần TOPIK. */
@@ -147,7 +151,7 @@ export interface Profile {
   gpa: number;
   gapYears: number;
   topik: number;
-  budgetM: number;
+  tuitionM: number;
 }
 
 export interface MatchResult {
@@ -158,20 +162,21 @@ export interface MatchResult {
   test: string[];
 }
 
-const CRITERIA_LABELS = ["GPA", "số năm trống", "TOPIK", "chi phí năm đầu"];
+const CRITERIA_LABELS = ["GPA", "số năm trống", "TOPIK", "học phí năm đầu"];
 
 const CRITERIA_FIELDS = [
   "min_gpa",
   "max_gap_years",
   "min_topik",
-  "estimated_first_year_vnd",
+  "tuition_per_year_krw",
 ];
 
 const formatNumber = (n: number) =>
   Number(n.toFixed(2)).toLocaleString("vi-VN");
 
 function evaluateProgram(program: Program, profile: Profile): MatchResult {
-  const { min_gpa, max_gap_years, min_topik, estimated_first_year_vnd } = program;
+  const { min_gpa, max_gap_years, min_topik } = program;
+  const tuition = firstYearTuitionVnd(program);
   const unmet: string[] = [];
 
   if (min_gpa != null && profile.gpa < min_gpa) {
@@ -185,14 +190,14 @@ function evaluateProgram(program: Program, profile: Profile): MatchResult {
       `Cần TOPIK ${min_topik} (hiện ${profile.topik ? `TOPIK ${profile.topik}` : "chưa có"})`,
     );
   }
-  if (estimated_first_year_vnd != null) {
-    const shortfall = estimated_first_year_vnd - profile.budgetM * 1_000_000;
+  if (tuition !== null) {
+    const shortfall = tuition - profile.tuitionM * 1_000_000;
     if (shortfall > 0) {
-      unmet.push(`Ngân sách thiếu ~${formatNumber(Math.ceil(shortfall / 1_000_000))} triệu VND so với mức tối thiểu ước tính`);
+      unmet.push(`Học phí thiếu ~${formatNumber(Math.ceil(shortfall / 1_000_000))} triệu VND`);
     }
   }
 
-  const values = [min_gpa, max_gap_years, min_topik, estimated_first_year_vnd];
+  const values = [min_gpa, max_gap_years, min_topik, tuition];
   return {
     program,
     unmet,

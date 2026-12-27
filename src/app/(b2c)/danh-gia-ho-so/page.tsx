@@ -10,7 +10,7 @@ import { DetailedAssessmentClient } from "./assessment-client";
 export const metadata = {
   title: "Đánh giá hồ sơ du học Hàn Quốc 1 phút | AMK",
   description:
-    "Kiểm tra nhanh mức độ phù hợp của hồ sơ (GPA, năm trống, TOPIK, ngân sách, khu vực) với các trường Đại học Hàn Quốc.",
+    "Kiểm tra nhanh mức độ phù hợp của hồ sơ (GPA, năm trống, TOPIK, học phí, khu vực) với các trường Đại học Hàn Quốc.",
 };
 
 export default async function DanhGiaHoSoPage() {

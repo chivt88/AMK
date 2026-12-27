@@ -78,13 +78,18 @@ export function SiteFooter() {
             </h4>
             <ul className="mt-3 space-y-2 text-sm text-gray-400">
               <li>
-                <a href="/doi-tac" className="hover:text-white">
+                <a href="/doi-tac#truong-han-quoc" className="hover:text-white">
                   Trường Đại học / Học viện Hàn Quốc (B2B)
                 </a>
               </li>
               <li>
-                <a href="/doi-tac" className="hover:text-white">
+                <a href="/doi-tac#trung-tam-du-hoc" className="hover:text-white">
                   Trung tâm du học đối tác (Trung gian)
+                </a>
+              </li>
+              <li>
+                <a href="/doi-tac#truong-viet-nam" className="hover:text-white">
+                  Trường tại Việt Nam
                 </a>
               </li>
             </ul>

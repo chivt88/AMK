@@ -4,13 +4,13 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { CheckCircle2, AlertCircle, HelpCircle } from "lucide-react";
 import type { University } from "@/features/universities/types";
-import { evaluateUniversity } from "@/features/universities/utils";
+import { evaluateUniversity, firstYearTuitionVnd } from "@/features/universities/utils";
 
 export function DetailedAssessmentClient({ universities }: { universities: University[] }) {
   const [gpa, setGpa] = useState("7.2");
   const [gapYears, setGapYears] = useState("1");
   const [topik, setTopik] = useState("0");
-  const [budget, setBudget] = useState("300");
+  const [tuition, setTuition] = useState("300");
   const [track, setTrack] = useState("all");
   const [region, setRegion] = useState("all");
 
@@ -18,7 +18,7 @@ export function DetailedAssessmentClient({ universities }: { universities: Unive
     const gpaNum = Math.min(10, Math.max(0, Number(gpa) || 0));
     const gapNum = Math.max(0, Number(gapYears) || 0);
     const topikNum = Number(topik) || 0;
-    const budgetM = Number(budget) || 0;
+    const tuitionM = Number(tuition) || 0;
 
     return universities
       .filter((u) => region === "all" || u.region === region)
@@ -27,7 +27,7 @@ export function DetailedAssessmentClient({ universities }: { universities: Unive
           track === "all" ? u.programs : u.programs.filter((p) => p.track_code === track);
         const r = evaluateUniversity(
           { ...u, programs },
-          { gpa: gpaNum, gapYears: gapNum, topik: topikNum, budgetM },
+          { gpa: gpaNum, gapYears: gapNum, topik: topikNum, tuitionM },
         );
         const noData = !r.program || r.missing.length > 0;
         return {
@@ -35,10 +35,14 @@ export function DetailedAssessmentClient({ universities }: { universities: Unive
           noData,
           fit: !noData && r.unmet.length === 0,
           issues: r.unmet,
-          estVnd: r.program?.estimated_first_year_vnd ?? null,
+          tuitionVnd: r.program && firstYearTuitionVnd(r.program),
         };
       });
-  }, [universities, gpa, gapYears, topik, budget, track, region]);
+  }, [universities, gpa, gapYears, topik, tuition, track, region]);
+
+  const lowestTuitionM = Math.ceil(
+    Math.min(...universities.flatMap((u) => u.programs.map((p) => firstYearTuitionVnd(p) ?? Infinity))) / 1_000_000,
+  );
 
   const fitList = results.filter((r) => r.fit);
   const nearList = results.filter((r) => !r.fit && !r.noData);
@@ -89,13 +93,13 @@ export function DetailedAssessmentClient({ universities }: { universities: Unive
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-semibold text-gray-700">Ngân sách năm đầu (Triệu VND)</label>
+          <label className="mb-1 block text-xs font-semibold text-gray-700">Học phí năm đầu (Triệu VND)</label>
           <input
             type="number"
             min="50"
             step="10"
-            value={budget}
-            onChange={(e) => setBudget(e.target.value)}
+            value={tuition}
+            onChange={(e) => setTuition(e.target.value)}
             className="h-10 w-full rounded-lg border border-gray-300 px-3 text-sm"
           />
         </div>
@@ -137,19 +141,19 @@ export function DetailedAssessmentClient({ universities }: { universities: Unive
           </h2>
           {fitList.length === 0 ? (
             <p className="text-xs text-gray-600">
-              Mức thấp nhất hiện khoảng 254 triệu VND, hãy thử tăng ngân sách hoặc xem danh sách cần bổ sung bên cạnh.
+              Mức học phí thấp nhất hiện khoảng {lowestTuitionM} triệu VND/năm. Hãy kiểm tra lại các thông số hoặc xem danh sách cần bổ sung bên cạnh.
             </p>
           ) : (
             <ul className="divide-y divide-emerald-200/60 text-sm">
-              {fitList.map(({ uni, estVnd }) => (
+              {fitList.map(({ uni, tuitionVnd }) => (
                 <li key={uni.slug} className="flex items-center justify-between gap-2 py-2.5">
                   <div>
                     <div className="font-bold text-gray-900">{uni.name_vi}</div>
                     <div className="text-xs text-gray-600">
                       {uni.city} ·{" "}
-                      {estVnd !== null
-                        ? `Dự trù ~${Math.round(estVnd / 1_000_000)} triệu VND/năm đầu`
-                        : "Chi phí đang cập nhật"}
+                      {tuitionVnd !== null
+                        ? `Học phí năm đầu ~${Math.round(tuitionVnd / 1_000_000)} triệu VND (chưa gồm sinh hoạt phí)`
+                        : "Học phí đang cập nhật"}
                     </div>
                   </div>
                   <Link href={`/truong/${uni.slug}`} className="shrink-0 text-xs font-bold text-brand hover:underline">

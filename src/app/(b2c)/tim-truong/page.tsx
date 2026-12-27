@@ -24,11 +24,9 @@ export default async function TimTruongPage({
 }) {
   const params = await searchParams;
   const intake = pick(params.intake, ["nearest"]);
-  const interview = pick(params.interview, ["no", "yes"]);
   const lang = pick(params.lang, ["ko", "en"]);
-  const invoice = pick(params.invoice, ["fastest", "1-3", "5-7", "7-14"]);
   // Link lọc nhanh theo tiêu chí khác thì không kèm mức TOPIK mặc định
-  const hasOtherFilter = [intake, interview, lang, invoice].some((v) => v !== "all");
+  const hasOtherFilter = [intake, lang].some((v) => v !== "all");
   const topik =
     typeof params.topik === "string" && ["all", "0", "3", "4"].includes(params.topik)
       ? params.topik
@@ -53,14 +51,12 @@ export default async function TimTruongPage({
         </div>
 
         <UniversityExplorer
-          key={`${topik}|${intake}|${invoice}|${interview}|${lang}`}
+          key={`${topik}|${intake}|${lang}`}
           universities={universities}
           showQuickAssessment={false}
           defaultShowList={true}
           initialTopik={topik}
           initialIntakeTerm={intake}
-          initialInvoiceSpeed={invoice}
-          initialInterview={interview}
           initialLanguage={lang}
         />
       </main>

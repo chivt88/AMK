@@ -58,7 +58,7 @@ export default function DoiTacPage() {
 
         <section className="grid gap-6 md:grid-cols-2">
           {/* Khối 1: Trường ĐH / Học viện Hàn Quốc */}
-          <article className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <article id="truong-han-quoc" className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">
@@ -102,7 +102,7 @@ export default function DoiTacPage() {
           </article>
 
           {/* Khối 2: Trung tâm du học đối tác */}
-          <article className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <article id="trung-tam-du-hoc" className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">
@@ -118,12 +118,12 @@ export default function DoiTacPage() {
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-gray-600">
-                Hợp tác xử lý hồ sơ, xin thư mời nhập học (Invoice), hỗ trợ luyện phỏng vấn và chia sẻ quỹ trường đa dạng từ Top 1%, Top 2% đến hệ chuyên ngành D-2 với chính sách hoa hồng rõ ràng.
+                Hợp tác xử lý hồ sơ, xin thư mời nhập học (Invoice), hỗ trợ luyện phỏng vấn và chia sẻ quỹ trường đa dạng từ Top 1%, Top 2% đến hệ chuyên ngành D-2.
               </p>
               <ul className="mt-4 space-y-2 text-xs text-gray-600">
                 <li>• Quy trình tiếp nhận &amp; theo dõi hồ sơ minh bạch</li>
-                <li>• Hỗ trợ xử lý hồ sơ khó, chuyển vùng, gia hạn</li>
-                <li>• Chính sách chiết khấu &amp; thanh toán đúng hạn</li>
+                <li>• Hướng dẫn chuẩn bị hồ sơ theo yêu cầu của từng trường</li>
+                <li>• Cập nhật thông tin tuyển sinh &amp; học bổng từng kỳ</li>
               </ul>
             </div>
 
@@ -151,7 +151,7 @@ export default function DoiTacPage() {
           </article>
 
           {/* Khối 3: Trường Đại học / Cao đẳng tại Việt Nam */}
-          <article className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <article id="truong-viet-nam" className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">

@@ -228,12 +228,7 @@
       ],
       "source_url": "https://www.kmu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kyung-hee-university",
@@ -514,12 +509,7 @@
       ],
       "source_url": "https://www.khu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "konkuk-university",
@@ -732,12 +722,7 @@
       ],
       "source_url": "https://www.konkuk.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "hanyang-university",
@@ -1016,12 +1001,7 @@
       ],
       "source_url": "https://www.hanyang.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "chung-ang-university",
@@ -1248,12 +1228,7 @@
       ],
       "source_url": "https://www.cau.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "yonsei-university",
@@ -1453,12 +1428,7 @@
       ],
       "source_url": "https://www.yonsei.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "korea-university",
@@ -1681,12 +1651,7 @@
       ],
       "source_url": "https://www.korea.edu",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "sejong-university",
@@ -1944,12 +1909,7 @@
       ],
       "source_url": "https://www.sejong.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "woosong-university",
@@ -2181,12 +2141,7 @@
       ],
       "source_url": "https://www.wsu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "inha-university",
@@ -2441,12 +2396,7 @@
       ],
       "source_url": "https://www.inha.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 10,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "asin-university",
@@ -2625,12 +2575,7 @@
       "scholarships": [],
       "source_url": "https://www.acts.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "daelim-university-college",
@@ -2822,12 +2767,7 @@
       "scholarships": [],
       "source_url": "https://www.daelim.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "jeonju-kijeon-college",
@@ -3019,12 +2959,7 @@
       "scholarships": [],
       "source_url": "https://www.kijeon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "nambu-university",
@@ -3216,12 +3151,7 @@
       "scholarships": [],
       "source_url": "https://www.nambu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "daewon-university-college",
@@ -3413,12 +3343,7 @@
       "scholarships": [],
       "source_url": "https://www.daewon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "induk-university",
@@ -3610,12 +3535,7 @@
       "scholarships": [],
       "source_url": "https://www.induk.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "howon-university",
@@ -3807,12 +3727,7 @@
       "scholarships": [],
       "source_url": "https://www.howon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "chosun-college-of-science-and-technology",
@@ -4004,12 +3919,7 @@
       "scholarships": [],
       "source_url": "https://www.cst.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kangwon-national-university",
@@ -4197,12 +4107,7 @@
       "scholarships": [],
       "source_url": "https://www.kangwon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "shinhan-university",
@@ -4399,12 +4304,7 @@
       "scholarships": [],
       "source_url": "https://www.shinhan.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "sahmyook-health-university",
@@ -4596,12 +4496,7 @@
       "scholarships": [],
       "source_url": "https://www.shu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kunjang-university-college",
@@ -4793,12 +4688,7 @@
       "scholarships": [],
       "source_url": "https://www.kunjang.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kyungmin-university",
@@ -4990,12 +4880,7 @@
       "scholarships": [],
       "source_url": "https://www.kyungmin.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "korean-bible-university",
@@ -5187,12 +5072,7 @@
       "scholarships": [],
       "source_url": "https://www.bible.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "chungbuk-health-and-science-university",
@@ -5384,12 +5264,7 @@
       "scholarships": [],
       "source_url": "https://www.chsu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "eulji-university",
@@ -5586,12 +5461,7 @@
       "scholarships": [],
       "source_url": "https://www.eulji.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "sungkonghoe-university",
@@ -5783,12 +5653,7 @@
       "scholarships": [],
       "source_url": "https://www.skhu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "daejin-university",
@@ -5980,12 +5845,7 @@
       "scholarships": [],
       "source_url": "https://www.daejin.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": false,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "daekyeung-university",
@@ -6177,12 +6037,7 @@
       "scholarships": [],
       "source_url": "https://www.tk.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "gimcheon-university",
@@ -6374,12 +6229,7 @@
       "scholarships": [],
       "source_url": "https://www.gimcheon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "saekyung-university",
@@ -6571,12 +6421,7 @@
       "scholarships": [],
       "source_url": "https://www.saekyung.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "gachon-university",
@@ -6768,12 +6613,7 @@
       "scholarships": [],
       "source_url": "https://www.gachon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": false,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kyungsung-university",
@@ -6956,12 +6796,7 @@
       "scholarships": [],
       "source_url": "https://www.ks.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kumoh-institute-of-technology",
@@ -7144,12 +6979,7 @@
       "scholarships": [],
       "source_url": "https://www.kumoh.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "tongmyong-university",
@@ -7332,12 +7162,7 @@
       "scholarships": [],
       "source_url": "https://www.tu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "silla-university",
@@ -7520,12 +7345,7 @@
       "scholarships": [],
       "source_url": "https://www.silla.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": false,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "busan-university-of-foreign-studies",
@@ -7708,12 +7528,7 @@
       "scholarships": [],
       "source_url": "https://www.bufs.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "sunlin-university",
@@ -7905,12 +7720,7 @@
       "scholarships": [],
       "source_url": "https://www.sunlin.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "cheongju-university",
@@ -8093,12 +7903,7 @@
       "scholarships": [],
       "source_url": "https://www.cju.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "baekseok-culture-university",
@@ -8290,12 +8095,7 @@
       "scholarships": [],
       "source_url": "https://www.bscu.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "wonkwang-university",
@@ -8478,12 +8278,7 @@
       "scholarships": [],
       "source_url": "https://www.wku.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "chungwoon-university",
@@ -8680,12 +8475,7 @@
       "scholarships": [],
       "source_url": "https://www.chungwoon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "suwon-university",
@@ -8877,12 +8667,7 @@
       "scholarships": [],
       "source_url": "https://www.suwon.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "jangan-university",
@@ -9074,12 +8859,7 @@
       "scholarships": [],
       "source_url": "https://www.jangan.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "seoyeong-university",
@@ -9276,12 +9056,7 @@
       "scholarships": [],
       "source_url": "https://www.seoyeong.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "calvin-university",
@@ -9473,12 +9248,7 @@
       "scholarships": [],
       "source_url": "https://www.calvin.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "hansung-university",
@@ -9661,12 +9431,7 @@
       "scholarships": [],
       "source_url": "https://www.hansung.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     },
     {
       "slug": "kimpo-university",
@@ -9858,12 +9623,7 @@
       "scholarships": [],
       "source_url": "https://www.kimpo.ac.kr",
       "verified_at": "2026-12-26",
-      "invoice_days": 5,
-      "interview_required": true,
-      "test_fields": [
-        "invoice_days",
-        "interview_required"
-      ]
+      "test_fields": []
     }
   ]
 }

@@ -25,8 +25,8 @@ erDiagram
 
 | Bảng | Mỗi dòng là | Ghi chú |
 |---|---|---|
-| `universities` | một trường | Có `invoice_days`, `interview_required` (mặc định cả trường), thông tin KTX |
-| `programs` | một chương trình của trường | Điều kiện, học phí, `teaching_languages`, `interview_required` (ghi đè) |
+| `universities` | một trường | Thông tin chung, KTX, khu vực |
+| `programs` | một chương trình của trường | Điều kiện, học phí, `teaching_languages` |
 | `majors` | một tên ngành | Danh mục dùng chung, không trùng tên |
 | `program_majors` | một ngành trong một chương trình | `languages` và `min_ielts` riêng cho từng ngành |
 | `intakes` | một kỳ của một hệ | Hạn nộp, `is_open` |
@@ -39,7 +39,6 @@ erDiagram
 
 - `universities.sort_order`: số nhỏ hiện trước. Trường mới mặc định là 1000, tức nằm cuối danh sách.
 - `null` = chưa có thông tin, không phải "không".
-- **Phỏng vấn:** `programs.interview_required` nếu có, không thì lấy `universities.interview_required`.
 - **Ngôn ngữ:** `programs.teaching_languages` cho biết chương trình có dạy tiếng nào. `program_majors.languages` cho biết từng ngành: `{ko}`, `{en}`, `{ko,en}` hoặc `null` khi chưa xác nhận.
 - `test_fields` liệt kê tên các cột đang dùng số tạm. Có số thật thì xóa tên cột khỏi danh sách.
 - `import_catalog` nạp mọi file seed trong một transaction, chỉ `service_role` gọi được. Nó thay toàn bộ dữ liệu của những trường có trong file, nên sửa tay trên Supabase sẽ bị ghi đè.

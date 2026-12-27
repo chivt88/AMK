@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
 import { ShareBar } from "@/components/ui/share-bar";
+import { VND_PER_KRW } from "@/features/universities/utils";
 
 export const metadata = {
   title: "Chi phí du học Hàn Quốc & Học bổng | AMK",
@@ -14,8 +15,6 @@ export const metadata = {
 // Số liệu mở và đọc ngày 26/12/2026. Sửa số tại đây, mọi tổng trên trang tự tính lại.
 type Range = readonly [min: number, max: number];
 
-// webgia.com/ngoai-te/krw: trung bình 19,44; giá bán chuyển khoản thấp nhất 20,05. Làm tròn 20 vì gia đình phải MUA KRW.
-const VND_PER_KRW = 20;
 // webgia.com/ngoai-te/usd: trung bình 25.884
 const VND_PER_USD = 25_884;
 

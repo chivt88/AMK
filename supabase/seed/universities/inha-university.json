@@ -251,10 +251,5 @@
   ],
   "source_url": "https://www.inha.ac.kr",
   "verified_at": "2026-12-26",
-  "invoice_days": 10,
-  "interview_required": true,
-  "test_fields": [
-    "invoice_days",
-    "interview_required"
-  ]
+  "test_fields": []
 }
