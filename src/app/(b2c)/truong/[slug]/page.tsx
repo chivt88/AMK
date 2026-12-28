@@ -64,7 +64,7 @@ export async function generateMetadata({
   const uni = universities.find((u) => u.slug === slug);
   if (!uni) return { title: "Không tìm thấy trường — AMK" };
   return {
-    title: `${uni.name_vi} (${uni.name_ko}) — Học phí, Điều kiện & Visa | AMK`,
+    title: `${uni.name_vi} (${uni.name_ko || uni.name_en}) — Học phí, Điều kiện & Visa | AMK`,
     description: displayText(uni.summary_vi),
   };
 }
@@ -179,7 +179,7 @@ export default async function UniversityDetailPage({
         <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
-              <p className="text-sm font-semibold text-brand">{uni.name_ko} · {uni.name_en}</p>
+              <p className="text-sm font-semibold text-brand">{[uni.name_ko, uni.name_en].filter(Boolean).join(" · ")}</p>
               <h1 className="mt-1 text-2xl font-extrabold text-gray-900 sm:text-3xl">
                 {uni.name_vi}
               </h1>

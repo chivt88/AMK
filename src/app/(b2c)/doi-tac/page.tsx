@@ -12,6 +12,7 @@ import {
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileStickyBar } from "@/components/layout/mobile-sticky-bar";
+import { MouGallery } from "@/features/site-images/components/mou-gallery";
 
 const AMK_HIGHLIGHTS = [
   "Tuyển sinh trực tiếp và minh bạch cho hệ tiếng Hàn (D-4-1) & hệ chuyên ngành (D-2).",
@@ -197,6 +198,8 @@ export default function DoiTacPage() {
             </div>
           </article>
         </section>
+
+        <MouGallery />
 
         <section className="rounded-2xl border border-gray-200 bg-gray-50 p-6 space-y-3">
           <div className="flex items-start gap-2.5 text-sm text-gray-700">

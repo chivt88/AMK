@@ -6,7 +6,10 @@ import type { FaqItem, TrackInfo, University } from "./types";
 /** Sửa dữ liệu trên Supabase thì web cập nhật sau tối đa ngần này giây. */
 const REVALIDATE_SECONDS = 300;
 
-const UNIVERSITY_SELECT = `
+/** Trang quản trị gọi revalidateTag với nhãn này để web cập nhật ngay sau khi lưu. */
+export const UNIVERSITIES_TAG = "universities";
+
+export const UNIVERSITY_SELECT = `
   slug, country_code, name_vi, name_ko, name_en, region, city, visa_tier, is_direct_partner,
   website_url, admissions_url, summary_vi, fit_for, not_fit_for, nearest_subway, dormitory_available,
   dormitory_mandatory_first_term, avg_off_campus_rent_krw_per_month, avg_living_cost_krw_per_month,
@@ -34,7 +37,7 @@ export const getUniversities = unstable_cache(
     return data.map(toUniversity);
   },
   ["universities"],
-  { revalidate: REVALIDATE_SECONDS },
+  { revalidate: REVALIDATE_SECONDS, tags: [UNIVERSITIES_TAG] },
 );
 
 export const getTracks = unstable_cache(

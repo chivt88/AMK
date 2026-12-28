@@ -1,7 +1,8 @@
 import { Fragment } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
+import { HeroImages } from "@/features/site-images/components/hero-images";
+import { getSiteImages } from "@/features/site-images/queries";
 import { getFaqs, getTracks, getUniversities } from "@/features/universities/queries";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HomeInteractiveShell } from "./home-client";
@@ -39,8 +40,21 @@ const ROADMAP_STEPS = [
   },
 ];
 
+// Dùng khi trang quản trị chưa có ảnh nào
+const DEFAULT_HERO_IMAGES = [
+  {
+    url: "/images/amk-students.png",
+    caption: "Hình ảnh thực tế học viên AMK chuẩn bị xuất cảnh sang Hàn Quốc.",
+  },
+];
+
 export default async function HomePage() {
-  const [universities, tracks, faqs] = await Promise.all([getUniversities(), getTracks(), getFaqs()]);
+  const [universities, tracks, faqs, heroImages] = await Promise.all([
+    getUniversities(),
+    getTracks(),
+    getFaqs(),
+    getSiteImages("home_hero"),
+  ]);
 
   const topSection = (
     <>
@@ -80,19 +94,7 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
-              <Image
-                src="/images/amk-students.png"
-                alt="Học viên du học Hàn Quốc AMK"
-                width={640}
-                height={420}
-                className="h-64 w-full object-cover sm:h-72"
-                priority
-              />
-              <div className="bg-gray-900/90 px-4 py-3 text-xs text-gray-300">
-                Hình ảnh thực tế học viên AMK chuẩn bị xuất cảnh sang Hàn Quốc.
-              </div>
-            </div>
+            <HeroImages images={heroImages.length > 0 ? heroImages : DEFAULT_HERO_IMAGES} />
           </div>
         </div>
       </section>

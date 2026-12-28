@@ -2,9 +2,11 @@
 
 - Schema: `supabase/migrations/20261227000000_init_amk_schema.sql`
 - **Web đọc dữ liệu từ Supabase** qua `src/features/universities/queries.ts`, bằng khóa công khai (anon), chỉ đọc.
-- Sửa dữ liệu trên Supabase (Table Editor) thì web tự cập nhật sau khoảng 5 phút, không cần deploy lại.
-- Các file JSON trong `supabase/seed/` chỉ dùng để nạp lần đầu: `node supabase/seed/push-to-supabase.mjs`. **Chạy lại lệnh này sẽ ghi đè những gì đã sửa tay trên Supabase.**
-- Migration đầu tiên đã được chạy bằng SQL Editor. Trước khi dùng `supabase db push` lần đầu, chạy `supabase migration repair --status applied 20261227000000`.
+- **Sửa dữ liệu ở trang quản trị `/admin`**, web cập nhật ngay khi lưu. Sửa thẳng trên Supabase (Table Editor) thì web cập nhật sau khoảng 5 phút.
+- Tạo tài khoản quản trị hoặc đặt lại mật khẩu: `node supabase/create-admin.mjs`. Tên `admin` được hiểu là `admin@amkorea.vn`.
+- Quyền ghi: tài khoản có `app_metadata.role = 'admin'` (hàm `is_admin()`), kiểm tra bằng RLS ở mọi bảng và ở kho ảnh `site-images`. Người tự đăng ký tài khoản Supabase không có quyền này.
+- Các file JSON trong `supabase/seed/` chỉ dùng để nạp lần đầu: `node supabase/seed/push-to-supabase.mjs --ghi-de`. **Lệnh này ghi đè mọi thứ đã sửa ở trang quản trị.**
+- Các migration đều được chạy bằng SQL Editor. Trước khi dùng `supabase db push` lần đầu, chạy `supabase migration repair --status applied 20261227000000 20261228000000 20261228010000`.
 
 ## Quan hệ giữa các bảng
 
@@ -33,6 +35,7 @@ erDiagram
 | `campuses`, `scholarships` | một cơ sở, một học bổng | |
 | `tracks` | một hệ visa (D4-1, D-2, D4-6) | |
 | `faqs`, `checklist_items` | một câu hỏi, một loại giấy tờ | |
+| `site_images` | một ảnh trên web | `placement`: `home_hero` (đầu Trang chủ) hoặc `mou` (trang Đối tác, Phụ huynh) |
 | `university_partner_notes` | ghi chú đối tác | Nội bộ, khách không đọc được |
 
 ## Quy ước
@@ -41,4 +44,4 @@ erDiagram
 - `null` = chưa có thông tin, không phải "không".
 - **Ngôn ngữ:** `programs.teaching_languages` cho biết chương trình có dạy tiếng nào. `program_majors.languages` cho biết từng ngành: `{ko}`, `{en}`, `{ko,en}` hoặc `null` khi chưa xác nhận.
 - `test_fields` liệt kê tên các cột đang dùng số tạm. Có số thật thì xóa tên cột khỏi danh sách.
-- `import_catalog` nạp mọi file seed trong một transaction, chỉ `service_role` gọi được. Nó thay toàn bộ dữ liệu của những trường có trong file, nên sửa tay trên Supabase sẽ bị ghi đè.
+- `import_catalog` nạp mọi file seed trong một transaction, chỉ `service_role` và admin gọi được. Trang quản trị cũng dùng hàm này để lưu từng trường. Nó thay toàn bộ dữ liệu của những trường có trong file, nên sửa tay trên Supabase sẽ bị ghi đè.

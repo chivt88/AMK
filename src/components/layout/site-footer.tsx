@@ -1,4 +1,5 @@
-import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { Lock, MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -13,6 +14,14 @@ export function SiteFooter() {
               Nền tảng tra cứu trường, học phí, học bổng và hồ sơ du học Hàn Quốc
               minh bạch cho sinh viên lẻ, trường đối tác và trung tâm du học.
             </p>
+            <Link
+              href="/admin"
+              prefetch={false}
+              className="relative mt-4 inline-flex h-[30px] items-center gap-1.5 rounded-md border border-gray-700 px-2.5 text-[10px] font-medium after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] text-gray-400 hover:border-gray-500 hover:text-white"
+            >
+              <Lock className="h-3 w-3" />
+              Dành cho nhân viên
+            </Link>
           </div>
 
           <div>
@@ -97,7 +106,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
-          © 2026 AMK Study Abroad. Số liệu học phí & visa được cập nhật định kỳ theo nguồn chính thức.
+          <p>© 2026 AMK Study Abroad. Số liệu học phí & visa được cập nhật định kỳ theo nguồn chính thức.</p>
         </div>
       </div>
     </footer>
