@@ -31,12 +31,20 @@ export function SiteFooter() {
             <ul className="mt-3 space-y-2.5 text-sm text-gray-400">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
-                <span>Đại Độ, Thiên Lộc, Đông Anh, Hà Nội</span>
+                <span>Hà Nội: Đại Độ, Thiên Lộc, Đông Anh</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" />
+                <span>
+                  Seoul: Phòng 301, số 36-5 Jong-ro 51-gil, Changsin-dong, Jongno-gu
+                  <span lang="ko" className="mt-0.5 block text-xs">서울특별시 종로구 종로51길 36-5, 301호 (창신동)</span>
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-brand-soft" />
                 <a href="tel:+84984473399" className="hover:text-white">
-                  +84 98 447 33 99
+                  <span className="whitespace-nowrap">+84 98 447 33 99</span>
+                  <span className="block text-xs">Mr. Alex</span>
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -73,7 +81,16 @@ export function SiteFooter() {
                   YouTube: @AMK-DuHochanquoc
                 </a>
               </li>
-              <li>TikTok: @duhocamk</li>
+              <li>
+                <a
+                  href="https://www.tiktok.com/@duhocamk"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  TikTok: @duhocamk
+                </a>
+              </li>
               <li className="flex items-center gap-2 pt-1 text-white">
                 <MessageCircle className="h-4 w-4 text-brand-soft" />
                 <span>Zalo & KakaoTalk: 098 447 33 99</span>

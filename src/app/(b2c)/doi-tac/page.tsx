@@ -205,8 +205,13 @@ export default function DoiTacPage() {
           <div className="flex items-start gap-2.5 text-sm text-gray-700">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
             <div>
-              <span className="font-bold text-gray-900">Văn phòng AMK:</span>{" "}
-              Đại Độ, Thiên Lộc, Đông Anh, Hà Nội
+              <p>
+                <span className="font-bold text-gray-900">Văn phòng Hà Nội:</span> Đại Độ, Thiên Lộc, Đông Anh, Hà Nội
+              </p>
+              <p className="mt-1">
+                <span className="font-bold text-gray-900">Văn phòng Seoul:</span> Phòng 301, số 36-5 Jong-ro 51-gil, Changsin-dong, Jongno-gu, Seoul
+                <span lang="ko" className="block text-xs text-gray-500">서울특별시 종로구 종로51길 36-5, 301호 (창신동)</span>
+              </p>
             </div>
           </div>
           <div className="rounded-xl border border-gray-200 bg-white p-4 text-xs text-gray-700">
@@ -215,7 +220,7 @@ export default function DoiTacPage() {
               <li>• Giấy phép hoạt động tư vấn du học: <strong>XXX</strong></li>
               <li>• Mã số doanh nghiệp: <strong>XXX</strong></li>
               <li>• Đội ngũ chuyên viên: <strong>XXX</strong></li>
-              <li>• Văn phòng đại diện (Việt Nam &amp; Hàn Quốc): <strong>XXX</strong></li>
+              <li>• Văn phòng: <strong>Hà Nội và Seoul</strong></li>
             </ul>
           </div>
         </section>

@@ -31,13 +31,6 @@ export function MobileStickyBar() {
         >
           <Image src="/images/icons/facebook.png" alt="Facebook" width={24} height={24} className="h-full w-full object-contain" />
         </a>
-        <a
-          href="/doi-tac"
-          aria-label="KakaoTalk"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm"
-        >
-          <Image src="/images/icons/kakaotalk.png" alt="KakaoTalk" width={24} height={24} className="h-full w-full object-contain" />
-        </a>
       </div>
     </div>
   );

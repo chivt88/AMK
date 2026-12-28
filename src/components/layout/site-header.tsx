@@ -138,6 +138,22 @@ export function SiteHeader() {
               />
             </a>
             <a
+              href="https://www.tiktok.com/@duhocamk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+              title="TikTok"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/80 bg-gradient-to-b from-white to-gray-100 p-1 shadow-[0_3px_0_#6b1d1b,0_4px_8px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none"
+            >
+              <Image
+                src="/images/icons/tiktok.png"
+                alt="TikTok"
+                width={28}
+                height={28}
+                className="h-full w-full object-contain"
+              />
+            </a>
+            <a
               href="/#doi-tac"
               aria-label="KakaoTalk"
               title="KakaoTalk"
@@ -208,6 +224,26 @@ export function SiteHeader() {
               <Phone className="h-4 w-4" />
               Gọi tư vấn: +84 98 447 33 99
             </a>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <a
+                href="https://www.facebook.com/amkorea.vn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-gray-300 text-sm font-semibold text-gray-800 hover:bg-gray-100"
+              >
+                <Image src="/images/icons/facebook.png" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
+                Facebook
+              </a>
+              <a
+                href="https://www.tiktok.com/@duhocamk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-gray-300 text-sm font-semibold text-gray-800 hover:bg-gray-100"
+              >
+                <Image src="/images/icons/tiktok.png" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
+                TikTok
+              </a>
+            </div>
           </nav>
         </div>
       )}

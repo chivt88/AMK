@@ -62,14 +62,6 @@ export function ShareBar({ title }: { title: string }) {
       >
         <Image src="/images/icons/facebook.png" alt="Facebook" width={28} height={28} className="h-full w-full object-contain" />
       </a>
-      <a
-        href="/#doi-tac"
-        aria-label="KakaoTalk"
-        title="KakaoTalk"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-gradient-to-b from-white to-gray-100 p-1 shadow-[0_2px_0_#d1d5db,0_3px_6px_rgba(0,0,0,0.1)] transition-all hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none"
-      >
-        <Image src="/images/icons/kakaotalk.png" alt="KakaoTalk" width={28} height={28} className="h-full w-full object-contain" />
-      </a>
     </div>
   );
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
 import { HeroImages } from "@/features/site-images/components/hero-images";
 import { getSiteImages } from "@/features/site-images/queries";
+import { FacebookMedia } from "@/features/social/components/facebook-media";
+import { PHOTO_URLS, VIDEO_URLS } from "@/features/social/facebook-video";
 import { getFaqs, getTracks, getUniversities } from "@/features/universities/queries";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HomeInteractiveShell } from "./home-client";
@@ -260,6 +262,7 @@ export default async function HomePage() {
         ))}
       </section>
 
+      <FacebookMedia photos={PHOTO_URLS} videos={VIDEO_URLS} />
     </>
   );
 

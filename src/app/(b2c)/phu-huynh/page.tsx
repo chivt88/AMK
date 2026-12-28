@@ -123,7 +123,10 @@ export default function PhuHuynhPage() {
           </p>
           <div className="mt-4 flex items-start gap-2 text-sm text-gray-700">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-            <span>Văn phòng: Đại Độ, Thiên Lộc, Đông Anh, Hà Nội</span>
+            <span>
+              Văn phòng Hà Nội: Đại Độ, Thiên Lộc, Đông Anh
+              <span className="mt-1 block">Văn phòng Seoul: Phòng 301, số 36-5 Jong-ro 51-gil, Changsin-dong, Jongno-gu</span>
+            </span>
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
