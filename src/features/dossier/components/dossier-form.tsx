@@ -7,7 +7,6 @@ import { finishSubmission, lookupDossier, startSubmission, type LookupResult, ty
 import { CONSENT_CHECK_LABEL, CONSENT_INTRO, CONSENT_POINTS, CONSENT_TITLE } from "../consent";
 import {
   ALL_FIELDS,
-  CAPTURE_TYPES,
   DOCUMENT_TYPES,
   DOSSIER_BUCKET,
   FIELD_GROUPS,
@@ -202,30 +201,6 @@ function DocumentRow({
               </li>
             ))}
           </ul>
-          <fieldset className="flex flex-wrap items-center gap-x-4 text-sm text-gray-700">
-            <legend className="sr-only">Loại file của {type.label}</legend>
-            {CAPTURE_TYPES.map((c) => (
-              <label key={c.value} className="inline-flex min-h-11 items-center gap-2">
-                <input
-                  type="radio"
-                  name={`capture-${type.code}`}
-                  checked={state.capture === c.value}
-                  onChange={() => onChange({ ...state, capture: c.value })}
-                  className="h-4 w-4 accent-brand"
-                />
-                {c.label}
-              </label>
-            ))}
-            <label className="inline-flex min-h-11 items-center gap-2 sm:border-l sm:border-gray-200 sm:pl-4">
-              <input
-                type="checkbox"
-                checked={state.notarized}
-                onChange={(e) => onChange({ ...state, notarized: e.target.checked })}
-                className="h-4 w-4 accent-brand"
-              />
-              Đã công chứng
-            </label>
-          </fieldset>
         </div>
       )}
     </li>
@@ -244,6 +219,7 @@ export function DossierForm() {
   const [question, setQuestion] = useState<(NonNullable<LookupResult> & { key: string }) | null>(null);
   // Đang sửa hồ sơ cũ: 4 ô lúc nạp (để xác nhận lại khi hết hạn) và file đã gửi
   const [editing, setEditing] = useState<{ identity: Identity; files: PreviousFile[] } | null>(null);
+  const [keptFileIds, setKeptFileIds] = useState<number[]>([]);
   const editToken = useRef("");
   const latest = useRef(values);
   latest.current = values;
@@ -300,6 +276,7 @@ export function DossierForm() {
     if (!editing) {
       setValues(result.values);
       setErrors({});
+      setKeptFileIds(result.files.map((f) => f.file_id));
     }
     if (identity) setEditing({ identity: editing?.identity ?? identity, files: result.files });
     setQuestion(null);
@@ -327,6 +304,7 @@ export function DossierForm() {
       consent: true,
       website,
       edit_token: editToken.current || undefined,
+      kept_file_ids: editing ? keptFileIds : undefined,
       files: selected.map(({ file, type, state }) => ({
         doc_type: type,
         capture_type: state.capture,
@@ -469,20 +447,47 @@ export function DossierForm() {
       <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
         <h2 className="text-base font-bold text-gray-900">Tải giấy tờ lên</h2>
         <p className="mt-2 rounded-lg border-l-4 border-brand bg-brand-tint px-3 py-2 text-xs leading-relaxed text-gray-800">
-          Ưu tiên bản scan hoặc công chứng; chụp thẳng, đủ 4 góc, rõ chữ và dấu, đủ các trang. Nhận ảnh, PDF, Word,
-          Excel, tối đa 10 MB mỗi file. Chưa đủ giấy vẫn gửi được, bổ sung sau.
+          Ưu tiên theo thứ tự bản công chứng/bảo lãnh lãnh sự &gt; bản scan &gt; bản chụp ảnh &gt; bản photo; chụp thẳng,
+          đủ 4 góc, rõ chữ và dấu, đủ các trang. Nhận ảnh, PDF, Word, Excel, tối đa 10 MB mỗi file. Chưa đủ giấy tờ vẫn
+          gửi được, có thể bổ sung sau.
         </p>
         {editing && editing.files.length > 0 && (
-          <div className="mt-3 rounded-lg border border-gray-200 bg-gray-50 p-3">
-            <h3 className="text-sm font-semibold text-gray-900">Đã gửi trước đây ({editing.files.length}), được giữ nguyên</h3>
-            <ul className="mt-1 space-y-1 text-xs text-gray-700">
-              {editing.files.map((file, i) => (
-                <li key={i} className="break-all">
-                  <span className="font-semibold">{DOCUMENT_TYPES.find((d) => d.code === file.doc_type)?.label ?? file.doc_type}</span>
-                  {" · "}
-                  {file.original_name} · {vnDateTime(file.uploaded_at)}
-                </li>
-              ))}
+          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3">
+            <h3 className="text-sm font-semibold text-gray-900">
+              Đã gửi trước đây ({keptFileIds.length}/{editing.files.length} được giữ lại)
+            </h3>
+            <p className="mt-0.5 text-xs text-amber-800">
+              Vì lý do bảo mật, hệ thống chỉ hiển thị tên file và ngày tải lên. Bạn có thể bấm gỡ file cũ nếu muốn thay bằng file mới ở bên dưới (AMK vẫn lưu bản cũ).
+            </p>
+            <ul className="mt-2 divide-y divide-amber-200/70 text-xs">
+              {editing.files.map((file) => {
+                const kept = keptFileIds.includes(file.file_id);
+                const docLabel = DOCUMENT_TYPES.find((d) => d.code === file.doc_type)?.label ?? file.doc_type;
+                return (
+                  <li key={file.file_id} className="flex items-center justify-between gap-3 py-1.5">
+                    <div className={kept ? "break-all text-gray-800" : "break-all text-gray-400 line-through"}>
+                      <span className="font-semibold">{docLabel}</span>
+                      {" · "}
+                      {file.original_name} · {vnDateTime(file.uploaded_at)}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setKeptFileIds((prev) =>
+                          kept ? prev.filter((id) => id !== file.file_id) : [...prev, file.file_id],
+                        )
+                      }
+                      className={`inline-flex min-h-11 shrink-0 items-center rounded-lg px-3 text-xs font-semibold ${
+                        kept
+                          ? "border border-red-200 bg-white text-red-600 hover:bg-red-50"
+                          : "border border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50"
+                      }`}
+                    >
+                      {kept ? "Gỡ khỏi lần nộp này" : "Giữ lại"}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}

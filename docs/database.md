@@ -51,21 +51,24 @@ erDiagram
 
 ## Hồ sơ gửi qua web (`/gui-ho-so`)
 
-Migration `20261231000000_dossier_submissions.sql`, rồi `20270101000000_dossier_history.sql`. Cần `SUPABASE_SERVICE_ROLE_KEY` trên máy chủ. Chỉ máy chủ web ghi; admin đọc và đổi trạng thái ở `/admin/ho-so-gui`.
+Migration `20261231000000_dossier_submissions.sql`, rồi lần lượt `20270101000000_dossier_history.sql`, `20270101010000_optimize_dossier_dim_and_find.sql`, `20270101020000_dossier_submission_files.sql`, `20270101030000_fix_dossier_submit_and_backfill.sql`. Cần `SUPABASE_SERVICE_ROLE_KEY` trên máy chủ. Chỉ máy chủ web ghi; admin đọc và đổi trạng thái ở `/admin/ho-so-gui`.
 
 ```mermaid
 erDiagram
   dim_student ||--o{ fct_submission : "student_sk"
   dim_student ||--o{ fct_file : "student_sk"
   fct_submission ||--o{ fct_file : "submission_id"
+  fct_submission ||--o{ fct_submission_file : "submission_id"
+  fct_file ||--o{ fct_submission_file : "file_id"
 ```
 
 - `dossier_id` là một hồ sơ, không đổi khi sửa tên hay số điện thoại. `student_sk` là số sequence của từng phiên bản.
-- `student_key` = họ tên | ngày sinh | số hộ chiếu | số điện thoại | `student_sk`.
+- `student_sk` là Surrogate PK tăng toàn cục; `dossier_id` là mã hồ sơ xuyên suốt các phiên bản (`eff_date`, `exp_date`).
+- `fct_submission_file` là bảng cầu nối N:N giữa `fct_submission` và `fct_file` (mỗi file vật lý chỉ lưu 1 dòng trong `fct_file`).
 - Bản mới nhất có `exp_date = 9999-12-31`. Mỗi lần gửi tạo phiên bản mới và đóng bản cũ trong một giao dịch (hàm `dossier_submit`). View `dossier_current` gom bản mới nhất cho trang quản trị.
 - `fct_file.uploaded_at` là ngày giờ tải lên; đường dẫn trên kho và tên file tải về đều kèm ngày giờ (giờ Việt Nam).
 - `dossier_submissions`, `dossier_files` là bảng cũ, đã chép sang bảng mới, chỉ giữ để đối chiếu.
 
-**Nhận ra hồ sơ cũ:** khi đủ họ tên, ngày sinh, số hộ chiếu, số điện thoại và trùng ít nhất 2/4 với một bản mới nhất, khách được hỏi một thông tin đã lưu. Trả lời đúng mới được sửa (mã có hạn 1 giờ). Giới hạn: 30 lần tra mỗi IP mỗi giờ, 5 lần trả lời sai mỗi hồ sơ mỗi giờ.
+**Nhận ra hồ sơ cũ:** khi đủ họ tên, ngày sinh, số hộ chiếu, số điện thoại và trùng ít nhất 3/4 với một bản mới nhất, khách được hỏi một thông tin đã lưu. Trả lời đúng mới được sửa (mã có hạn 1 giờ). Giới hạn: 30 lần tra mỗi IP mỗi giờ, 5 lần trả lời sai mỗi hồ sơ mỗi giờ.
 
 **Không xóa:** trigger chặn `DELETE` và `TRUNCATE` trên các bảng hồ sơ; web không xóa file. Khi khách yêu cầu xóa dữ liệu cá nhân, người quản trị làm tay trong SQL Editor: tắt trigger (`alter table public.fct_file disable trigger block_delete;`), xóa `fct_file` → `fct_submission` → `dim_student` theo `dossier_id` (và bản ở bảng cũ), bật lại trigger, rồi xóa file trong kho `dossiers` ở trang Storage.

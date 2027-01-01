@@ -65,6 +65,7 @@ const fileMeta = z.object({
 export const submissionInput = z.object({
   details: z.record(z.string(), z.string().max(3000)),
   files: z.array(fileMeta).max(MAX_FILES),
+  kept_file_ids: z.array(z.number().int().positive()).max(MAX_FILES).optional(),
   consent: z.literal(true),
   edit_token: z.string().max(500).optional(), // có khi sửa hồ sơ cũ hoặc gửi lại sau lỗi
   website: z.string().max(0), // ô bẫy bot: người thật không thấy nên luôn rỗng

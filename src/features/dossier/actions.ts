@@ -26,6 +26,7 @@ export type StartResult =
 export type LookupResult = { token: string; field: string; label: string } | null;
 
 export interface PreviousFile {
+  file_id: number;
   doc_type: string;
   original_name: string;
   uploaded_at: string;
@@ -172,18 +173,34 @@ export async function verifyDossier(input: { token: string; answer: string }): P
       return { ok: false, error: "Chưa đúng với hồ sơ đã lưu. Hãy kiểm tra lại." };
     }
     await supabase.from("fct_lookup").update({ success: true }).eq("lookup_id", logged.data.lookup_id);
-    const files = await supabase
-      .from("fct_file")
-      .select("doc_type, original_name, uploaded_at, fct_submission!inner(status)")
+    // Lấy danh sách file của lần nộp hợp lệ mới nhất qua fct_submission_file
+    const latestSub = await supabase
+      .from("fct_submission")
+      .select("submission_id")
       .eq("dossier_id", question.d)
-      .in("fct_submission.status", ["new", "done"])
-      .order("uploaded_at");
-    if (files.error) throw files.error;
+      .in("status", ["new", "done"])
+      .order("submitted_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (latestSub.error) throw latestSub.error;
+
+    let prevFiles: PreviousFile[] = [];
+    if (latestSub.data) {
+      const linked = await supabase
+        .from("fct_submission_file")
+        .select("fct_file!inner(file_id, doc_type, original_name, uploaded_at)")
+        .eq("submission_id", latestSub.data.submission_id);
+      if (linked.error) throw linked.error;
+      prevFiles = (linked.data as unknown as { fct_file: PreviousFile }[])
+        .map((r) => r.fct_file)
+        .sort((a, b) => a.uploaded_at.localeCompare(b.uploaded_at));
+    }
+
     return {
       ok: true,
       editToken: signToken({ t: "edit", d: question.d, exp: Date.now() + EDIT_TOKEN_MS }, secret()),
       values: stored,
-      files: files.data.map(({ doc_type, original_name, uploaded_at }) => ({ doc_type, original_name, uploaded_at })),
+      files: prevFiles,
     };
   } catch (error) {
     console.error("dossier.verify", error);
@@ -251,6 +268,7 @@ export async function startSubmission(input: SubmissionInput): Promise<StartResu
     p_consent_version: CONSENT_VERSION,
     p_uploaded_at: now.toISOString(),
     p_files: files,
+    p_kept_file_ids: parsed.data.kept_file_ids ?? [],
   });
   if (saved.error) {
     console.error("dossier.submit", saved.error);

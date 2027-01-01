@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdminClient } from "@/features/admin/auth";
 import { markSubmission } from "@/features/dossier/admin-actions";
-import { ALL_FIELDS, CAPTURE_TYPES, DOCUMENT_TYPES, DOSSIER_BUCKET, fileExtension } from "@/features/dossier/fields";
+import { ALL_FIELDS, DOCUMENT_TYPES, DOSSIER_BUCKET, fileExtension } from "@/features/dossier/fields";
 import { vnDateTime, vnStamp } from "@/features/dossier/format";
 
 const LINK_SECONDS = 600;
@@ -53,19 +53,38 @@ export default async function SubmissionPage({ params }: { params: Promise<{ id:
   const [current, ...older] = versions.data as Version[];
   if (!current) notFound();
   const latest = submissions.data[0];
+  const latestFilesRes = latest
+    ? await supabase
+        .from("fct_submission_file")
+        .select("fct_file!inner(*)")
+        .eq("submission_id", latest.submission_id)
+    : null;
+  // Lỗi đọc mà bỏ qua thì mọi file sẽ bị hiện nhầm là đã gỡ
+  if (latestFilesRes?.error) throw new Error("Chưa đọc được danh sách file, hãy thử lại.");
+  const activeFileRows =
+    latestFilesRes
+      ? (latestFilesRes.data as unknown as { fct_file: (typeof stored.data)[number] }[]).map((r) => r.fct_file)
+      : [];
+  const activeIds = new Set(activeFileRows.map((f) => f.file_id));
+  const archivedFileRows = stored.data.filter((f) => !activeIds.has(f.file_id));
 
   const order = DOCUMENT_TYPES.map((d) => d.code);
-  const files = await Promise.all(
-    [...stored.data]
-      .sort((a, b) => order.indexOf(a.doc_type) - order.indexOf(b.doc_type))
-      .map(async (f, i) => {
-        const label = DOCUMENT_TYPES.find((d) => d.code === f.doc_type)?.label ?? f.doc_type;
-        // Tên tải về: thứ tự, loại giấy, tên học viên, ngày giờ tải lên (giờ Việt Nam)
-        const download = `${String(i + 1).padStart(2, "0")}_${label.replace(/[\\/:*?"<>|]/g, "-")}_${current.full_name}_${vnStamp(f.uploaded_at)}.${fileExtension(f.path)}`;
-        const signed = await supabase.storage.from(DOSSIER_BUCKET).createSignedUrl(f.path, LINK_SECONDS, { download });
-        return { ...f, label, url: signed.data?.signedUrl };
-      }),
-  );
+  const toSignedList = (rows: (typeof stored.data)[number][]) =>
+    Promise.all(
+      [...rows]
+        .sort((a, b) => order.indexOf(a.doc_type) - order.indexOf(b.doc_type))
+        .map(async (f, i) => {
+          const label = DOCUMENT_TYPES.find((d) => d.code === f.doc_type)?.label ?? f.doc_type;
+          const download = `${String(i + 1).padStart(2, "0")}_${label.replace(/[\\/:*?"<>|]/g, "-")}_${current.full_name}_${vnStamp(f.uploaded_at)}.${fileExtension(f.path)}`;
+          const signed = await supabase.storage.from(DOSSIER_BUCKET).createSignedUrl(f.path, LINK_SECONDS, { download });
+          return { ...f, label, url: signed.data?.signedUrl };
+        }),
+    );
+
+  const [activeFiles, archivedFiles] = await Promise.all([
+    toSignedList(activeFileRows),
+    toSignedList(archivedFileRows),
+  ]);
 
   return (
     <div className="space-y-5">
@@ -90,28 +109,51 @@ export default async function SubmissionPage({ params }: { params: Promise<{ id:
         <ValueList values={valuesOf(current)} />
       </div>
 
-      <section className="rounded-xl border border-gray-200 bg-white p-5">
-        <h2 className="text-base font-bold text-gray-900">Giấy tờ ({files.length})</h2>
-        <p className="mt-1 text-xs text-gray-500">
-          Gồm mọi file của mọi lần gửi. Đường tải có hiệu lực 10 phút, hết hạn thì tải lại trang.
-        </p>
-        <ul className="mt-2 divide-y divide-gray-200">
-          {files.map((f) => (
-            <li key={f.file_id} className="flex flex-wrap items-center gap-x-3 py-2 text-sm">
-              <span className="font-semibold text-gray-900">{f.label}</span>
-              <span className="min-w-0 break-all text-gray-500">{f.original_name}</span>
-              <span className="text-xs text-gray-500">
-                {vnDateTime(f.uploaded_at)} · {CAPTURE_TYPES.find((c) => c.value === f.capture_type)?.label}
-                {f.is_notarized && " · Đã công chứng"}
-              </span>
-              {f.url ? (
-                <a href={f.url} className="ml-auto inline-flex min-h-11 items-center font-semibold text-brand underline">Tải về</a>
-              ) : (
-                <span className="ml-auto text-red-600">Chưa tải lên được</span>
-              )}
-            </li>
-          ))}
-        </ul>
+      <section className="rounded-xl border border-gray-200 bg-white p-5 space-y-5">
+        <div>
+          <h2 className="text-base font-bold text-gray-900">Giấy tờ đang dùng ({activeFiles.length})</h2>
+          <p className="mt-1 text-xs text-gray-500">
+            Bộ giấy tờ hiệu lực ở lần gửi mới nhất. Đường tải có hiệu lực 10 phút, hết hạn thì tải lại trang.
+          </p>
+          {activeFiles.length === 0 ? (
+            <p className="mt-2 text-xs text-gray-500">Không có file nào ở lần nộp mới nhất.</p>
+          ) : (
+            <ul className="mt-2 divide-y divide-gray-200">
+              {activeFiles.map((f) => (
+                <li key={f.file_id} className="flex flex-wrap items-center gap-x-3 py-2 text-sm">
+                  <span className="font-semibold text-gray-900">{f.label}</span>
+                  <span className="min-w-0 break-all text-gray-500">{f.original_name}</span>
+                  <span className="text-xs text-gray-500">{vnDateTime(f.uploaded_at)}</span>
+                  {f.url ? (
+                    <a href={f.url} className="ml-auto inline-flex min-h-11 items-center font-semibold text-brand underline">Tải về</a>
+                  ) : (
+                    <span className="ml-auto text-red-600">Chưa tải lên được</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {archivedFiles.length > 0 && (
+          <div className="border-t border-gray-200 pt-4">
+            <h3 className="text-sm font-bold text-gray-700">Đã gỡ / bản cũ ({archivedFiles.length})</h3>
+            <ul className="mt-2 divide-y divide-gray-200">
+              {archivedFiles.map((f) => (
+                <li key={f.file_id} className="flex flex-wrap items-center gap-x-3 py-2 text-sm text-gray-600">
+                  <span className="font-semibold text-gray-700">{f.label}</span>
+                  <span className="min-w-0 break-all">{f.original_name}</span>
+                  <span className="text-xs text-gray-400">{vnDateTime(f.uploaded_at)}</span>
+                  {f.url ? (
+                    <a href={f.url} className="ml-auto inline-flex min-h-11 items-center font-semibold text-gray-700 underline hover:text-brand">Tải về</a>
+                  ) : (
+                    <span className="ml-auto text-red-600">Chưa tải lên được</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {older.length > 0 && (

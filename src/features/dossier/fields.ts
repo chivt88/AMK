@@ -65,7 +65,7 @@ export const FIELD_GROUPS: FieldGroup[] = [
         placeholder: "C1234567",
         hint: "Ở góc trên bên phải trang có ảnh",
       },
-      { name: "birth_date", cols: 3, half: true, label: "Ngày sinh", kind: "date" },
+      { name: "birth_date", cols: 3, half: true, label: "Ngày sinh", kind: "date", required: true },
       { name: "gender", cols: 2, half: true, label: "Giới tính", kind: "select", options: ["Nam", "Nữ"] },
       { name: "marital_status", cols: 3, half: true, label: "Tình trạng hôn nhân", kind: "select", options: ["Độc thân", "Đã kết hôn", "Đã ly hôn"] },
       { name: "name_ko", cols: 4, label: "Tên tiếng Hàn", kind: "text", placeholder: "응우옌 반 안", hint: "Không có thì bỏ trống" },
@@ -93,7 +93,7 @@ export const FIELD_GROUPS: FieldGroup[] = [
   {
     title: "Học vấn và ngoại ngữ",
     fields: [
-      { name: "high_school", cols: 6, label: "Trường THPT", kind: "text", placeholder: "Dong Hoi High School, Quang Tri" },
+      { name: "high_school", cols: 6, label: "Trường THPT", kind: "text", placeholder: "Dong Hoi High School" },
       { name: "high_school_graduation", cols: 3, half: true, label: "Tốt nghiệp THPT ", kind: "month" },
       { name: "high_school_gpa", cols: 3, half: true, label: "Điểm TB THPT (thang 10)", kind: "gpa", placeholder: "7.3" },
       { name: "university", cols: 6, label: "Trường CĐ/ĐH (nếu có)", kind: "text", placeholder: "Vinh University" },
