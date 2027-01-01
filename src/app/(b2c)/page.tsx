@@ -77,20 +77,27 @@ export default async function HomePage() {
               hành ở bước quyết định.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 grid grid-cols-3 gap-2 xl:flex">
               <a
                 href="#tim-truong"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-center text-sm font-bold bg-brand text-white transition-colors hover:bg-brand-dark xl:px-3"
               >
                 Tìm trường ngay
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 xl:block" />
               </a>
+              <Link
+                href="/gui-ho-so"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-center text-sm font-bold bg-white text-brand transition-colors hover:bg-brand-tint xl:px-3"
+              >
+                Gửi hồ sơ cho AMK
+                <ArrowRight className="hidden h-4 w-4 shrink-0 xl:block" />
+              </Link>
               <a
                 href="#tu-danh-gia"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-gray-600 bg-gray-800 px-5 py-3 text-sm font-semibold text-gray-100 transition-colors hover:bg-gray-700"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-center text-sm font-semibold border border-gray-600 bg-gray-800 text-gray-100 transition-colors hover:bg-gray-700 xl:px-3"
               >
                 Tự đánh giá hồ sơ 1 phút
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 xl:block" />
               </a>
             </div>
           </div>

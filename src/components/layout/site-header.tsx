@@ -10,6 +10,7 @@ const PREPARE_LINKS = [
   { href: "/danh-gia-ho-so", label: "Đánh giá hồ sơ 1 phút" },
   { href: "/chi-phi", label: "Chi phí & Học bổng" },
   { href: "/ho-so-visa", label: "Hồ sơ & Visa" },
+  { href: "/gui-ho-so", label: "Gửi hồ sơ cho AMK" },
 ];
 
 export function SiteHeader() {

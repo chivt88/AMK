@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/danh-gia-ho-so",
     "/chi-phi",
     "/ho-so-visa",
+    "/gui-ho-so",
     "/song-o-han",
     "/phu-huynh",
     "/doi-tac",

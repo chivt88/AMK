@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileSpreadsheet, GraduationCap, Images } from "lucide-react";
+import { FileSpreadsheet, GraduationCap, Images, Inbox } from "lucide-react";
 
 const ITEMS = [
   { href: "/admin", label: "Trường", icon: GraduationCap, match: ["/admin/truong"] },
   { href: "/admin/nhap-excel", label: "Nhập Excel", icon: FileSpreadsheet, match: ["/admin/nhap-excel"] },
   { href: "/admin/hinh-anh", label: "Hình ảnh", icon: Images, match: ["/admin/hinh-anh"] },
+  { href: "/admin/ho-so-gui", label: "Hồ sơ gửi đến", icon: Inbox, match: ["/admin/ho-so-gui"] },
 ];
 
 export function AdminNav() {
